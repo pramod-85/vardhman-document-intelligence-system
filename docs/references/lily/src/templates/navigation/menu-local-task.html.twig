@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Theme override for a local task link.
+ *
+ * Adds nav-item / nav-link classes for the nav-line-tabs pattern.
+ * The nav-link class is added to the <a> element via
+ * lily_preprocess_menu_local_task() in lily.theme.
+ */
+#}
+{%
+  set classes = [
+    'nav-item',
+    'mt-2',
+  ]
+%}
+<li{{ attributes.addClass(classes) }}>{{ link }}</li>

@@ -1,0 +1,191 @@
+{#
+/**
+ * @file
+ * Lily-branded key download links generated popup.
+ *
+ * Variables:
+ * - links: Array keyed by direction ('inbound', 'outbound'), each with:
+ *   - url: The one-time download URL.
+ *   - expires_formatted: Expiry datetime string.
+ *   - key_type: 'public' or 'private'.
+ * - account_name: The account name.
+ */
+#}
+<div class="ml-key-links-popup">
+  <div class="ml-key-links-popup__icon">&#x2714;</div>
+  <h4 class="ml-key-links-popup__heading">{{ 'Download Links Generated'|t }}</h4>
+
+  <p class="ml-key-links-popup__info">
+    {{ 'One-time download links generated for account: <strong>@account</strong>'|t({'@account': account_name}) }}
+  </p>
+
+  {% if links.inbound %}
+    <div class="ml-link-section ml-link-section--inbound">
+      <h5 class="ml-link-section__title">{{ 'Inbound Public Key'|t }}</h5>
+      <p class="ml-link-section__desc">{{ 'Client uses this key to encrypt requests sent to the API.'|t }}</p>
+      <div class="ml-link-row">
+        <input type="text" value="{{ links.inbound.url }}" readonly class="ml-link-row__input" data-direction="inbound" />
+        <button type="button" class="ml-btn ml-btn--outline" onclick="mlCopyKeyLink(this)">
+          {{ 'Copy'|t }}
+        </button>
+      </div>
+      <p class="ml-link-section__expiry">{{ 'Expires: @expires'|t({'@expires': links.inbound.expires_formatted}) }}</p>
+    </div>
+  {% endif %}
+
+  {% if links.outbound %}
+    <div class="ml-link-section ml-link-section--outbound">
+      <h5 class="ml-link-section__title">{{ 'Outbound Private Key'|t }}</h5>
+      <p class="ml-link-section__desc">{{ 'Client uses this key to decrypt API responses.'|t }}</p>
+      <div class="ml-link-row">
+        <input type="text" value="{{ links.outbound.url }}" readonly class="ml-link-row__input" data-direction="outbound" />
+        <button type="button" class="ml-btn ml-btn--outline" onclick="mlCopyKeyLink(this)">
+          {{ 'Copy'|t }}
+        </button>
+      </div>
+      <p class="ml-link-section__expiry">{{ 'Expires: @expires'|t({'@expires': links.outbound.expires_formatted}) }}</p>
+    </div>
+  {% endif %}
+
+  <div class="ml-warning-box">
+    <strong>{{ 'Important:'|t }}</strong>
+    <ul>
+      <li>{{ 'Each link can only be used once.'|t }}</li>
+      <li>{{ 'Keep these links secure.'|t }}</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function mlCopyKeyLink(btn) {
+  var input = btn.parentElement.querySelector('.ml-link-row__input');
+  input.select();
+  input.setSelectionRange(0, 99999);
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(input.value).catch(function() {
+      document.execCommand('copy');
+    });
+  } else {
+    document.execCommand('copy');
+  }
+
+  var originalText = btn.innerText;
+  btn.innerText = Drupal.t('Copied!');
+  btn.classList.add('ml-btn--copied');
+  setTimeout(function() {
+    btn.innerText = originalText;
+    btn.classList.remove('ml-btn--copied');
+  }, 2000);
+}
+</script>
+
+<style>
+.ml-key-links-popup {
+  padding: 0.5rem;
+  text-align: center;
+  font-family: Inter, 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+.ml-key-links-popup__icon {
+  font-size: 2.5rem;
+  color: #50CD89;
+  margin-bottom: 0.5rem;
+}
+.ml-key-links-popup__heading {
+  margin: 0 0 0.75rem 0;
+  color: #181C32;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.ml-key-links-popup__info {
+  color: #5E6278;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+.ml-link-section {
+  text-align: left;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background: #F9F9F9;
+  border-radius: 8px;
+  border-left: 4px solid #3E97FF;
+}
+.ml-link-section--outbound {
+  border-left-color: #50CD89;
+}
+.ml-link-section__title {
+  margin: 0 0 0.25rem 0;
+  color: #181C32;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ml-link-section__desc {
+  font-size: 0.8rem;
+  color: #A1A5B7;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+.ml-link-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.ml-link-row__input {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #F4F4F4;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #5E6278;
+  background: #fff;
+}
+.ml-link-row__input:focus {
+  border-color: #3E97FF;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(62, 151, 255, 0.15);
+}
+.ml-btn--outline {
+  padding: 0.45rem 1rem;
+  background: #fff;
+  color: #3E97FF;
+  border: 1px solid #3E97FF;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all .15s ease;
+}
+.ml-btn--outline:hover {
+  background: #3E97FF;
+  color: #fff;
+}
+.ml-btn--copied {
+  background: #50CD89;
+  border-color: #50CD89;
+  color: #fff;
+}
+.ml-link-section__expiry {
+  font-size: 0.75rem;
+  color: #A1A5B7;
+  margin: 0;
+}
+.ml-warning-box {
+  background: #FDF2CC;
+  border: 1px solid #F6C000;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  margin-top: 1rem;
+  color: #624D00;
+  font-size: 0.85rem;
+}
+.ml-warning-box ul {
+  margin: 0.4rem 0 0 1.5rem;
+  padding: 0;
+}
+.ml-warning-box li {
+  margin-bottom: 0.2rem;
+}
+</style>

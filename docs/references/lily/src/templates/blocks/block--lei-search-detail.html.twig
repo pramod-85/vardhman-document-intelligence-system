@@ -1,0 +1,17 @@
+{%
+  set classes = [
+    'app-container',
+    'container-fluid',
+  ]
+%}
+{% do attributes.addClass(classes) %}
+{% do attributes.setAttribute('id', 'kt_app_content_container') %}
+<div{{ attributes }}>
+  {% block content %}
+  <div class='card card-flush mb-5 mb-xl-8 mt-5'>
+    <div class='card-body pt-0'>
+      {{ content }}
+    </div>
+  </div>
+  {% endblock %}
+</div>

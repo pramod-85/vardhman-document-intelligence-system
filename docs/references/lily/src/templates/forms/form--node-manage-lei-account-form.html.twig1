@@ -1,0 +1,15 @@
+<div class="row gx-5 gx-xl-10">
+  <div class="col mb-5">
+    <div class="card card-flush">
+      <div class="card-body pt-5 pb-5">
+        <form{{ attributes }}>
+          {{ element.form_build_id }}
+          {{ element.form_id }}
+          <div class="row">
+              {{ children }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

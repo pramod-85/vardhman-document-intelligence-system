@@ -1,0 +1,122 @@
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .field-multiple-table,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .field-multiple-table,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .field-multiple-table,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .field-multiple-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .field-multiple-drag,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .field-multiple-drag,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .field-multiple-drag,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .field-multiple-drag {
+  position: relative;
+  text-align: right;
+  width: 26px;
+  vertical-align: top;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .field-multiple-drag .tabledrag-handle,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .field-multiple-drag .tabledrag-handle,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .field-multiple-drag .tabledrag-handle,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .field-multiple-drag .tabledrag-handle {
+  height: auto !important;
+  float: right;
+  padding: 5px;
+  margin-top: 20px;
+  background-color: #f4f4f4;
+  border-radius: 6px 0 0 6px;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .field-multiple-drag .tabledrag-handle .handle,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .field-multiple-drag .tabledrag-handle .handle,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .field-multiple-drag .tabledrag-handle .handle,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .field-multiple-drag .tabledrag-handle .handle {
+  height: 16px;
+  width: 16px;
+  background-repeat: no-repeat;
+  background-size: 16px 16px !important;
+  background-position: center;
+  padding: 0;
+  margin: 0;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .field-multiple-drag + td > div,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .field-multiple-drag + td > div,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .field-multiple-drag + td > div,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .field-multiple-drag + td > div {
+  padding: 2rem 2.25rem;
+  border: 1px solid #F4F4F4;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .paragraphs-subform,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .paragraphs-subform,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .paragraphs-subform,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .paragraphs-subform {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.node-manage-lei-api-access-form .paragraph-type-top,
+.node-manage_lei_api_access-form .paragraph-type-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem !important;
+}
+
+.node-manage-lei-api-access-form .paragraph-type-title,
+.node-manage_lei_api_access-form .paragraph-type-title {
+  display: none;
+}
+
+.node-manage-lei-api-access-form .paragraphs-dropbutton-wrapper,
+.node-manage_lei_api_access-form .paragraphs-dropbutton-wrapper {
+  margin-left: auto;
+}
+
+.node-manage-lei-api-access-form .paragraphs-dropbutton-wrapper .btn,
+.node-manage-lei-api-access-form .paragraphs-dropbutton-wrapper .button,
+.node-manage_lei_api_access-form .paragraphs-dropbutton-wrapper .btn,
+.node-manage_lei_api_access-form .paragraphs-dropbutton-wrapper .button {
+  min-width: 110px;
+}
+
+.node-manage-lei-api-access-form .paragraph-type-top .paragraphs-dropbutton-wrapper .btn-danger.me-2,
+.node-manage_lei_api_access-form .paragraph-type-top .paragraphs-dropbutton-wrapper .btn-danger.me-2 {
+  margin-right: 0 !important;
+  margin-left: auto;
+}
+
+.node-manage-lei-api-access-form .paragraphs-actions,
+.node-manage_lei_api_access-form .paragraphs-actions {
+  margin-top: 8px;
+}
+
+.node-manage-lei-api-access-form .paragraphs-actions input.form-submit,
+.node-manage_lei_api_access-form .paragraphs-actions input.form-submit {
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.node-manage-lei-api-access-form .field--name-field-api-inbound-keys .form-item,
+.node-manage-lei-api-access-form .field--name-field-api-outbound-keys .form-item,
+.node-manage_lei_api_access-form .field--name-field-api-inbound-keys .form-item,
+.node-manage_lei_api_access-form .field--name-field-api-outbound-keys .form-item {
+  margin-bottom: 10px;
+}
+
+/* Keyset section wrapper: label on left, paragraph widget on right */
+.keyset-section-wrapper {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.keyset-section-wrapper > .col-lg-8 .card {
+  margin-top: 0 !important;
+}

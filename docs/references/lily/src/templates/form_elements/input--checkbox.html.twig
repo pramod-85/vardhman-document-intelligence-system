@@ -1,0 +1,10 @@
+{% do attributes.setAttribute('data-toggle', 'toggle') %}
+{% do attributes.setAttribute('data-onstyle', 'success') %}
+{% do attributes.setAttribute('data-offstyle', 'danger') %}
+{% do attributes.setAttribute('data-style', 'ios') %}
+{% do attributes.setAttribute('class', 'form-check-input') %}
+<div class='col-lg-8'>
+    <div class='d-flex h-100 align-items-center'>
+        <input{{ attributes }} class='form-check-input'/>{{ children }}
+    </div>
+</div>

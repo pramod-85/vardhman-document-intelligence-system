@@ -1,0 +1,40 @@
+id,first_name,last_name,email,password_hash,role,reporting_manager_id,department_id,designation_id,is_active
+2,System,Admin One,sysadmin1@vardhman.com,$2b$12$DWTApZ5yH6Z2u72ZY6IdlOizPVJNCOJX32MmYD1TlNp.iga55Q2nq,SYSTEM_ADMIN,1,,1,1
+3,System,Admin Two,sysadmin2@vardhman.com,$2b$12$EmBYejykGAg.TyYRgFZbVesYJ354ICuoOSOZG66AQvRwZkavIic76,SYSTEM_ADMIN,1,,1,1
+4,Org,Admin One,orgadmin1@vardhman.com,$2b$12$HQQOnzMsc3ik/KQCIYoM8.cRytLHHei/32rwH9PW5AzrLOxjrdfO2,ORG_ADMIN,1,,2,1
+5,Org,Admin Two,orgadmin2@vardhman.com,$2b$12$IPw2WwOHXkjcLLDolanbJOboYLani6C/9DskJcEy9gJFrmUpsRkBu,ORG_ADMIN,1,,2,1
+6,Finance_H,DeptHead,head.finance@vardhman.com,$2b$12$5FkfL9.EfGR0VWONG1vkbe.9TnZHRJs2nasQbitaj7KRh2S5Ll5Wm,USER,1,1,3,1
+7,Finance_T1_L,TeamLead,lead.finance.team1@vardhman.com,$2b$12$q8qJ0rj93tED9MI1MwOznuytpNbbx3vMElcsJLUfut/oHmcPI8tLu,USER,6,1,4,1
+8,Finance_T1_M1,Member,member.finance.team1.1@vardhman.com,$2b$12$kcstsa2j8kICmBBfRIZjBOpNUSmpGFR0RWs/ZUHAm1IWzmAkS3N72,USER,7,1,5,1
+9,Finance_T1_M2,Member,member.finance.team1.2@vardhman.com,$2b$12$UTwrYDekZNVXJ6y2dnipiuG01odfQGOyDuXFGc1NM/7MF4f1L9w6C,USER,7,1,5,1
+10,Finance_T2_L,TeamLead,lead.finance.team2@vardhman.com,$2b$12$cGhDWz91t4SFLwEwbUYH6.omhPcfVLALZwySpEec7.bZ0IWAFDoCy,USER,6,1,4,1
+11,Finance_T2_M1,Member,member.finance.team2.1@vardhman.com,$2b$12$..FhlEzhlCHmtz7tgZhS8ONNjUmrLLFtjHX1R1kq69HS1cSY4fDwS,USER,10,1,5,1
+12,Finance_T2_M2,Member,member.finance.team2.2@vardhman.com,$2b$12$AZ3Cag8x4EuC8236hG89/ODaXWqo/eoyK4q/WErO4ZDGb0Ymk4wne,USER,10,1,5,1
+13,HR_H,DeptHead,head.hr@vardhman.com,$2b$12$akiSknAR6RpRWDYplD/qV./0NoOIShUeUx0J.VCvUS5ZODxy6Vp92,USER,1,2,3,1
+14,HR_T1_L,TeamLead,lead.hr.team1@vardhman.com,$2b$12$nU2Y3IT6SC9h2hdBXE0uDOvdUryV3Nfw7sbm3ODC86cfMYojZ9MFi,USER,13,2,4,1
+15,HR_T1_M1,Member,member.hr.team1.1@vardhman.com,$2b$12$k6zNp.4Mrbx79gv4uKGEPOZWQtEfGJoOZOpyWFgGN/13Gv246vGV.,USER,14,2,5,1
+16,HR_T1_M2,Member,member.hr.team1.2@vardhman.com,$2b$12$CjhZuX3gJe3mHd/lGSkuM.Z4G3/ycA4FZLsbNfhJPxHQUJHWddMKO,USER,14,2,5,1
+17,HR_T2_L,TeamLead,lead.hr.team2@vardhman.com,$2b$12$IzmMkEM8/6Vk1ja/xmA4A.RWiP06ry67J6/OVgllJjSclhMJKt3Ju,USER,13,2,4,1
+18,HR_T2_M1,Member,member.hr.team2.1@vardhman.com,$2b$12$dBUvRkdYYyaArwpHgzULVO66CmP3A324mtu1i3KswHbXttaLRb5Iq,USER,17,2,5,1
+19,HR_T2_M2,Member,member.hr.team2.2@vardhman.com,$2b$12$ElH7ANeAthWQEjiU.kDvwuuiibC5LR.dYEwo7M5rQKCd.XL3p/cV6,USER,17,2,5,1
+20,Operations_H,DeptHead,head.operations@vardhman.com,$2b$12$.eTb0ny1FAje/4xHntNSdOYbBAbEbXYwShtLudDhF1DrNb0n/c0jO,USER,1,3,3,1
+21,Operations_T1_L,TeamLead,lead.operations.team1@vardhman.com,$2b$12$Rnjc18RjR88KVTAt.GIPFuiwY7.wRIOhjhNNQYeWxerC2Q87mhxWe,USER,20,3,4,1
+22,Operations_T1_M1,Member,member.operations.team1.1@vardhman.com,$2b$12$N9x7rDTqITRB3dsDigitn.tiU.QXEV.sVXNeB1SkDhxuSHUhXsL/G,USER,21,3,5,1
+23,Operations_T1_M2,Member,member.operations.team1.2@vardhman.com,$2b$12$.wJkc.dppCXVHOTTmnxipedAbmvK/qROpAgmx/SnrRCldaDgstDmq,USER,21,3,5,1
+24,Operations_T2_L,TeamLead,lead.operations.team2@vardhman.com,$2b$12$0sXswEkUfCqSYBnhdkFVO.Mf2T289tvzYU7KZV3zP6TV13efXmh9i,USER,20,3,4,1
+25,Operations_T2_M1,Member,member.operations.team2.1@vardhman.com,$2b$12$jJbqIqc.WmAep6GDmldzMu6UF2A9pwwcwUbfvYXXMPXSRedq7onFW,USER,24,3,5,1
+26,Operations_T2_M2,Member,member.operations.team2.2@vardhman.com,$2b$12$24AiluVVNEBd31TIWULo8ONbXlh/bZHWOPy9FbX/wHD1sV0dpro5G,USER,24,3,5,1
+27,Engineering_H,DeptHead,head.engineering@vardhman.com,$2b$12$b26iMPoibHIjMEJl2dh3CuYf.hwJPiNLYudfRFvCFdSmWa6AJ2W8a,USER,1,4,3,1
+28,Engineering_T1_L,TeamLead,lead.engineering.team1@vardhman.com,$2b$12$mH8AWc8I6jH4sWntBmTg2etcNtJu.b8Nx.A6UuUgWS2Ud2k/o1hLy,USER,27,4,4,1
+29,Engineering_T1_M1,Member,member.engineering.team1.1@vardhman.com,$2b$12$razqjAEYB7LdEDsHksavQecAbo4zCNW928jx9LD7sHx3rIEHLiK0.,USER,28,4,5,1
+30,Engineering_T1_M2,Member,member.engineering.team1.2@vardhman.com,$2b$12$vuKyXRc.wDYpE54uuxvS1elCKAV4ymoX6C9Lv2ZdQ1Ph7o0BEtTti,USER,28,4,5,1
+31,Engineering_T2_L,TeamLead,lead.engineering.team2@vardhman.com,$2b$12$ZjpElYveCKw6lWbCz6zIyuL8Y7efY0.LYOY7jwCTSEva6CAOr2aTi,USER,27,4,4,1
+32,Engineering_T2_M1,Member,member.engineering.team2.1@vardhman.com,$2b$12$ezhKwisE4xB/1ioP0kCfQudx.oU6ep/Gadxj/UULhd80YjulfbGpq,USER,31,4,5,1
+33,Engineering_T2_M2,Member,member.engineering.team2.2@vardhman.com,$2b$12$eLJONGUqfIrarvMFwkio6eIko1H4O6av6j71IwfX7ATnzb6DftY3y,USER,31,4,5,1
+34,Compliance_H,DeptHead,head.compliance@vardhman.com,$2b$12$HDCM0eJYWQ51bZ.x8MV4cuChd/uXMP7QK7PGBo86n6AJXHxm37DOW,USER,1,5,3,1
+35,Compliance_T1_L,TeamLead,lead.compliance.team1@vardhman.com,$2b$12$vWnr8zbhfB.eQB1DvuSZAenMZJjV2xyWsfICLoRqudOX4zfbCHBC2,USER,34,5,4,1
+36,Compliance_T1_M1,Member,member.compliance.team1.1@vardhman.com,$2b$12$ViHfHKamIiEC2Hd6X8uHA.Vb5hr0oHTXxFB/T3jAfp7VVUzIEd07a,USER,35,5,5,1
+37,Compliance_T1_M2,Member,member.compliance.team1.2@vardhman.com,$2b$12$gudGdQG3TzCtW1Gn6H/Mo.xNkqq31JPKBpu04TEgjMJcsBFXvA2Oi,USER,35,5,5,1
+38,Compliance_T2_L,TeamLead,lead.compliance.team2@vardhman.com,$2b$12$WY5aiJ4BDK7j7LdLEGwPRu.hZoCKzY4nmx4SVCB7Ar6aP/Tre4/..,USER,34,5,4,1
+39,Compliance_T2_M1,Member,member.compliance.team2.1@vardhman.com,$2b$12$99feaQbRGuJ9TeFp.4dss.nBY57oHRfI14l6ivT6U40uV9/2IwUBu,USER,38,5,5,1
+40,Compliance_T2_M2,Member,member.compliance.team2.2@vardhman.com,$2b$12$eMmKjs.7fu97GhD1neS5QebsmfiF81M/C9Q6sbAIeyv8.2aGdM3VC,USER,38,5,5,1

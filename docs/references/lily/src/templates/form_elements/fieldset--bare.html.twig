@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Bare fieldset that renders children without any wrapper markup.
+ *
+ * Used for composite form elements (checkboxes/radios) nested inside
+ * widgets that already provide their own grouping (e.g. details elements
+ * in the grouped_checkboxes widget).
+ */
+#}
+{% if errors %}
+  <div class="text-danger pt-1 pb-1"><b>{{ errors }}</b></div>
+{% endif %}
+{{ children }}

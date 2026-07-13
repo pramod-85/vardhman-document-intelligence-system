@@ -1,0 +1,122 @@
+{#
+/**
+ * @file
+ * Lily theme override for the cookie consent settings popup.
+ *
+ * Structurally identical to the module-base template at
+ * web/modules/custom/website_cookie_consent/templates/website-cookie-consent-popup.html.twig
+ * — keep the data-attributes (data-cookie-consent, data-cookie-category,
+ * data-cookie-required, data-cookie-active, data-cookie-label,
+ * data-cookie-consent-section) and class hooks unchanged so the JS
+ * behaviour in consent-banner.js continues to work without modification.
+ *
+ * The dialog gets an additional `--lily` modifier class so the lily
+ * theme can ship its own CSS later (font, button colours, spacing
+ * tokens) without touching the module's base styles.
+ *
+ * See module template for the full list of available variables.
+ */
+#}
+<div id="cookie-consent-popup"
+     class="cookie-consent-popup cookie-consent-popup--lily"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="cookie-consent-popup-title"
+     hidden>
+  <div class="cookie-consent-popup__backdrop" data-cookie-consent="close-popup"></div>
+  <div class="cookie-consent-popup__dialog">
+
+    <header class="cookie-consent-popup__header">
+      <h2 id="cookie-consent-popup-title" class="cookie-consent-popup__title">
+        {{ 'Cookie Preferences'|t }}
+      </h2>
+      <button type="button"
+              class="cookie-consent-popup__close"
+              data-cookie-consent="close-popup"
+              aria-label="{{ 'Close'|t }}">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </header>
+
+    <div class="cookie-consent-popup__body">
+      <div class="cookie-consent-popup__description">
+        <p>{{ popup_description }}</p>
+        <p class="cookie-consent-popup__policy-links">
+          <a href="{{ cookie_policy_url }}">{{ 'Cookie Policy'|t }}</a>
+          <span aria-hidden="true" class="cookie-consent-popup__policy-sep">·</span>
+          <a href="{{ privacy_policy_url }}">{{ 'Privacy Policy'|t }}</a>
+        </p>
+      </div>
+
+      <ul class="cookie-consent-popup__categories" role="list">
+        {% for category in categories %}
+          {% if category.enabled %}
+            <li class="cookie-consent-popup__category{% if category.required %} cookie-consent-popup__category--required{% endif %}">
+              <input type="checkbox"
+                     id="cookie-consent-popup-cat-{{ category.id }}"
+                     class="cookie-consent-popup__checkbox"
+                     value="{{ category.id }}"
+                     data-cookie-category="{{ category.id }}"
+                     data-cookie-required="{{ category.required ? '1' : '0' }}"
+                     {% if category.required %}checked disabled{% endif %} />
+              <div class="cookie-consent-popup__category-content">
+                <div class="cookie-consent-popup__category-header">
+                  <label for="cookie-consent-popup-cat-{{ category.id }}"
+                         class="cookie-consent-popup__category-name">{{ category.label }}</label>
+                  <span class="cookie-consent-popup__category-status">
+                    {% if category.required %}
+                      <span class="cookie-consent-popup__pill cookie-consent-popup__pill--required">
+                        {{ 'Always active'|t }}
+                      </span>
+                    {% else %}
+                      <span class="cookie-consent-popup__pill cookie-consent-popup__pill--active"
+                            data-cookie-active="{{ category.id }}"
+                            hidden>
+                        {{ 'Active'|t }}
+                      </span>
+                    {% endif %}
+                  </span>
+                </div>
+                {% if category.description %}
+                  <p class="cookie-consent-popup__category-description">
+                    {{ category.description }}
+                  </p>
+                {% endif %}
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    <footer class="cookie-consent-popup__footer">
+      <div class="cookie-consent-popup__actions">
+        <button type="button"
+                class="cookie-consent-popup__btn cookie-consent-popup__btn--accept"
+                data-cookie-consent="accept-selected">
+          <span data-cookie-label="accept">{{ accept_label }}</span>
+          <span data-cookie-label="update" hidden>{{ update_label }}</span>
+        </button>
+        <button type="button"
+                class="cookie-consent-popup__btn cookie-consent-popup__btn--decline"
+                data-cookie-consent="decline-optional">
+          {{ decline_label }}
+        </button>
+      </div>
+
+      <div class="cookie-consent-popup__withdraw"
+           data-cookie-consent-section="withdraw"
+           hidden>
+        <p class="cookie-consent-popup__withdraw-text">
+          {{ withdrawal_explanation_text }}
+        </p>
+        <button type="button"
+                class="cookie-consent-popup__btn cookie-consent-popup__btn--withdraw"
+                data-cookie-consent="withdraw-from-popup">
+          {{ withdraw_label }}
+        </button>
+      </div>
+    </footer>
+
+  </div>
+</div>

@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Custom form template for the ManageLEI website contact form.
+ *
+ * Matches the original HTML structure from the static site so that
+ * styles.css .form-group / .form-row rules apply directly.
+ */
+#}
+<form{{ attributes }} novalidate="novalidate">
+  {{ element.form_build_id }}
+  {{ element.form_id }}
+
+  <div class="form-group">
+    {{ element.name }}
+  </div>
+
+  <div class="form-group">
+    {{ element.organisation }}
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      {{ element.mobile }}
+    </div>
+    <div class="form-group">
+      {{ element.email }}
+    </div>
+  </div>
+
+  <div class="form-group">
+    {{ element.message }}
+  </div>
+
+  <div class="form-actions">
+    {{ element.actions }}
+  </div>
+</form>

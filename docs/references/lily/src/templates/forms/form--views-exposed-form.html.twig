@@ -1,0 +1,27 @@
+<div class='card mt-8 mb-8'>
+  <div class='card-body'>
+    <div class='table-filter-card-ico'>
+      <i class="fa-solid fa-filter"></i>
+    </div>
+    <form{{ attributes }}>
+      <div class='row align-items-end'>
+        {% for key, child in element %}
+          {% if key|first != '#' %}
+            {% if key != 'actions' and child['#type'] != null and child['#type'] != 'hidden' %}
+              {% if 'visually-hidden' not in child['#attributes']['class'] %}
+                {% if child['#type'] == 'container' or child['#type'] == 'fieldset' %}
+                  <div class='col-lg-4 col-md-6 col-12 views-exposed-compound-filter'>{{ child }}</div>
+                {% else %}
+                  <div class='col-lg-2 col-md-4 col-sm-6 col-12'>{{ child }}</div>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+            {% if key == 'actions' %}
+              <div class='col-12 mt-3'>{{ child }}</div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </form>
+  </div>
+</div>

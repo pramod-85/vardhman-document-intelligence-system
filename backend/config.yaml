@@ -1,0 +1,28 @@
+codebase:
+  environment: "development"
+
+doc_storage:
+  base_url: "./data/documents"
+
+llm:
+  # If connecting via an SSH Tunnel, run the following command in your terminal:
+  # ssh -L 11434:localhost:11434 username@remote_host_ip
+  base_url: "http://localhost:11434"
+  username: ""
+  password: ""
+  general_model: "glm-4.7-flash-32k:latest"
+  embedding_model: "nomic-embed-text"
+
+database:
+  db_user: "dev_db_user"
+  db_pass: "dev_db_password"
+  db_url: "sqlite:///./data/database/vdis.db"
+  db_table_prefix: "vdis_"
+
+jwt:
+  access_token_expire_minutes: 15
+  refresh_token_expire_days: 7
+  secret_key: "development_only_secret_key_change_in_production"
+
+recovery:
+  rescue_password_hash: 'pbkdf2:sha256:600000\'

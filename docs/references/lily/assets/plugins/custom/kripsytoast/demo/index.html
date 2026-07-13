@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KripsyToast — playground</title>
+  <link rel="stylesheet" href="../kripsytoast.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>KripsyToast</h1>
+          <p class="lede">
+            Secure, tiny, dependency-free toast notifications. This playground
+            mirrors the original
+            <a href="https://codeseven.github.io/toastr/demo.html" target="_blank" rel="noopener">toastr demo</a>
+            for drop-in familiarity. Open this file directly in a browser — no
+            server needed. Using the <strong>readable</strong> build.
+          </p>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle colour theme">
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-toggle__label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <form id="playground" class="playground" onsubmit="return false;">
+      <div class="grid">
+
+        <!-- Column 1: text, checkboxes, action buttons -->
+        <fieldset class="col col--1">
+          <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="Enter a title ..." value="Miracle Max Says">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" rows="3" placeholder="Enter a message ...">Have fun storming the castle!</textarea>
+          </div>
+
+          <label class="check"><input type="checkbox" id="closeButton"> Close Button</label>
+          <label class="check"><input type="checkbox" id="onclick"> Add behavior on toast click</label>
+          <label class="check"><input type="checkbox" id="debug"> Debug (log to event panel)</label>
+          <label class="check"><input type="checkbox" id="progressBar" checked> Progress Bar</label>
+          <label class="check"><input type="checkbox" id="progressBarReverse" checked> Reverse progress (100% &rarr; 0%)</label>
+          <label class="check"><input type="checkbox" id="preventDuplicates"> Prevent Duplicates</label>
+          <label class="check"><input type="checkbox" id="forceClearIgnoreFocus"> Force clear (ignore focus)</label>
+          <label class="check"><input type="checkbox" id="newestOnTop" checked> Newest on top</label>
+          <label class="check"><input type="checkbox" id="tapToDismiss" checked> Tap to dismiss</label>
+          <label class="check"><input type="checkbox" id="closeOnHover"> Close on hover-leave</label>
+          <label class="check"><input type="checkbox" id="escapeHtml" checked> Escape HTML (secure)</label>
+
+          <div class="field">
+            <label for="maxVisible">Max visible (queue over this)</label>
+            <input type="number" id="maxVisible" value="5" min="1">
+          </div>
+
+          <div class="actions">
+            <button type="button" id="show" class="btn btn--primary">Show Toast</button>
+            <button type="button" id="clear" class="btn btn--danger">Clear Toasts</button>
+            <button type="button" id="clear-last" class="btn btn--danger">Clear Last Toast</button>
+          </div>
+        </fieldset>
+
+        <!-- Column 2: radio groups (Toast Type + Position) -->
+        <fieldset class="col col--2">
+          <legend>Toast Type</legend>
+          <label class="radio"><input type="radio" name="type" value="success" checked> Success</label>
+          <label class="radio"><input type="radio" name="type" value="info"> Info</label>
+          <label class="radio"><input type="radio" name="type" value="warning"> Warning</label>
+          <label class="radio"><input type="radio" name="type" value="error"> Error (sticky)</label>
+
+          <legend class="legend--spaced">Position</legend>
+          <label class="radio"><input type="radio" name="position" value="kt-top-right" checked> Top Right</label>
+          <label class="radio"><input type="radio" name="position" value="kt-bottom-right"> Bottom Right</label>
+          <label class="radio"><input type="radio" name="position" value="kt-bottom-left"> Bottom Left</label>
+          <label class="radio"><input type="radio" name="position" value="kt-top-left"> Top Left</label>
+          <label class="radio"><input type="radio" name="position" value="kt-top-full-width"> Top Full Width</label>
+          <label class="radio"><input type="radio" name="position" value="kt-bottom-full-width"> Bottom Full Width</label>
+          <label class="radio"><input type="radio" name="position" value="kt-top-center"> Top Center</label>
+          <label class="radio"><input type="radio" name="position" value="kt-bottom-center"> Bottom Center</label>
+        </fieldset>
+
+        <!-- Column 3: easings and methods -->
+        <fieldset class="col col--3">
+          <div class="field">
+            <label for="showEasing">Show Easing</label>
+            <input type="text" id="showEasing" value="swing">
+          </div>
+          <div class="field">
+            <label for="hideEasing">Hide Easing</label>
+            <input type="text" id="hideEasing" value="linear">
+          </div>
+          <div class="field">
+            <label for="showMethod">Show Method</label>
+            <input type="text" id="showMethod" value="fadeIn" list="show-methods">
+            <datalist id="show-methods">
+              <option value="fadeIn"></option>
+              <option value="slideDown"></option>
+              <option value="show"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="hideMethod">Hide Method</label>
+            <input type="text" id="hideMethod" value="fadeOut" list="hide-methods">
+            <datalist id="hide-methods">
+              <option value="fadeOut"></option>
+              <option value="slideUp"></option>
+              <option value="hide"></option>
+            </datalist>
+          </div>
+        </fieldset>
+
+        <!-- Column 4: durations and timeouts -->
+        <fieldset class="col col--4">
+          <div class="field">
+            <label for="showDuration">Show Duration (ms)</label>
+            <input type="number" id="showDuration" value="300">
+          </div>
+          <div class="field">
+            <label for="hideDuration">Hide Duration (ms)</label>
+            <input type="number" id="hideDuration" value="1000">
+          </div>
+          <div class="field">
+            <label for="timeOut">Time out (ms, 0 = sticky)</label>
+            <input type="number" id="timeOut" value="7000">
+          </div>
+          <div class="field">
+            <label for="extendedTimeOut">Extended time out (ms)</label>
+            <input type="number" id="extendedTimeOut" value="2000">
+          </div>
+        </fieldset>
+
+      </div><!-- /.grid -->
+
+      <div class="panels">
+        <section class="panel">
+          <h2>Callbacks &amp; events</h2>
+          <p class="hint">Subscribes via <code>KripsyToast.subscribe()</code>; also shows per-toast <code>onShown</code>, <code>onHidden</code>, <code>onclick</code>, <code>onCloseClick</code>.</p>
+          <pre id="log" aria-live="polite"></pre>
+          <button type="button" id="clear-log" class="btn btn--ghost">Clear log</button>
+        </section>
+
+        <section class="panel">
+          <h2>Code preview</h2>
+          <p class="hint">Copy this into your app to reproduce the toast above.</p>
+          <pre id="code"></pre>
+        </section>
+      </div>
+    </form>
+  </main>
+
+  <script src="../kripsytoast.js"></script>
+  <script src="./demo.js"></script>
+</body>
+</html>

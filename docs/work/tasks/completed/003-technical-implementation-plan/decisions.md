@@ -1,0 +1,14 @@
+# Decisions: 003: Technical implementation plan
+
+- **Table Prefixing**: All database tables will use a prefix (e.g. `vdis_`) loaded from `config.yaml` to prevent collisions.
+- **Bootstrap Phase**: The Super Admin is created via a CLI script. The Super Admin then creates System Admin and Org Admin accounts. The Org Admin then creates designations, departments, teams, and regular users.
+- **Single Database & User Connection**: Maintain a single database connection. Prevent SQL injection using parameterized queries (SQLAlchemy ORM) and strict input sanitization.
+- **Future Reporting Read Replica**: For later versions handling massive data, design a separate read-optimized database with a read-only user connection. The main system will sync updates to this reporting database.
+- **Frontend Build Delivery**: Vite compiles static frontend assets into `frontend/dist/`. In production/demo profiles, the FastAPI backend mounts this directory to serve the static UI directly, avoiding the need for a separate web server.
+- **Mobile-First & Minimal HTML/CSS**: Develop the frontend with a mobile-first responsive layout, using minimal and semantic HTML markup to keep the DOM tree light. Configure Tailwind CSS to compile and load only the critical styles to ensure fast page rendering.
+- **Hierarchy Role & History Management**: Separated department heads and team leads into `{prefix}department_head` and `{prefix}team_lead` tables with `is_active` boolean columns. Used partial unique indexes to guarantee only one active MAIN assignment per department or team at any time while retaining history.
+- **Autoincrement primary keys**: Enforced a single autoincremented serial `id` primary key for all database tables (including junction, blacklist, and system configuration tables) to ensure ORM mapping consistency.
+- **Dynamic Document Storage Paths**: Configured the document storage base path (`doc_storage_base_path`) to load dynamically from `config.yaml`, supporting both relative directories for development (one folder level up from `app/main.py`) and remote S3 buckets for production.
+- **VARCHAR Size Optimizations**: Shrunk column sizes for closed-vocabulary columns (e.g. `user.role` to `VARCHAR(12)`, `audit_log.action` to `VARCHAR(6)`, `heuristic_rule.rule_type` to `VARCHAR(7)`, and `status` fields to `VARCHAR(8)` or `VARCHAR(14)`) to match their maximum expected lengths.
+- **Chat Descriptions and Keyword Search**: Added a `description` column (type `TEXT`) to the `{prefix}chat_session` table. The local LLM will automatically generate and update session summaries after the first 3 turns, enabling user keyword searches on the frontend.
+- **Document-Type Specific Chunking**: Set deterministic, file-type tailored chunking strategies (e.g. sheet-based chunking for XLS, slide-based chunking for PPT, heading-based chunking with 800-token soft limits and 120-token overlaps for PDF/Word/Markdown) to preserve context.

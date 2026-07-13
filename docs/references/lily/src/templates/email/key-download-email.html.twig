@@ -1,0 +1,156 @@
+{#
+/**
+ * @file
+ * Branded key download email (lily theme override).
+ *
+ * Direction-aware key delivery:
+ * - Inbound (system-generated): public key link.
+ * - Outbound (system-generated): private key link.
+ *
+ * Variables:
+ * - account_name: The account name.
+ * - recipient_name: The recipient's name.
+ * - links: Array with optional 'inbound' and/or 'outbound' keys.
+ *   Each contains: url, expires_formatted, direction, key_type.
+ * - expires_hours: Number of hours until links expire.
+ * - site_name: Site name.
+ * - site_slogan: Site slogan.
+ */
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'API Key Download Links'|t }}</title>
+  <!--[if !mso]><!-->
+  <style>
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    @media only screen and (max-width: 480px) {
+      .ml-wrap { padding: 16px 8px !important; }
+      .ml-pad  { padding-left: 20px !important; padding-right: 20px !important; }
+    }
+  </style>
+  <!--<![endif]-->
+</head>
+<body class="ml-body" style="margin:0; padding:0; font-family:Inter, 'Segoe UI', Arial, Helvetica, sans-serif; background-color:#F8F2EC; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-body" style="background-color:#F8F2EC;">
+    <tr>
+      <td align="center" class="ml-wrap" style="padding:32px 16px;">
+        <!--[if mso]><table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-card" style="max-width:640px; background-color:#ffffff; border-radius:12px; border:1px solid #F4F4F4; overflow:hidden;">
+
+          {# Logo #}
+          <tr>
+            <td align="center" class="ml-pad" style="padding:32px 32px 12px 32px;">
+              {% if logo_data_uri is defined and logo_data_uri %}
+                <img src="{{ logo_data_uri }}" alt="ManageLEI" width="160" style="max-height:40px; display:block;" />
+              {% else %}
+                <p class="ml-fallback-logo" style="margin:0; font-size:22px; font-weight:700; color:#181C32;">{{ 'ManageLEI'|t }}</p>
+              {% endif %}
+            </td>
+          </tr>
+
+          {# Blue accent line #}
+          <tr>
+            <td class="ml-pad" style="padding:0 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr><td style="border-top:2px solid #3E97FF; font-size:0; line-height:0;">&nbsp;</td></tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Content #}
+          <tr>
+            <td class="ml-pad" style="padding:24px 32px;">
+              <p class="ml-text-heading" style="margin:0 0 16px 0; color:#181C32; font-size:15px; line-height:1.5; font-weight:500;">
+                {{ 'Dear @name,'|t({'@name': recipient_name|default('User')}) }}
+              </p>
+
+              <p class="ml-text-body" style="margin:0 0 24px 0; color:#5E6278; font-size:14px; line-height:1.7;">
+                {{ 'API key download links have been generated for account <strong>@account</strong>. Please use the links below to download the keys.'|t({'@account': account_name}) }}
+              </p>
+
+              {# Inbound public key section — primary blue #}
+              {% if links.inbound %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 16px 0; border-left:4px solid #3E97FF; border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td class="ml-key-section" style="padding:16px 20px; background-color:#F9F9F9;">
+                    <p class="ml-text-heading" style="margin:0 0 6px 0; color:#181C32; font-size:15px; font-weight:600;">
+                      {{ 'Inbound Public Key'|t }}
+                    </p>
+                    <p class="ml-text-muted" style="margin:0 0 12px 0; color:#A1A5B7; font-size:13px; line-height:1.5;">
+                      {{ 'Use this key to encrypt requests sent to the API.'|t }}
+                    </p>
+                    <a href="{{ links.inbound.url }}" style="display:inline-block; padding:10px 22px; background-color:#3E97FF; color:#ffffff; text-decoration:none; border-radius:8px; font-size:14px; font-weight:600; box-shadow:0 4px 12px rgba(62,151,255,0.25);">
+                      {{ 'Download Inbound Public Key'|t }}
+                    </a>
+                    <p class="ml-text-muted" style="margin:12px 0 0 0; color:#A1A5B7; font-size:12px;">
+                      {{ 'Expires: @expires'|t({'@expires': links.inbound.expires_formatted}) }}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+
+              {# Outbound private key section — success green #}
+              {% if links.outbound %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px 0; border-left:4px solid #50CD89; border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td class="ml-key-section" style="padding:16px 20px; background-color:#F9F9F9;">
+                    <p class="ml-text-heading" style="margin:0 0 6px 0; color:#181C32; font-size:15px; font-weight:600;">
+                      {{ 'Outbound Private Key'|t }}
+                    </p>
+                    <p class="ml-text-muted" style="margin:0 0 12px 0; color:#A1A5B7; font-size:13px; line-height:1.5;">
+                      {{ 'Use this key to decrypt encrypted API responses.'|t }}
+                    </p>
+                    <a href="{{ links.outbound.url }}" style="display:inline-block; padding:10px 22px; background-color:#50CD89; color:#ffffff; text-decoration:none; border-radius:8px; font-size:14px; font-weight:600; box-shadow:0 4px 12px rgba(80,205,137,0.25);">
+                      {{ 'Download Outbound Private Key'|t }}
+                    </a>
+                    <p class="ml-text-muted" style="margin:12px 0 0 0; color:#A1A5B7; font-size:12px;">
+                      {{ 'Expires: @expires'|t({'@expires': links.outbound.expires_formatted}) }}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+
+              {# Security warning — Lily warning palette #}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-warning" style="margin:0 0 24px 0; border:1px solid #F6C000; border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td class="ml-warning" style="padding:16px 20px; background-color:#FDF2CC;">
+                    <p class="ml-warning-text" style="margin:0 0 8px 0; color:#624D00; font-size:14px; font-weight:700;">
+                      {{ 'Important Security Information:'|t }}
+                    </p>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr><td class="ml-warning-text" style="padding:3px 0; color:#624D00; font-size:13px; line-height:1.5;">&#8226;&nbsp; {{ 'Each link can only be used once.'|t }}</td></tr>
+                      <tr><td class="ml-warning-text" style="padding:3px 0; color:#624D00; font-size:13px; line-height:1.5;">&#8226;&nbsp; {{ 'Links will expire in @hours hours.'|t({'@hours': expires_hours}) }}</td></tr>
+                      <tr><td class="ml-warning-text" style="padding:3px 0; color:#624D00; font-size:13px; line-height:1.5;">&#8226;&nbsp; {{ 'Store the downloaded keys securely.'|t }}</td></tr>
+                      <tr><td class="ml-warning-text" style="padding:3px 0; color:#624D00; font-size:13px; line-height:1.5;">&#8226;&nbsp; {{ 'Do not share these links with unauthorized personnel.'|t }}</td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <p class="ml-text-body" style="margin:0 0 16px 0; color:#5E6278; font-size:14px; line-height:1.7;">
+                {{ 'If you did not request these download links or have any questions, please contact support immediately.'|t }}
+              </p>
+            </td>
+          </tr>
+
+          {# Footer #}
+          <tr>
+            <td class="ml-pad ml-footer" style="padding:16px 32px; border-top:1px solid #F4F4F4; text-align:center;">
+              <p class="ml-text-muted" style="margin:0; color:#A1A5B7; font-size:12px; line-height:1.5;">
+                Copyright &copy; {{ site_name }} {{ site_slogan }} {{ 'now'|date('Y') }} | All rights reserved
+              </p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

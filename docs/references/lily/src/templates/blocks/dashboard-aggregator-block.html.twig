@@ -1,0 +1,50 @@
+{#
+  /**
+   * @file
+   * Template for an individual aggregate block.
+   *
+   * Variables:
+   * - count: A numeric value.
+   * - link: A URL.
+   */
+#}
+{% set title_class = title == 'Lapsed' ? 'red' : (title == 'Active' ? 'green' : (title == 'About to Lapsed' ? 'yellow' : 'default')) %}
+
+{% if title == 'Total' %}
+  {% set icon_class = 'fa-border-all' %}
+{% endif %}
+
+{% if title == 'Active' %}
+  {% set icon_class = 'fa-circle-check' %}
+{% endif %}
+
+{% if title == 'About to Lapsed' %}
+  {% set icon_class = 'fa-hourglass-start' %}
+{% endif %}
+
+{% if title == 'Lapsed' %}
+  {% set icon_class = 'fa-calendar-xmark' %}
+{% endif %}
+
+{% if title == 'Accounts' %}
+  {% set icon_class = 'fa-building-columns' %}
+{% endif %}
+
+{% if title == 'Account Managers' %}
+  {% set icon_class = 'fa-user' %}
+{% endif %}
+
+{% if title == 'Account Employee' %}
+  {% set icon_class = 'fa-solid fa-users' %}
+{% endif %}
+
+<div class="card h-100 dashboard-card">
+  <div class="card-body {{title_class}}">
+    <i class="card-icon fs-1 fa-solid {{icon_class}}"></i>
+    <p>{{ count }}</p>
+    <h2>{{ title }}</h2>
+    <a href="{{ link }}" target="_blank" class="stretched-link">
+      View Details <i class="fa-solid fa-link"></i>
+    </a>
+  </div>
+</div>

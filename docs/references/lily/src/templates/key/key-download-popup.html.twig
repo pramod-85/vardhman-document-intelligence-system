@@ -1,0 +1,124 @@
+{#
+/**
+ * @file
+ * Lily-branded key download popup.
+ *
+ * Variables:
+ * - inbound_key: The inbound public key PEM content (or NULL).
+ * - outbound_key: The outbound private key PEM content (or NULL).
+ * - inbound_download_url: URL to download the inbound public key.
+ * - outbound_download_url: URL to download the outbound private key.
+ * - account_name: The account name.
+ */
+#}
+<div class="ml-key-download-popup">
+  <p class="ml-popup-desc">
+    {{ 'Download keys for account: <strong>@account</strong>'|t({'@account': account_name}) }}
+  </p>
+
+  {% if inbound_key or outbound_key %}
+    <div class="ml-key-list">
+      {% if inbound_key %}
+        <div class="ml-key-card ml-key-card--inbound">
+          <h4 class="ml-key-card__title">{{ 'Inbound Public Key'|t }}</h4>
+          <p class="ml-key-card__desc">{{ 'Provide this to the client so they can encrypt requests sent to the API.'|t }}</p>
+          <a href="{{ inbound_download_url }}" class="ml-btn ml-btn--primary" download>
+            <span class="ml-btn__icon">&#x2B73;</span> {{ 'Download Inbound Public Key'|t }}
+          </a>
+        </div>
+      {% endif %}
+
+      {% if outbound_key %}
+        <div class="ml-key-card ml-key-card--outbound">
+          <h4 class="ml-key-card__title">{{ 'Outbound Private Key'|t }}</h4>
+          <p class="ml-key-card__desc">{{ 'Provide this to the client so they can decrypt API responses.'|t }}</p>
+          <a href="{{ outbound_download_url }}" class="ml-btn ml-btn--success" download>
+            <span class="ml-btn__icon">&#x2B73;</span> {{ 'Download Outbound Private Key'|t }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="ml-empty-notice">
+      <p>{{ 'No active system-generated keys found for this API Access.'|t }}</p>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+.ml-key-download-popup {
+  padding: 0.5rem;
+  font-family: Inter, 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+.ml-popup-desc {
+  margin-bottom: 1.5rem;
+  color: #5E6278;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.ml-key-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.ml-key-card {
+  padding: 1rem 1.25rem;
+  background: #F9F9F9;
+  border-radius: 8px;
+  border-left: 4px solid #3E97FF;
+}
+.ml-key-card--outbound {
+  border-left-color: #50CD89;
+}
+.ml-key-card__title {
+  margin: 0 0 0.4rem 0;
+  color: #181C32;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ml-key-card__desc {
+  font-size: 0.825rem;
+  color: #A1A5B7;
+  margin-bottom: 0.85rem;
+  line-height: 1.5;
+}
+.ml-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.15rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: box-shadow .15s ease;
+}
+.ml-btn--primary {
+  background: #3E97FF;
+  box-shadow: 0 4px 12px rgba(62, 151, 255, 0.25);
+}
+.ml-btn--primary:hover {
+  background: #2684f0;
+  color: #fff;
+}
+.ml-btn--success {
+  background: #50CD89;
+  box-shadow: 0 4px 12px rgba(80, 205, 137, 0.25);
+}
+.ml-btn--success:hover {
+  background: #3fba78;
+  color: #fff;
+}
+.ml-btn__icon {
+  font-size: 1rem;
+}
+.ml-empty-notice {
+  padding: 1rem;
+  background: #FDF2CC;
+  border: 1px solid #F6C000;
+  border-radius: 8px;
+  color: #624D00;
+  font-size: 0.875rem;
+}
+</style>

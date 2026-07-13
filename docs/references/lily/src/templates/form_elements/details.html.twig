@@ -1,0 +1,25 @@
+<details{{ attributes.addClass('custom-accordion', 'mb-5') }}>
+  {%
+    set summary_classes = [
+      required ? 'js-form-required',
+      required ? 'form-required',
+      'custom-accordion-header'
+    ]
+  %}
+  {%- if title -%}
+    <summary{{ summary_attributes.addClass(summary_classes) }}>{{ title }}</summary>
+  {%- endif -%}
+
+  <div class="custom-accordion-body">
+    {% if errors %}
+      <div>
+        {{ errors }}
+      </div>
+    {% endif %}
+
+    {{ description }}
+
+    {{ children }}
+    {{ value }}
+  </div>
+</details>

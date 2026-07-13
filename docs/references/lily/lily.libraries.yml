@@ -1,0 +1,362 @@
+# ---------------------------------------------------------------------------
+# Base: loaded globally on every page via lily.info.yml.
+# No CSS — just core Drupal dependencies.
+# ---------------------------------------------------------------------------
+base:
+  version: VERSION
+  css:
+    theme:
+      assets/css/environment-indicator-fix.css: {}
+  js:
+    assets/js/environment-indicator-fix.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
+# ---------------------------------------------------------------------------
+# App: full dashboard framework (Keenthemes + jQuery UI + Bootstrap JS).
+# Attached in html.html.twig only (dashboard pages).
+# ---------------------------------------------------------------------------
+app:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/jquery-ui/css/jquery-ui.min.css: {}
+      assets/vendor_lib/bootstrap/css/bootstrap.min.css: {}
+      assets/fonts/inter/inter.min.css: {}
+      assets/css/lily-custom.css: {}
+      assets/css/lily-app.css: {}
+      assets/css/lily-components.css: {}
+  js:
+    assets/vendor_lib/jquery-ui/js/jquery-ui.min.js: {}
+    assets/vendor_lib/popper/popper.min.js: {}
+    assets/vendor_lib/bootstrap/js/bootstrap.bundle.min.js: {}
+    assets/js/jquery-globals.js: {}
+    assets/js/scripts.bundle.js: {}
+  dependencies:
+    - lily/base
+    - core/jquery
+    - core/drupal.dialog.ajax
+    - core/jquery.form
+    - core/internal.jquery.form
+
+# Backward-compatibility alias so any code referencing lily/global still works.
+global:
+  version: VERSION
+  dependencies:
+    - lily/app
+
+# ---------------------------------------------------------------------------
+# Login: used by the login and TFA pages.
+# Includes Bootstrap (for form-control, btn, etc.) and lily-custom.css
+# (for Keenthemes CSS variables and utility classes).
+# ---------------------------------------------------------------------------
+login:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/bootstrap/css/bootstrap.min.css: {}
+      assets/fonts/inter/inter.min.css: {}
+      assets/css/lily-custom.css: {}
+      assets/css/login_style.css: {}
+  dependencies:
+    - lily/base
+
+page:
+  version: VERSION
+  css:
+    theme:
+      assets/css/page_style.css: {}
+  js:
+    assets/js/custom/dialog-close-button.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+
+paragraphs_keysets:
+  version: VERSION
+  css:
+    theme:
+      assets/css/paragraphs_keysets.css: {}
+
+form:
+  version: VERSION
+  css:
+    theme:
+      assets/css/form_style.css: {}
+
+view_list:
+  version: VERSION
+  css:
+    theme:
+      assets/css/view_list.css: {}
+
+bootstrap5-toggle:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/bootstrap5-toggle/css/bootstrap5-toggle.min.css: {}
+      assets/css/checkbox-switch.css: {}
+  js:
+    assets/plugins/custom/bootstrap5-toggle/js/bootstrap5-toggle.ecmas.min.js: {}
+    assets/js/custom/form-elements/checkbox-switch.js: {}
+
+datatable:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/datatables/datatables.min.css: {}
+  js:
+    assets/vendor_lib/datatables/datatables.min.js: {}
+    assets/js/custom/datatable-config.js: {}
+  dependencies:
+    - core/jquery
+
+copy_api_key:
+  version: VERSION
+  js:
+    assets/js/custom/api-access/copy-api-key.js: {}
+  dependencies:
+    - core/drupal
+
+download_private_key:
+  version: VERSION
+  js:
+    assets/js/custom/api-access/download-private-key.js: {}
+  dependencies:
+    - core/drupal
+
+fontawesome:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/fontawesome/css/solid.min.css: {}
+  js:
+    assets/vendor_lib/fontawesome/js/fontawesome.min.js: { preprocess: false }
+    assets/vendor_lib/fontawesome/js/solid.min.js: { preprocess: false }
+
+cookiealert:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/cookiealert/cookiealert.bundle.css: {}
+  js:
+    assets/plugins/custom/cookiealert/cookiealert.bundle.js: {}
+
+# Lily-side CSS for the website_cookie_consent popup.
+#
+# The module ships its template AND its CSS (consent-banner.css) as the
+# default. Lily overrides the popup template (adds `--lily` modifier on
+# the dialog) and ships its own CSS scoped to that modifier here, so the
+# theme's overridden template is fully self-styled without disturbing the
+# module's defaults.
+#
+# Wired via `libraries-extend` in lily.info.yml against
+# `website_cookie_consent/consent_banner`, so this rides along wherever
+# the module's library is attached.
+cookie-consent-popup-overrides:
+  version: VERSION
+  css:
+    theme:
+      assets/css/cookie-consent-popup-overrides.css: {}
+
+cropper:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/cropper/cropper.bundle.css: {}
+  js:
+    assets/plugins/custom/cropper/cropper.bundle.js: {}
+
+draggable:
+  version: VERSION
+  js:
+    assets/plugins/custom/draggable/draggable.bundle.js: {}
+
+flotcharts:
+  version: VERSION
+  js:
+    assets/plugins/custom/flotcharts/flotcharts.bundle.js: {}
+
+formrepeater:
+  version: VERSION
+  js:
+    assets/plugins/custom/formrepeater/formrepeater.bundle.js: {}
+
+fslightbox:
+  version: VERSION
+  js:
+    assets/plugins/custom/fslightbox/fslightbox.bundle.js: {}
+
+fullcalendar:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/fullcalendar/fullcalendar.bundle.css: {}
+  js:
+    assets/plugins/custom/fullcalendar/fullcalendar.bundle.js: {}
+
+jkanban:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/jkanban/jkanban.bundle.css: {}
+  js:
+    assets/plugins/custom/jkanban/jkanban.bundle.js: {}
+
+jstree:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/jstree/jstree.bundle.css: {}
+  js:
+    assets/plugins/custom/jstree/jstree.bundle.js: {}
+
+leaflet:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/leaflet/leaflet.bundle.css: {}
+  js:
+    assets/plugins/custom/leaflet/leaflet.bundle.js: {}
+
+prismjs:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/prismjs/prismjs.bundle.css: {}
+  js:
+    assets/plugins/custom/prismjs/prismjs.bundle.js: {}
+
+tinymce:
+  version: VERSION
+  js:
+    assets/plugins/custom/tinymce/tinymce.bundle.js: {}
+
+typedjs:
+  version: VERSION
+  js:
+    assets/plugins/custom/typedjs/typedjs.bundle.js: {}
+
+vis-timeline:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/vis-timeline/vis-timeline.bundle.css: {}
+  js:
+    assets/plugins/custom/vis-timeline/vis-timeline.bundle.js: {}
+
+keenicons:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/keenicons/css/keenicons.css: {}
+
+
+ckeditor-classic:
+  version: VERSION
+  js:
+    assets/plugins/custom/ckeditor/ckeditor-classic.bundle.js: {}
+
+ckeditor-inline:
+  version: VERSION
+  js:
+    assets/plugins/custom/ckeditor/ckeditor-inline.bundle.js: {}
+
+ckeditor-balloon:
+  version: VERSION
+  js:
+    assets/plugins/custom/ckeditor/ckeditor-balloon.bundle.js: {}
+
+ckeditor-balloon-block:
+  version: VERSION
+  js:
+    assets/plugins/custom/ckeditor/ckeditor-balloon-block.bundle.js: {}
+
+ckeditor-document:
+  version: VERSION
+  js:
+    assets/plugins/custom/ckeditor/ckeditor-document.bundle.js: {}
+
+select2:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/select2/css/select2.min.css: {}
+  js:
+    assets/vendor_lib/select2/js/select2.full.min.js: {}
+
+moment:
+  version: VERSION
+  js:
+    assets/vendor_lib/moment/moment.min.js: {}
+
+daterangepicker:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/daterangepicker/daterangepicker.min.css: {}
+  js:
+    assets/vendor_lib/daterangepicker/daterangepicker.min.js: {}
+  dependencies:
+    - lily/moment
+
+tiny-slider:
+  version: VERSION
+  css:
+    theme:
+      assets/vendor_lib/tiny-slider/tiny-slider.css: {}
+  js:
+    assets/vendor_lib/tiny-slider/tiny-slider.min.js: {}
+
+# Replaces the deprecated vendored `toastr` 2.1.4 library.
+# Ship readable sources — Drupal's CSS/JS aggregator handles minification
+# in production. Minified copies live next to the source for non-Drupal
+# consumers that copy the folder as a drop-in bundle.
+kripsytoast:
+  version: VERSION
+  css:
+    theme:
+      assets/plugins/custom/kripsytoast/kripsytoast.css: {}
+  js:
+    assets/plugins/custom/kripsytoast/kripsytoast.js: {}
+
+# Drupal messenger → KripsyToast bridge. Attached on-demand by
+# lily_page_attachments_alter() only when the messenger has messages.
+# Long messages (> 100 chars) or mobile viewports auto-switch to full-width.
+kripsytoast-drupal-messages:
+  version: VERSION
+  css:
+    theme:
+      assets/css/kripsytoast-overrides.css: {}
+  js:
+    assets/js/kripsytoast-drupal-messages.js: {}
+  dependencies:
+    - lily/kripsytoast
+    - core/drupal
+    - core/drupalSettings
+
+axios:
+  version: VERSION
+  js:
+    assets/vendor_lib/axios/axios.min.js: {}
+
+lozad:
+  version: VERSION
+  js:
+    assets/vendor_lib/lozad/lozad.min.js: {}
+
+smooth-scroll:
+  version: VERSION
+  js:
+    assets/vendor_lib/smooth-scroll/smooth-scroll.polyfills.min.js: {}
+
+countup:
+  version: VERSION
+  js:
+    assets/vendor_lib/countup/countUp.umd.js: {}
+
+autosize:
+  version: VERSION
+  js:
+    assets/vendor_lib/autosize/autosize.min.js: {}

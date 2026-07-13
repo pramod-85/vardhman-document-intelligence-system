@@ -1,0 +1,24 @@
+{%
+  set classes = [
+    'd-flex',
+    'flex-column',
+    'justify-content-between',
+    'h-100',
+    'hover-scroll-overlay-y',
+    'my-2',
+  ]
+%}
+{% do attributes.addClass(classes) %}
+{% do attributes.setAttribute('id', 'kt_app_sidebar_main') %}
+{% do attributes.setAttribute('data-kt-scroll', 'true') %}
+{% do attributes.setAttribute('data-kt-scroll-activate', 'true') %}
+{% do attributes.setAttribute('data-kt-scroll-height', 'auto') %}
+{% do attributes.setAttribute('data-kt-scroll-dependencies', '#kt_app_header') %}
+{% do attributes.setAttribute('data-kt-scroll-wrappers', '#kt_app_main') %}
+{% do attributes.setAttribute('data-kt-scroll-offset', '5px') %}
+
+{% if content %}
+  <div{{attributes}}>
+    {{ content }}
+  </div>
+{% endif %}

@@ -1,0 +1,39 @@
+{#
+/**
+ * Form element wrapper for widgets inside the keyword restrictions multivalue table.
+ *
+ * Omits the outer Bootstrap row used on full-page node fields so table cells stay
+ * aligned and inputs can span the cell width.
+ */
+#}
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-type-' ~ type|clean_class,
+    'form-item-' ~ name|clean_class,
+    'js-form-item-' ~ name|clean_class,
+    title_display not in ['after', 'before'] ? 'form-no-label',
+    disabled == 'disabled' ? 'form-disabled',
+    'visually-hidden' in element['#attributes']['class'] ? 'visually-hidden',
+    errors ? 'form-item--error',
+    'm-0',
+    'w-100',
+  ]
+%}
+{% set label_display = label_display|default('before') %}
+<div{{ attributes.addClass(classes) }}>
+  {% if label_display in ['before', 'invisible'] %}
+    {{ label }}
+  {% endif %}
+  {% if prefix is not empty %}
+    <span class="field-prefix">{{ prefix }}</span>
+  {% endif %}
+  {{ children }}
+  {% if suffix is not empty %}
+    <span class="field-suffix">{{ suffix }}</span>
+  {% endif %}
+  {% if errors %}
+    <div class="text-danger small mt-1">{{ errors }}</div>
+  {% endif %}
+</div>

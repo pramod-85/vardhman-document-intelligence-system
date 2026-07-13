@@ -1,0 +1,38 @@
+<div class="app-page flex-column flex-column-fluid layout-container m-0" id="kt_app_page">
+  {{ page.header }}
+  <main class="app-wrapper flex-column flex-row-fluid" id="kt_app_wrapper" role="main">
+
+    {% if page.sidebar_first %}
+      <aside id="kt_app_sidebar" role="complementary" class="layout-sidebar-first app-sidebar flex-column" data-kt-drawer="true" data-kt-drawer-name="app-sidebar" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="250px" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+    <div class="layout-content app-main flex-column flex-row-fluid" id="kt_app_main">
+      <div class="d-flex flex-column flex-column-fluid">
+        <div id="kt_app_toolbar" class="app-toolbar pt-5">
+          <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex align-items-stretch">
+            <div class="app-toolbar-wrapper d-flex flex-stack flex-wrap gap-4 w-100">
+              {{ page.content_header }}
+              {{ page.content_above }}
+            </div>
+          </div>
+        </div>
+        {{ page.content }}
+      </div>
+      <div id="kt_app_footer" class="app-footer text-center p-3">
+        <div class="text-dark order-2 order-md-1">
+          <span class="text-muted fw-semibold me-1">Copyright © ManageLEI powered by LEI Register India Private Limited {{ 'now' | date('Y') }} | All rights reserved</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  {% if page.footer %}
+    <footer role="contentinfo">
+      {{ page.footer }}
+    </footer>
+  {% endif %}
+
+</div>

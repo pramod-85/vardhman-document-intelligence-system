@@ -1,0 +1,86 @@
+/**
+ * Cookie consent popup — lily theme overrides.
+ *
+ * Architecture
+ * ------------
+ * The website_cookie_consent module ships a default popup template AND its
+ * matching CSS in `consent-banner.css`. The lily theme overrides the popup
+ * template at:
+ *   web/themes/custom/lily/src/templates/cookie/website-cookie-consent-popup.html.twig
+ *
+ * That overridden template is structurally identical to the module's default
+ * (same BEM class hooks) but adds the `cookie-consent-popup--lily` modifier
+ * on the dialog element, so the lily layer can target its own template
+ * authoritatively without affecting the module's default rendering for
+ * anyone consuming the module without a theme override.
+ *
+ * Scope rule
+ * ----------
+ * Every selector in this file is prefixed with `.cookie-consent-popup--lily`.
+ * That keeps two parallel layers cleanly separated:
+ *   - module CSS  → unscoped, baseline defaults (any consumer)
+ *   - lily CSS    → scoped under `--lily`, owns the lily template's styling
+ * Same values in both layers today; future lily-only visual divergences
+ * (typography, palette, spacing tokens) land here without touching the module.
+ *
+ * Loading
+ * -------
+ * Attached via `libraries-extend` in lily.info.yml on the module's
+ * `website_cookie_consent/consent_banner` library, so this file rides along
+ * automatically wherever the module's library is attached.
+ */
+
+.cookie-consent-popup--lily .cookie-consent-popup__category {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category--required .cookie-consent-popup__category-name {
+  cursor: not-allowed;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #0d9488;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin-top: 3px;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__checkbox:disabled:checked {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category-status {
+  flex-shrink: 0;
+}
+
+.cookie-consent-popup--lily .cookie-consent-popup__category-description {
+  margin: 6px 0 0;
+}

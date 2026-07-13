@@ -1,0 +1,11 @@
+id,team_id,user_id,type,is_active
+1,1,7,MAIN,1
+2,2,10,MAIN,1
+3,3,14,MAIN,1
+4,4,17,MAIN,1
+5,5,21,MAIN,1
+6,6,24,MAIN,1
+7,7,28,MAIN,1
+8,8,31,MAIN,1
+9,9,35,MAIN,1
+10,10,38,MAIN,1

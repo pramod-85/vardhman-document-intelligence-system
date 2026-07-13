@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Theme override for primary and secondary local tasks.
+ *
+ * Uses the nav-line-tabs pattern from the Saul/Metronic design kit.
+ */
+#}
+{% if primary %}
+  <h2 class="visually-hidden">{{ 'Primary tabs'|t }}</h2>
+  <ul class="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold mb-5">
+    {{ primary }}
+  </ul>
+{% endif %}
+{% if secondary %}
+  <h2 class="visually-hidden">{{ 'Secondary tabs'|t }}</h2>
+  <ul class="nav nav-stretch nav-line-tabs fs-6 fw-semibold mb-4">
+    {{ secondary }}
+  </ul>
+{% endif %}

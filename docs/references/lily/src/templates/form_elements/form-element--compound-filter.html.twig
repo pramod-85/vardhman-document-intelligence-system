@@ -1,0 +1,15 @@
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-type-' ~ type|clean_class,
+    'form-item-' ~ name|clean_class,
+    'js-form-item-' ~ name|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ children }}
+  {% if errors %}
+    <div class="text-danger pt-1 pb-1"><b>{{ errors }}</b></div>
+  {% endif %}
+</div>

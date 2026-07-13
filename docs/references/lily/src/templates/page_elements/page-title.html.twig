@@ -1,0 +1,16 @@
+{%
+  set title_classes = [
+    'page-heading',
+    'd-flex',
+    'flex-column',
+    'justify-content-center',
+    'text-dark',
+    'fw-bolder',
+    'fs-1',
+  ]
+%}
+{% do title_attributes.addClass(title_classes) %}
+
+{% if title %}
+  <h1{{ title_attributes }}>{{ title }}</h1>
+{% endif %}

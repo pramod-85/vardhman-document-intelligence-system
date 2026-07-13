@@ -1,0 +1,41 @@
+.password-strength__indicator {
+  background-color: green;
+}
+
+/**
+ * ManageLEI Account Restrictions — keyword multivalue (ManageLEI Search section).
+ *
+ * Aligns the table widget with Lily node form inputs (full-width controls, light
+ * chrome). Section layout uses details--row-layout via lily.theme.
+ */
+.node-form table[id*="mlei-acr-search-keywords"] {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.node-form table[id*="mlei-acr-search-keywords"] thead th {
+  border-bottom-width: 1px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  vertical-align: middle;
+}
+
+.node-form table[id*="mlei-acr-search-keywords"] tbody td {
+  border: 0;
+  vertical-align: middle;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+}
+
+.node-form table[id*="mlei-acr-search-keywords"] tbody tr {
+  background: transparent;
+}
+
+.node-form table[id*="mlei-acr-search-keywords"] .field-multiple-drag-handle {
+  width: 1.25rem;
+  padding-right: 0.25rem;
+}
+
+.node-form table[id*="mlei-acr-search-keywords"] .tabledrag-toggle-weight-wrapper {
+  font-size: 0.875rem;
+}

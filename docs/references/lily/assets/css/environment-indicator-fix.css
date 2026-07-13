@@ -1,0 +1,37 @@
+#environment-indicator {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1100 !important;
+}
+
+body.environment-indicator {
+  --ei-h: 30px;
+  padding-top: var(--ei-h) !important;
+}
+
+/* Website: fixed navbar */
+body.environment-indicator .navbar {
+  top: var(--ei-h) !important;
+}
+
+/* Dashboard: fixed header */
+body.environment-indicator[data-kt-app-header-fixed=true] .app-header {
+  top: var(--ei-h) !important;
+}
+
+/* Dashboard: fixed sidebar (no header) */
+body.environment-indicator[data-kt-app-sidebar-fixed=true] .app-sidebar {
+  top: var(--ei-h) !important;
+}
+
+/* Dashboard: fixed sidebar with fixed header */
+body.environment-indicator[data-kt-app-sidebar-fixed=true][data-kt-app-header-fixed=true]:not([data-kt-app-sidebar-push-header=true]) .app-sidebar {
+  top: calc(var(--bs-app-header-height) + var(--ei-h)) !important;
+}
+
+/* Dashboard: fixed sidebar with fixed header + toolbar */
+body.environment-indicator[data-kt-app-sidebar-fixed=true][data-kt-app-header-fixed=true][data-kt-app-toolbar-fixed=true]:not([data-kt-app-sidebar-push-toolbar=true]) .app-sidebar {
+  top: calc(var(--bs-app-header-height) + var(--bs-app-toolbar-height, 0px) + var(--ei-h)) !important;
+}

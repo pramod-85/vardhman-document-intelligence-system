@@ -1,0 +1,23 @@
+{% set heading_id = attributes.id ~ '-menu'|clean_id %}
+{%
+  set classes = [
+    'flex-column-fluid',
+    'menu',
+    'menu-sub-indention',
+    'menu-column',
+    'menu-rounded',
+    'menu-active-bg',
+    'mb-7',
+  ]
+%}
+{% do attributes.addClass(classes) %}
+{% do attributes.setAttribute('id', 'kt_app_sidebar_menu') %}
+{% do attributes.setAttribute('data-kt-menu', 'true') %}
+{% do attributes.setAttribute('data-kt-menu-expand', 'false') %}
+
+<nav role="navigation" aria-labelledby="{{ heading_id }}"{{ attributes|without('role', 'aria-labelledby') }}>
+  {# Menu. #}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</nav>

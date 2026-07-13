@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Radio option within a composite field using the row layout.
+ *
+ * Renders a Bootstrap form-check radio, designed to sit inside the
+ * inline flex container of fieldset--row-layout.html.twig.
+ */
+#}
+<div class="form-check form-check-custom form-check-solid me-5 mb-2">
+  {{ children }}
+  <label for="{{ element['#id'] }}" class="form-check-label fw-semibold">{{ element['#title'] }}</label>
+</div>

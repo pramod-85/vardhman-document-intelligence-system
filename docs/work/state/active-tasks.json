@@ -1,0 +1,89 @@
+{
+  "tasks": [
+    {
+      "slug": "001-prd-creation",
+      "path": "docs/work/tasks/completed/001-prd-creation",
+      "title": "001: PRD creation",
+      "status": "completed",
+      "started": "2026-07-05T14:23:04+05:30"
+    },
+    {
+      "slug": "002-prd-corrections",
+      "path": "docs/work/tasks/completed/002-prd-corrections",
+      "title": "002: PRD corrections from analysis",
+      "status": "completed",
+      "started": "2026-07-05T20:10:34+05:30"
+    },
+    {
+      "slug": "003-technical-implementation-plan",
+      "path": "docs/work/tasks/completed/003-technical-implementation-plan",
+      "title": "003: Technical implementation plan",
+      "status": "completed",
+      "started": "2026-07-05T23:08:00+05:30"
+    },
+    {
+      "slug": "004-workspace-setup",
+      "path": "docs/work/tasks/completed/004-workspace-setup",
+      "title": "004: Workspace and Dependency Setup",
+      "status": "completed",
+      "started": "2026-07-06T18:59:11.540539"
+    },
+    {
+      "slug": "005-database-initialization-and-auth",
+      "path": "docs/work/tasks/completed/005-database-initialization-and-auth",
+      "title": "005: Database Initialization and Authentication",
+      "status": "completed",
+      "started": "2026-07-06T20:35:17+05:30"
+    },
+    {
+      "slug": "006-admin-api-and-frontend-dashboard",
+      "path": "docs/work/tasks/completed/006-admin-api-and-frontend-dashboard",
+      "title": "006: Admin API and Frontend Dashboard Shell",
+      "status": "completed",
+      "started": "2026-07-06T21:26:01+05:30"
+    },
+    {
+      "slug": "007-org-hierarchy-and-account-management",
+      "path": "docs/work/tasks/completed/007-org-hierarchy-and-account-management",
+      "title": "007: Organizational Hierarchy and Account Management",
+      "status": "completed",
+      "started": "2026-07-07T12:41:29.907699"
+    },
+    {
+      "slug": "008-configurations-ingestion-safety-approvals",
+      "path": "docs/work/tasks/completed/008-configurations-ingestion-safety-approvals",
+      "title": "Configurations, Ingestion, Safety, and Approvals",
+      "status": "completed",
+      "started": "2026-07-08T18:55:24.208876"
+    },
+    {
+      "slug": "009-common-ui-changes",
+      "path": "docs/work/tasks/active/009-common-ui-changes",
+      "title": "Common UI changes",
+      "status": "on_hold",
+      "started": "2026-07-08T18:58:36.699432"
+    },
+    {
+      "slug": "010-external-llm-connection-setup",
+      "path": "docs/work/tasks/completed/010-external-llm-connection-setup",
+      "title": "Setup Connection to External Ollama LLM",
+      "status": "completed",
+      "started": "2026-07-12T10:06:19.675208"
+    },
+    {
+      "slug": "011-parsers-and-rag-indexing",
+      "path": "docs/work/tasks/completed/011-parsers-and-rag-indexing",
+      "title": "Implement Parsers and local Qdrant/Whoosh RAG Indexing",
+      "status": "completed",
+      "started": "2026-07-12T15:53:08.799524"
+    },
+    {
+      "slug": "012-chat-engine-and-sse",
+      "path": "docs/work/tasks/completed/012-chat-engine-and-sse",
+      "title": "Chat Engine, SSE Streaming & Hashed Compliance Logs",
+      "status": "completed",
+      "started": "2026-07-13T12:27:04.191131"
+    }
+  ],
+  "_migrated_v6": true
+}

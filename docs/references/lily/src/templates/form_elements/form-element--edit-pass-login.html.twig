@@ -1,0 +1,27 @@
+
+{%
+  set classes = [
+    'form-group',
+    'js-form-item',
+    'form-item',
+    'form-input-ico',
+    'js-form-type-' ~ type|clean_class,
+    'form-item-' ~ name|clean_class,
+    'js-form-item-' ~ name|clean_class,
+    title_display not in ['after', 'before'] ? 'form-no-label',
+    disabled == 'disabled' ? 'form-disabled',
+    errors ? 'form-item--error',
+  ]
+%}
+<div{{attributes.addClass(classes)}}>
+	<div class="icon d-flex align-items-center justify-content-center">
+		<i class="fa-solid fa-key"></i>
+	</div>
+	{{ children }}
+	{% if errors %}
+<div class="form-item--error-message text-danger">
+
+			{{ errors }}
+		</div>
+	{% endif %}
+</div>

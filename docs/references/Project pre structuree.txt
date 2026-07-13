@@ -1,0 +1,31 @@
+1. the project is "Vardh Document intelligence system", a 100% offline, air-gapped Retrieval-Augmented Generation (RAG) assistant designed for enterprise environments handling sensitive compliance data.
+
+2. Project needs to have following types of user
+    - admin
+    - user
+
+3. Project need to have following entities
+    - department
+    - team
+    - designation
+    - document
+
+4. the department has department head, team has team lead. One team can be the associated with one department but members from the many departments, eg. compliance department has compliance team which can have members from other departments for cross department working. Understand, the user has only one department and one reporting manager but can be in multiple teams of multiple departments. It will be vertical(reporting manager) and horizontal(teams with department and team lead who will be member of the department) organisation.
+
+5. The user can have single designation but can associated with multiple teams of different departments. The admin has rights to add/edit user, create designations and departments, assign designation and department to user. Each user need to have reporting manager. The first admin will be reporting manager to himself. Other admins can have first admin or other admin as reporting manager. The user will have either admin or other user as the reporting manager.
+
+6. all users has right to upload the documents. The documents can have following formats
+    - pdf
+    - word files(doc, docx etc)
+    - spreadsheet(xlsx, xls)
+    - presentation(ppt, pptx)
+    - HTML
+    - JSON
+    - XML
+    - Markdown files
+    - plain text files
+the file will be uploaded into system and scan for the LLM and AI security issues like prompt injection. If any issue find, the file is rejected. If no issue find, the file is saved and put in the approval list. Each user has approval list of documents which is uploaded by the users who are the subordinates or someone send to him for the approval, eg the team member(who may be from same department as team) from the team. He can approve or reject with the reason. Each user have list of the uploaded documents with status. User can reupload the same document which will considered as new version and needs approval. User also can see documents from the organisation work under him/her.
+
+7. the approved document the go into batch process of RAG indigestion. this is the very important part. Now each document chunk need to have tags, user, team, department, general. The user get the answer for the questions from the documents which are in the scope. He uploaded the document, the team leader uploaded for the team, department head uploaded for the department, admin upload for all(general) like HR policies. If user's department/team changes(he was the part of the team/department, now moved to another team/department), the tags need to reflect the new assignment.
+
+8. User will have list of sessions, each session is the conversation between user and AI. The RAG system need to be enterprise grade, IN the conversation also, the scan for LLM security issues like prompt injection need to check

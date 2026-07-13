@@ -1,0 +1,948 @@
+<?php
+
+/**
+ * @file
+ * Theme related functions.
+ */
+
+use Drupal\Core\Cache\Cache;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function lily_preprocess_page(array &$variables): void {
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  if ($route_name === 'user.login') {
+    // Inject status messages for the login page.
+    $variables['page']['lily_messages'] = [
+      '#type' => 'status_messages',
+      '#include_rendered_messages' => TRUE,
+    ];
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for html templates.
+ *
+ * Adds route-based html template suggestions so that templates like
+ * html--user--login.html.twig work regardless of the URL path.
+ * This is necessary because Drupal's default html suggestions are derived
+ * from URL path segments, which break when the path is altered by a
+ * RouteSubscriber (e.g. /user/login -> /login).
+ */
+function lily_theme_suggestions_html_alter(array &$suggestions, array $variables): void {
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  if ($route_name === 'user.login') {
+    $suggestions[] = 'html__user__login';
+  }
+
+  // Clean HTML wrappers for error pages (no app sidebar/toolbar chrome).
+  if ($route_name === 'system.404') {
+    $suggestions[] = 'html__system__404';
+  }
+  if ($route_name === 'system.403') {
+    $suggestions[] = 'html__system__403';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for page templates.
+ *
+ * Same rationale as the html alter above: route-based suggestions are
+ * stable when the URL path changes.
+ */
+function lily_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  if ($route_name === 'user.login') {
+    $suggestions[] = 'page__user__login';
+  }
+
+  // Ensure error page templates are picked up by route name.
+  if ($route_name === 'system.404') {
+    $suggestions[] = 'page__404';
+  }
+  if ($route_name === 'system.403') {
+    $suggestions[] = 'page__403';
+  }
+}
+
+/**
+ * Implements hook_preprocess_block() for block.html.twig.
+ */
+function lily_preprocess_block(&$variables) {
+  if ($variables['base_plugin_id'] == 'system_branding_block') {
+    $dir = 'public://images';
+    if (!is_dir($dir)) {
+      mkdir($dir);
+    }
+
+    if (!file_exists($dir . '/logo.svg')) {
+      $source = \Drupal::theme()->getActiveTheme()->getPath() . '/assets/images/theme/logo.svg';
+      copy($source, $dir . '/logo.svg');
+    }
+    $logo_path = \Drupal::service('file_url_generator')->generate($dir . '/logo.svg')->toString();
+    $variables['site_logo'] = $logo_path;
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_alter().
+ */
+function lily_theme_suggestions_alter(array &$suggestions, array $variables, $hook) {
+  if ($hook == 'form' && !empty($variables['element']['#form_id'])) {
+    $suggestions[] = 'form__' . str_replace('-', '_', $variables['element']['#form_id']);
+    if (!isset($variables['element']['#attributes']['class'])) {
+      return;
+    }
+    if (in_array('node-form', $variables['element']['#attributes']['class'])) {
+      $suggestions[] = 'form__node_form';
+    }
+
+    if (in_array('user-form', $variables['element']['#attributes']['class'])) {
+      $suggestions[] = 'form__user_form';
+    }
+  }
+
+  if ($hook == 'form_element' && !empty($variables['element']['#id'])) {
+    $suggestion = 'form_element__' . str_replace('-', '_', $variables['element']['#id']);
+    $current_route = \Drupal::routeMatch()->getRouteName();
+    if ($current_route === 'user.login' && ($variables['element']['#id'] == 'edit-name' || $variables['element']['#id'] == 'edit-pass')) {
+      $suggestion .= '_login';
+    }
+    $suggestions[] = $suggestion;
+  }
+
+  if ($hook == 'block' && isset($variables['elements']['#id']) && $variables['elements']['#id'] === 'lily_content') {
+    $current_route_name = \Drupal::service('current_route_match')->getRouteName();
+    if ($current_route_name == 'manage_lei_watchlist.listing_page') {
+      $suggestions[] = 'block__lei_watchlist_view';
+    }
+    if ($current_route_name == 'manage_lei_search.lei_detail_page') {
+      $suggestions[] = 'block__lei_search_detail';
+    }
+    // Use a bare block wrapper for public website pages (no app-container padding).
+    $website_routes = [
+      'manage_lei_website.homepage',
+      'manage_lei_website.contact',
+      'manage_lei_website.resources',
+    ];
+    if (in_array($current_route_name, $website_routes) || \Drupal::service('path.matcher')->isFrontPage()) {
+      $suggestions[] = 'block__website_content';
+    }
+  }
+  if ($hook == 'table' && isset($variables['attributes']['id']) && $variables['attributes']['id'] === 'lei-watchlist-view-table') {
+    $suggestions[] = 'table__lei_watchlist_view';
+  }
+  if ($hook == 'table' && isset($variables['attributes']['id']) && $variables['attributes']['id'] === 'lei-search-result-table') {
+    $suggestions[] = 'table__lei_search_result';
+  }
+  if ($hook == 'table' && isset($variables['attributes']['class']) && in_array('lei-search-detail', $variables['attributes']['class'])) {
+    $suggestions[] = 'table__lei_search_detail';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_hook_alter().
+ */
+function lily_theme_suggestions_table_alter(array &$suggestions, array $variables) {
+  // Generic field-multiple-table suggestion first (lowest priority).
+  if (isset($variables['attributes']['class']) && in_array('field-multiple-table', $variables['attributes']['class'])) {
+    $suggestions[] = 'table__field_multiple_table';
+  }
+  // Specific table suggestions last (highest priority) to override the generic.
+  if (isset($variables['attributes']['id']) && str_contains($variables['attributes']['id'], 'field-lei-record-af-list-values')) {
+    $suggestions[] = 'table__field_lei_record_af_list_values';
+  }
+  if (isset($variables['attributes']['id']) && str_contains($variables['attributes']['id'], 'field-api-access-ip-address-list-values')) {
+    $suggestions[] = 'table__field_api_access_ip_address_list_values';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_paragraphs_dropbutton_wrapper_alter(array &$suggestions, array $variables) {
+  $suggestions[] = 'paragraphs_dropbutton_wrapper__add_more';
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_dropbutton_wrapper_alter(array &$suggestions, array $variables) {
+  $current_route_name = \Drupal::service('current_route_match')->getRouteName();
+  if ($current_route_name == 'manage_lei_watchlist.edit_additional_fields') {
+    $suggestions[] = 'dropbutton_wrapper__paragraph_remove';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_field_multiple_value_form_alter(array &$suggestions, array $variables) {
+  if (array_key_exists(0, $variables['element']) && array_key_exists('#paragraph_type', $variables['element'][0])) {
+    $suggestions[] = 'field_multiple_value_form__paragraph';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_Hook_alter().
+ */
+function lily_theme_suggestions_off_canvas_page_wrapper_alter(array &$suggestions, array $variables) {
+  $route_match = \Drupal::routeMatch();
+  $current_route = $route_match->getRouteName();
+  switch ($current_route) {
+    case 'user.login':
+      $suggestions[] = 'off_canvas_page_wrapper__login';
+      break;
+
+    case 'tfa.entry':
+      $suggestions[] = 'off_canvas_page_wrapper__tfa';
+      break;
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function lily_form_alter(&$form, &$form_state, $form_id) {
+  $form['#attached']['library'][] = 'lily/form';
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#attributes']['class'][] = 'btn-primary';
+  }
+  if (isset($form['actions']['cancel'])) {
+    $form['actions']['cancel']['#attributes']['class'][] = 'btn';
+    $form['actions']['cancel']['#attributes']['class'][] = 'btn-light';
+  }
+
+  if ($form_id == 'lei_watchlist_filter_form') {
+    $form['actions']['submit']['#attributes']['class'][] = 'btn-sm';
+    $form['actions']['submit']['#attributes']['class'][] = 'btn-light-primary';
+    $form['actions']['cancel']['#attributes']['class'][] = 'btn-sm';
+  }
+  if ($form_id == 'tfa_setup') {
+    if (isset($form['seed'])) {
+      $form['seed']['#title'] = t('Text code');
+      if (isset($form['actions']['login'])) {
+        $form['actions']['login']['#attributes']['class'][] = 'btn-primary';
+        $form['actions']['login']['#attributes']['class'][] = 'btn-sm';
+      }
+    }
+  }
+  if ($form_id === 'views_exposed_form') {
+    _lily_compound_filter_placeholders($form);
+  }
+
+  lily_attach_form_id($form, $form_id);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function lily_form_user_login_form_alter(&$form, &$form_state, $form_id) {
+  $form['#attributes']['class'][] = 'form';
+  $form['#attributes']['class'][] = 'w-100';
+
+  $form['name']['#attributes']['class'][]      = 'form-control form-control-lg form-control-solid';
+  $form['name']['#attributes']['autocomplete'] = 'off';
+
+  $form['pass']['#attributes']['class'][]      = 'form-control form-control-lg form-control-solid';
+  $form['pass']['#attributes']['autocomplete'] = 'off';
+
+  $form['actions']['submit']['#attributes']['class'][] = 'btn btn-lg btn-primary w-100';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function lily_form_tfa_entry_form_alter(&$form, &$form_state, $form_id) {
+  $form['#attributes']['class'][] = 'form';
+  $form['#attributes']['class'][] = 'w-100';
+
+  $form['code']['#attributes']['class'][]      = 'form-control form-control-lg form-control-solid';
+  $form['code']['#attributes']['autocomplete'] = 'off';
+
+  $form['actions']['login']['#attributes']['class'][] = 'btn btn-lg btn-primary w-100';
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_form_element_label(&$variables) {
+  $current_route = \Drupal::routeMatch()->getRouteName();
+  if ($current_route === 'user.login' && ($variables['element']['#id'] == 'edit-name' || $variables['element']['#id'] == 'edit-pass')) {
+    $variables['attributes']['class'][] = 'form-label';
+    $variables['attributes']['class'][] = 'fw-bold';
+    $variables['attributes']['class'][] = 'text-dark';
+    $variables['attributes']['class'][] = 'fs-6';
+    if ($variables['element']['#id'] == 'edit-pass') {
+      $variables['attributes']['class'][] = 'mb-0';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_html(&$vars) {
+  // Make status messages available to the login HTML template.
+  if (\Drupal::routeMatch()->getRouteName() === 'user.login') {
+    $vars['lily_status_messages'] = [
+      '#type' => 'status_messages',
+      '#include_rendered_messages' => TRUE,
+    ];
+  }
+
+  $dir = 'public://images';
+  if (!is_dir($dir)) {
+    mkdir($dir);
+  }
+
+  if (!file_exists($dir . '/favicon.png')) {
+    $source = \Drupal::theme()->getActiveTheme()->getPath() . '/assets/images/theme/favicon.png';
+    copy($source, $dir . '/favicon.png');
+  }
+
+  $favicon_path = \Drupal::service('file_url_generator')->generate($dir . '/favicon.png')->toString();
+  $vars['page']['#attached']['html_head_link'][0][0]['href'] = $favicon_path;
+  $vars['page']['#attached']['html_head_link'][0][0]['type'] = 'image/png';
+
+  $theme_path = \Drupal::theme()->getActiveTheme()->getPath();
+  $critical_css_path = $theme_path . '/assets/css/critical-mobile.css';
+  if (file_exists($critical_css_path)) {
+    $critical_css = trim(file_get_contents($critical_css_path));
+    if ($critical_css !== '') {
+      $vars['#attached']['html_head'][] = [
+        [
+          '#tag' => 'style',
+          '#value' => Markup::create($critical_css),
+          '#attributes' => [
+            'id' => 'lily-critical-mobile',
+            'media' => 'screen and (max-width: 767px)',
+            'data-critical' => 'true',
+          ],
+        ],
+        'lily_critical_mobile',
+      ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_menu__account(&$variables) {
+  $variables['items']['user.page']['title'] = 'Profile';
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_menu_local_action(&$variables) {
+  $variables['link']['#options']['attributes']['class'][] = 'btn';
+  $variables['link']['#options']['attributes']['class'][] = 'btn-sm';
+  $variables['link']['#options']['attributes']['class'][] = 'btn-success';
+  $variables['link']['#options']['attributes']['class'][] = 'ms-3';
+  $variables['link']['#options']['attributes']['class'][] = 'px-4';
+  $variables['link']['#options']['attributes']['class'][] = 'py-3';
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_input_alter(array &$suggestions, array &$variables) {
+  if (isset($variables['element']['#form_id'])) {
+    $suggestions[] = 'input__' . $variables['element']['#form_id'] . '__' . $variables['element']['#type'];
+  }
+
+  if (isset($variables['element']['#parents']) && is_array($variables['element']['#parents']) && in_array('upload_button', $variables['element']['#parents'])) {
+    $suggestions[] = 'input__file_upload_button';
+  }
+
+  if ($variables['theme_hook_original'] == 'input__submit' && str_contains((string) ($variables['element']['#name'] ?? ''), 'remove_button')) {
+    $parents = $variables['element']['#parents'] ?? [];
+    if (is_array($parents) && in_array('field_mlei_acr_search_keywords', $parents, TRUE)) {
+      $suggestions[] = 'input__keyword_restrictions_remove_button';
+    }
+    else {
+      $suggestions[] = 'input__file_remove_button';
+    }
+  }
+
+  if (($variables['element']['#type'] ?? '') === 'textfield'
+    && !empty($variables['element']['#parents'])
+    && is_array($variables['element']['#parents'])
+    && in_array('field_mlei_acr_search_keywords', $variables['element']['#parents'], TRUE)) {
+    $suggestions[] = 'input__keyword_restrictions_cell';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_select_alter(array &$suggestions, array &$variables) {
+  if (isset($variables['element']['#form_id'])) {
+    $suggestions[] = 'select__' . $variables['element']['#form_id'] . '__' . $variables['element']['#type'];
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_image_style_alter(array &$suggestions, array &$variables) {
+  $form_list = [
+    '/account/add',
+  ];
+  $current_url = Url::fromRoute('<current>')->toString();
+
+  if (in_array($current_url, $form_list)) {
+    $suggestions[] = 'image_style__form';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_image_alter(array &$suggestions, array &$variables) {
+  $route_match = \Drupal::routeMatch();
+  $current_route = $route_match->getRouteName();
+
+  if ($current_route == 'tfa.validation.setup') {
+    $suggestions[] = 'image__tfa_qr_code';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_container_alter(array &$suggestions, array &$variables) {
+  if (isset($variables['element']['#type']) && $variables['element']['#type'] == 'view') {
+    $suggestions[] = 'container__view';
+  }
+  if (isset($variables['element']['#type']) && $variables['element']['#type'] == 'actions') {
+    $suggestions[] = 'container__actions';
+  }
+  if (isset($variables['element']['#theme']) && $variables['element']['#theme'] == 'export_icon') {
+    $suggestions[] = 'container__export_icon';
+  }
+
+  if (isset($variables['element']['#attributes']['class'])) {
+    $element_class_list = $variables['element']['#attributes']['class'];
+    $form_element_class_list = [
+      'field--type-string',
+      'field--type-image',
+      'field--type-entity-reference',
+      'field--type-boolean',
+      'field--type-link',
+      'field--type-datetime',
+      'field--type-list-string',
+      'field--type-name',
+      'field--type-entity-reference',
+    ];
+    if (count(array_intersect($form_element_class_list, $element_class_list)) > 0) {
+      $suggestions[] = 'container__form_element';
+    }
+    if (count(array_intersect(['field--widget-entity-reference-paragraphs'], $element_class_list)) > 0) {
+      $suggestions[] = 'container__paragraph_field';
+    }
+    if (count(array_intersect(['paragraphs-subform'], $element_class_list)) > 0) {
+      $suggestions[] = 'container__paragraph_subform';
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for fieldset.
+ *
+ * Composite fields (checkboxes/radios) listed in $row_layout_fields
+ * receive the 'fieldset__row_layout' suggestion so they render with
+ * the label on the left and options on the right instead of the
+ * default card layout.
+ */
+function lily_theme_suggestions_fieldset_alter(array &$suggestions, array &$variables) {
+  $element = $variables['element'];
+  if (empty($element['#parents']) || !is_array($element['#parents'])) {
+    return;
+  }
+
+  $row_layout_fields = [
+    'field_manage_lei_ac_modules',
+    'field_acf_functions',
+    'field_designation_functions',
+    'field_api_inbound_keys',
+    'field_api_outbound_keys',
+    'status',
+  ];
+
+  foreach ($row_layout_fields as $field_name) {
+    if ($element['#parents'] === [$field_name] || $element['#parents'] === [$field_name . '_wrapper']) {
+      $suggestions[] = 'fieldset__row_layout';
+      return;
+    }
+    if (count($element['#parents']) > 1 && in_array($field_name, $element['#parents'], TRUE)) {
+      $suggestions[] = 'fieldset__bare';
+      return;
+    }
+  }
+
+  $parents = $element['#parents'];
+  if (empty($element['#field_name'])
+    && count($parents) === 1
+    && is_string($parents[0])
+    && str_ends_with($parents[0], '_wrapper')) {
+    $suggestions[] = 'fieldset__views_exposed_filter';
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for details elements.
+ */
+function lily_theme_suggestions_details_alter(array &$suggestions, array &$variables) {
+  $element = $variables['element'];
+  if (empty($element['#parents']) || !is_array($element['#parents'])) {
+    return;
+  }
+
+  $row_layout_details = [
+    'personal_details_profiles',
+    'professional_details_profiles',
+    'managelei_search_section',
+  ];
+
+  foreach ($row_layout_details as $details_key) {
+    if (in_array($details_key, $element['#parents'], TRUE)) {
+      $suggestions[] = 'details__row_layout';
+      return;
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_region_alter(array &$suggestions, array &$variables) {
+  $current_route_name = \Drupal::service('current_route_match')->getRouteName();
+  if ($current_route_name === 'user.login' && $variables['elements']['#region'] == 'content') {
+    $suggestions[] = 'region__content__user_login';
+  }
+
+  if ($current_route_name == 'tfa.entry' && $variables['elements']['#region'] == 'content') {
+    $suggestions[] = 'region__content__user_tfa';
+  }
+
+  // Bare region for public website pages (no app-content wrapper).
+  $website_routes = [
+    'manage_lei_website.homepage',
+    'manage_lei_website.contact',
+    'manage_lei_website.resources',
+  ];
+  if ($variables['elements']['#region'] == 'content' && in_array($current_route_name, $website_routes)) {
+    $suggestions[] = 'region__content__website';
+  }
+
+  if ($current_route_name == 'system.batch_page.html' && isset($variables['elements']['#type']) && $variables['elements']['#type'] == 'page_title') {
+    $suggestions[] = 'region__batch_page';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_input(&$variables) {
+  if ($variables['theme_hook_original'] == 'input__submit' && str_contains((string) ($variables['element']['#name'] ?? ''), 'remove_button')) {
+    $parents = $variables['element']['#parents'] ?? [];
+    if (!is_array($parents) || !in_array('field_mlei_acr_search_keywords', $parents, TRUE)) {
+      $variables['attributes']['class'][] = 'btn-danger';
+    }
+  }
+  if ($variables['theme_hook_original'] == 'input__submit' && in_array('add_more', $variables['element']['#parents'])) {
+    $variables['attributes']['class'][] = 'btn-primary';
+  }
+  if ($variables['theme_hook_original'] == 'input__submit' && isset($variables['element']['#paragraphs_mode'])) {
+    if ($variables['element']['#paragraphs_mode'] === 'remove') {
+      $variables['attributes']['class'][] = 'btn-danger';
+    }
+  }
+
+  if ($variables['theme_hook_original'] == 'input__submit' && isset($variables['element']['#paragraphs_mode'])) {
+    if ($variables['element']['#paragraphs_mode'] === 'removed') {
+      $variables['attributes']['class'][] = 'btn-danger';
+    }
+    if ($variables['element']['#paragraphs_mode'] === 'edit') {
+      $variables['attributes']['class'][] = 'btn-light ms-2';
+    }
+  }
+
+  if (!empty($variables['element']['#date_input'])) {
+    $variables['attributes']['type'] = 'date';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_input__checkbox(&$variables) {
+  $element = $variables['element'];
+
+  if (!isset($element['#parents'][0])) {
+    return;
+  }
+  $field_name = $element['#parents'][0];
+
+  $cid = 'theme:checkbox_labels:' . $field_name;
+  $cache = \Drupal::cache()->get($cid);
+  if ($cache && !empty($cache->data)) {
+    $on_label = $cache->data['on_label'];
+    $off_label = $cache->data['off_label'];
+    if (!isset($variables['attributes']['data-onlabel']) && !isset($variables['attributes']['data-offlabel'])) {
+      $variables['attributes']['data-onlabel']  = $on_label;
+      $variables['attributes']['data-offlabel'] = $off_label;
+    }
+    return;
+  }
+
+  // Get field config id.
+  $query = \Drupal::entityQuery('field_config')
+    ->condition('field_name', $field_name);
+  $field_config_id = $query->execute();
+  if (empty($field_config_id)) {
+    return;
+  }
+
+  // Get field definitions.
+  $result = explode('.', reset($field_config_id));
+  $entity_type = $result[0];
+  $bundle = $result[1];
+  if (count($result) == 2) {
+    $bundle = $entity_type;
+  }
+  $field_definition = \Drupal::service('entity_field.manager')
+    ->getFieldDefinitions($entity_type, $bundle)[$field_name];
+
+  // Get labels.
+  $on_label = $field_definition->getSetting('on_label');
+  $off_label = $field_definition->getSetting('off_label');
+
+  // Saved in cache for future use.
+  \Drupal::cache()->set($cid, [
+    'on_label' => $on_label,
+    'off_label' => $off_label,
+  ], Cache::PERMANENT);
+  if (!isset($variables['attributes']['data-onlabel']) && !isset($variables['attributes']['data-offlabel'])) {
+    $variables['attributes']['data-onlabel']  = $on_label;
+    $variables['attributes']['data-offlabel'] = $off_label;
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_form_element_alter(array &$suggestions, array $variables) {
+  if (isset($variables['element']['#form_id'])) {
+    $element_id = str_replace('-', '_', $variables['element']['#id']);
+
+    $suggestions[] = 'form_element__' . $variables['element']['#form_id'] . '__' . $element_id;
+    $suggestions[] = 'form_element__' . $variables['element']['#form_id'];
+  }
+
+  $element = $variables['element'];
+  if (!empty($element['#type']) && !empty($element['#parents']) && is_array($element['#parents'])) {
+    $row_layout_fields = [
+      'field_manage_lei_ac_modules',
+      'field_acf_functions',
+      'field_designation_functions',
+      'status',
+    ];
+
+    foreach ($row_layout_fields as $field_name) {
+      if (in_array($field_name, $element['#parents'], TRUE)) {
+        if ($element['#type'] === 'checkbox') {
+          $suggestions[] = 'form_element__inline_option';
+        }
+        elseif ($element['#type'] === 'radio') {
+          $suggestions[] = 'form_element__inline_radio_option';
+        }
+        break;
+      }
+    }
+  }
+
+  if (!empty($element['#compound_filter_child'])) {
+    $suggestions[] = 'form_element__compound_filter';
+  }
+
+  if (!empty($element['#parents']) && is_array($element['#parents'])
+    && in_array('field_mlei_acr_search_keywords', $element['#parents'], TRUE)) {
+    $suggestions[] = 'form_element__keyword_table_cell';
+  }
+
+  return $suggestions;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_form_element_label_alter(array &$suggestions, array $variables) {
+  if (isset($variables['element']['#form_element_type']) && isset($variables['element']['#form_id'])) {
+    $element_id = str_replace('-', '_', $variables['element']['#id']);
+    $suggestions[] = 'form_element_label__' . $variables['element']['#form_id'] . '__' . $element_id;
+    $suggestions[] = 'form_element_label__' . $variables['element']['#form_id'];
+  }
+
+  return $suggestions;
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_form_element(array &$variables) {
+  if (!isset($variables['label'])) {
+    return;
+  }
+
+  if (isset($variables['element']['#form_id'])) {
+    $variables['label']['#form_id'] = $variables['element']['#form_id'];
+  }
+  if (isset($variables['element']['#type'])) {
+    $variables['label']['#form_element_type'] = $variables['element']['#type'];
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_links(array &$variables) {
+  if ($variables['theme_hook_original'] == 'links__dropbutton__operations') {
+    if (count($variables['links']) == 0) {
+      return;
+    }
+    if (count($variables['links']) == 1) {
+      $first_key = array_key_first($variables['links']);
+      $variables['links'][$first_key]['link']['#options']['attributes']['class'][] = 'btn';
+      $variables['links'][$first_key]['link']['#options']['attributes']['class'][] = 'btn-sm';
+      $variables['links'][$first_key]['link']['#options']['attributes']['class'][] = 'btn-primary';
+      return;
+    }
+    foreach ($variables['links'] as $link) {
+      $link['link']['#options']['attributes']['class'][] = 'menu-link';
+      $link['link']['#options']['attributes']['class'][] = 'px-3';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lily_preprocess_table(array &$variables) {
+
+  if (isset($variables['attributes']['id']) && $variables['attributes']['id'] == 'field-api-access-ip-address-list-values') {
+    $variables['header'][0]['content']['#tag'] = 'label';
+    $variables['header'][0]['content']['#attributes']->addClass('form-required');
+    $variables['header'][0]['content']['#attributes']->addClass('form-label');
+    $variables['header'][0]['content']['#attributes']->addClass('fw-semibold');
+    $variables['header'][0]['content']['#attributes']->addClass('fs-6');
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function lily_theme_suggestions_views_view_field_alter(array &$suggestions, array $variables) {
+  if (isset($variables['field']) && $variables['field']->field == 'decrypted_api_key_field') {
+    $suggestions[] = 'views_view_field__field_api_access_api_key';
+  }
+  if (isset($variables['field']) && $variables['field']->field == 'decrypted_private_key_field') {
+    $suggestions[] = 'views_view_field__field_api_access_private_key';
+  }
+}
+
+/**
+ * Attaches form id to all form elements.
+ *
+ * @param array $form
+ *   The form or form element which children should have form id attached.
+ * @param string $form_id
+ *   The form id attached to form elements.
+ */
+function lily_attach_form_id(array &$form, $form_id) {
+  foreach (Element::children($form) as $child) {
+    if (!isset($form[$child]['#form_id'])) {
+      $form[$child]['#form_id'] = $form_id;
+    }
+    lily_attach_form_id($form[$child], $form_id);
+  }
+}
+
+/**
+ * Implements hook_preprocess_menu_local_task().
+ *
+ * Adds nav-link classes to the local task <a> element for the
+ * nav-line-tabs design pattern.
+ */
+function lily_preprocess_menu_local_task(array &$variables): void {
+  $link_classes = ['nav-link', 'text-active-primary', 'me-10', 'py-5'];
+  if (!empty($variables['is_active'])) {
+    $link_classes[] = 'active';
+  }
+  $variables['link']['#options']['attributes']['class'] = array_merge(
+    $variables['link']['#options']['attributes']['class'] ?? [],
+    $link_classes,
+  );
+}
+
+/**
+ * Marks compound filter children with placeholder attributes.
+ *
+ * Finds wrapper fieldsets (e.g. date-between) and moves child labels
+ * ("Min", "Max") into placeholder attributes so the parent legend
+ * serves as the only visible label.
+ */
+function _lily_compound_filter_placeholders(array &$form): void {
+  $wrapper_types = ['fieldset', 'container'];
+
+  foreach (Element::children($form) as $key) {
+    if (!str_ends_with($key, '_wrapper')) {
+      continue;
+    }
+    $type = $form[$key]['#type'] ?? '';
+    if (!in_array($type, $wrapper_types, TRUE)) {
+      continue;
+    }
+
+    $form[$key]['#type'] = 'fieldset';
+    $form[$key]['#theme_wrappers'] = ['fieldset'];
+
+    _lily_mark_compound_inputs($form[$key]);
+  }
+}
+
+/**
+ * Recursively marks input elements inside a compound filter wrapper.
+ *
+ * Intermediate wrappers (fieldset/container) have their titles stripped
+ * so only the outermost wrapper shows the label. Leaf inputs get their
+ * title moved into the placeholder attribute.
+ */
+function _lily_mark_compound_inputs(array &$element): void {
+  $input_types = ['textfield', 'date', 'number'];
+  $wrapper_types = ['fieldset', 'container'];
+
+  foreach (Element::children($element) as $child_key) {
+    $child = &$element[$child_key];
+    $child_type = $child['#type'] ?? '';
+
+    if (!empty($child['#title']) && in_array($child_type, $input_types, TRUE)) {
+      if ($child_type === 'textfield' && in_array($child_key, ['min', 'max', 'value'], TRUE)) {
+        $child['#date_input'] = TRUE;
+      }
+      else {
+        $child['#attributes']['placeholder'] = (string) $child['#title'];
+      }
+      $child['#compound_filter_child'] = TRUE;
+    }
+    elseif (in_array($child_type, $wrapper_types, TRUE)) {
+      unset($child['#title']);
+      $child['#type'] = 'container';
+      $child['#theme_wrappers'] = ['container'];
+      _lily_mark_compound_inputs($child);
+    }
+    else {
+      _lily_mark_compound_inputs($child);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for manage_lei_core_summary_email.
+ */
+function lily_preprocess_manage_lei_core_summary_email(array &$variables): void {
+  _lily_email_add_logo($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for key_download_email.
+ */
+function lily_preprocess_key_download_email(array &$variables): void {
+  _lily_email_add_logo($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for sbom_alert_email.
+ */
+function lily_preprocess_sbom_alert_email(array &$variables): void {
+  _lily_email_add_logo($variables);
+}
+
+/**
+ * Reads the theme logo SVG and returns a base64 data URI for email embedding.
+ */
+function _lily_email_add_logo(array &$variables): void {
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('lily');
+  $logo_file = DRUPAL_ROOT . '/' . $theme_path . '/assets/images/theme/logo.svg';
+  if (file_exists($logo_file)) {
+    $variables['logo_data_uri'] = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($logo_file));
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Snapshots pending Drupal messenger messages into drupalSettings so the
+ * KripsyToast bridge can fire them as toasts. We deliberately DO NOT call
+ * $messenger->deleteAll() — the standard status_messages block still renders
+ * the HTML fallback, which the bridge hides once toasts are shown. If JS is
+ * disabled or the library fails to load, users still see messages via HTML.
+ *
+ * Runs before CSS/JS aggregation, so the library is only attached to pages
+ * that actually carry messages — no global bloat.
+ *
+ * Only synchronous (non-AJAX) page requests are handled here; AJAX-delivered
+ * messages are a follow-up.
+ */
+function lily_page_attachments_alter(array &$attachments): void {
+  $messenger = \Drupal::messenger();
+  $all = $messenger->all();
+  if (empty($all)) {
+    return;
+  }
+
+  $payload = [];
+  foreach ($all as $type => $list) {
+    foreach ($list as $message) {
+      $rendered = (string) $message;
+      if ($rendered === '') {
+        continue;
+      }
+      $payload[] = [
+        'type' => $type,
+        'message' => $rendered,
+        'title' => '',
+      ];
+    }
+  }
+
+  if (empty($payload)) {
+    return;
+  }
+
+  $attachments['#attached']['library'][] = 'lily/kripsytoast-drupal-messages';
+  $attachments['#attached']['drupalSettings']['lily']['toastMessages'] = $payload;
+  $attachments['#cache']['max-age'] = 0;
+  $attachments['#cache']['contexts'][] = 'session';
+}
+
+/**
+ * Implements hook_preprocess_maintenance_page().
+ */
+function lily_preprocess_maintenance_page(array &$variables) {
+  if (!empty($variables['theme_hook_original']) && $variables['theme_hook_original'] == 'maintenance_page__flood') {
+    $variables['page']['content'] = [
+      '#markup' => t('There have been more than 5 failed login attempts for this account. It is temporarily blocked. Contact ManageLEI Admin to regain access.</div>'),
+    ];
+  }
+}

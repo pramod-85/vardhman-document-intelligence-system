@@ -1,0 +1,278 @@
+{
+  "communities": {
+    "0": [
+      "backend_app_api_auth",
+      "backend_app_api_auth_login",
+      "backend_app_api_auth_loginrequest",
+      "backend_app_api_auth_logout",
+      "backend_app_api_auth_password_update",
+      "backend_app_api_auth_passwordupdaterequest",
+      "backend_app_api_auth_py_session",
+      "backend_app_api_auth_rationale_128",
+      "backend_app_api_auth_rationale_165",
+      "backend_app_api_auth_rationale_40",
+      "backend_app_api_auth_rationale_77",
+      "backend_app_api_auth_refresh",
+      "backend_app_api_auth_tokenrefreshrequest",
+      "backend_app_api_auth_tokenresponse",
+      "backend_app_db_models_auditlog",
+      "backend_app_db_models_revokedtoken",
+      "backend_app_db_models_user"
+    ],
+    "1": [
+      "backend_app_cli_seed",
+      "backend_app_cli_seed_seed_data",
+      "backend_app_db_models",
+      "backend_app_db_models_department",
+      "backend_app_db_models_departmenthead",
+      "backend_app_db_models_designation",
+      "backend_app_db_models_systemconfiguration",
+      "backend_app_db_models_systemnotification",
+      "backend_app_db_models_team",
+      "backend_app_db_models_teamlead",
+      "backend_app_db_models_teammember",
+      "base"
+    ],
+    "2": [
+      "backend_app_core_security",
+      "backend_app_core_security_create_access_token",
+      "backend_app_core_security_create_refresh_token",
+      "backend_app_core_security_get_password_hash",
+      "backend_app_core_security_rationale_16",
+      "backend_app_core_security_rationale_23",
+      "backend_app_core_security_rationale_33",
+      "backend_app_core_security_rationale_9",
+      "backend_app_core_security_verify_password",
+      "timedelta"
+    ],
+    "3": [
+      "backend_app_core_config",
+      "backend_app_core_config_databasesettings",
+      "backend_app_core_config_jwtsettings",
+      "backend_app_core_config_recoverysettings",
+      "backend_app_core_config_settings",
+      "backend_app_core_config_settings_load_from_yaml",
+      "basemodel",
+      "basesettings"
+    ],
+    "4": [
+      "backend_alembic_env",
+      "backend_alembic_env_get_url",
+      "backend_alembic_env_rationale_31",
+      "backend_alembic_env_rationale_55",
+      "backend_alembic_env_run_migrations_offline",
+      "backend_alembic_env_run_migrations_online"
+    ],
+    "5": [
+      "backend_app_api_dependencies",
+      "backend_app_api_dependencies_get_current_user",
+      "backend_app_api_dependencies_py_session",
+      "backend_app_api_dependencies_rationale_11",
+      "backend_app_core_security_decode_token",
+      "backend_app_core_security_rationale_43"
+    ],
+    "6": [
+      "backend_app_db_hierarchy",
+      "backend_app_db_hierarchy_check_hierarchy_cycle",
+      "backend_app_db_hierarchy_py_session",
+      "backend_app_db_hierarchy_rationale_5",
+      "backend_tests_test_hierarchy",
+      "backend_tests_test_hierarchy_test_cycle_detection"
+    ],
+    "7": [
+      "backend_app_core_database",
+      "backend_app_core_database_custombase",
+      "backend_app_core_database_custombase_tablename",
+      "backend_app_core_database_get_db",
+      "backend_app_core_database_set_sqlite_pragma"
+    ],
+    "8": [
+      "backend_app_main",
+      "backend_app_main_health_check",
+      "backend_app_main_py_session",
+      "backend_app_main_rationale_39",
+      "backend_app_main_read_root"
+    ],
+    "9": [
+      "backend_alembic_versions_eb752a7bdf2d_initial_schema",
+      "backend_alembic_versions_eb752a7bdf2d_initial_schema_downgrade",
+      "backend_alembic_versions_eb752a7bdf2d_initial_schema_upgrade"
+    ],
+    "10": [
+      "frontend_src_app",
+      "frontend_src_app_app",
+      "frontend_src_main"
+    ],
+    "11": [
+      "frontend_eslint_config"
+    ],
+    "12": [
+      "frontend_vite_config"
+    ],
+    "13": [
+      "pkg_backend"
+    ]
+  },
+  "cohesion": {
+    "0": 0.3014705882352941,
+    "1": 0.3181818181818182,
+    "2": 0.2222222222222222,
+    "3": 0.32142857142857145,
+    "4": 0.4666666666666667,
+    "5": 0.3333333333333333,
+    "6": 0.3333333333333333,
+    "7": 0.4,
+    "8": 0.4,
+    "9": 0.6666666666666666,
+    "10": 0.6666666666666666,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0
+  },
+  "gods": [
+    {
+      "id": "backend_app_db_models_user",
+      "label": "User",
+      "degree": 13
+    },
+    {
+      "id": "backend_app_api_auth_login",
+      "label": "login()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_api_auth_refresh",
+      "label": "refresh()",
+      "degree": 10
+    },
+    {
+      "id": "backend_app_db_models_revokedtoken",
+      "label": "RevokedToken",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_db_models_auditlog",
+      "label": "AuditLog",
+      "degree": 9
+    },
+    {
+      "id": "backend_app_api_auth_password_update",
+      "label": "password_update()",
+      "degree": 8
+    },
+    {
+      "id": "backend_app_api_auth_tokenresponse",
+      "label": "TokenResponse",
+      "degree": 7
+    },
+    {
+      "id": "backend_app_cli_seed_seed_data",
+      "label": "seed_data()",
+      "degree": 7
+    },
+    {
+      "id": "backend_app_api_auth_loginrequest",
+      "label": "LoginRequest",
+      "degree": 6
+    },
+    {
+      "id": "backend_app_api_auth_tokenrefreshrequest",
+      "label": "TokenRefreshRequest",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "login()",
+      "target": "create_access_token()",
+      "source_files": [
+        "backend/app/api/auth.py",
+        "backend/app/core/security.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "login()",
+      "target": "create_refresh_token()",
+      "source_files": [
+        "backend/app/api/auth.py",
+        "backend/app/core/security.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "login()",
+      "target": "verify_password()",
+      "source_files": [
+        "backend/app/api/auth.py",
+        "backend/app/core/security.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "refresh()",
+      "target": "create_access_token()",
+      "source_files": [
+        "backend/app/api/auth.py",
+        "backend/app/core/security.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "refresh()",
+      "target": "create_refresh_token()",
+      "source_files": [
+        "backend/app/api/auth.py",
+        "backend/app/core/security.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "calls",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `User` connect `User` to `models.py`, `get_current_user`, `check_hierarchy_cycle`?",
+      "why": "High betweenness centrality (0.182) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `refresh()` connect `User` to `security.py`, `get_current_user`?",
+      "why": "High betweenness centrality (0.070) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `login()` connect `User` to `security.py`?",
+      "why": "High betweenness centrality (0.068) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 9 inferred relationships involving `User` (e.g. with `login()` and `LoginRequest`) actually correct?",
+      "why": "`User` has 9 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 5 inferred relationships involving `login()` (e.g. with `create_access_token()` and `create_refresh_token()`) actually correct?",
+      "why": "`login()` has 5 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 5 inferred relationships involving `refresh()` (e.g. with `create_access_token()` and `create_refresh_token()`) actually correct?",
+      "why": "`refresh()` has 5 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 7 inferred relationships involving `RevokedToken` (e.g. with `LoginRequest` and `logout()`) actually correct?",
+      "why": "`RevokedToken` has 7 INFERRED edges - model-reasoned connections that need verification."
+    }
+  ]
+}

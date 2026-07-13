@@ -1,0 +1,309 @@
+/* Demo page only — not part of the library. */
+
+/* =========================================================================
+ * Theme tokens. Three modes:
+ *   - No data-theme  → follow prefers-color-scheme (auto)
+ *   - [data-theme="light"] → explicit light
+ *   - [data-theme="dark"]  → explicit dark (pitch black)
+ * ========================================================================= */
+
+:root {
+  --demo-bg:            #f3f4f6;
+  --demo-fg:            #111827;
+  --demo-muted:         rgba(17, 24, 39, 0.70);
+  --demo-panel:         rgba(0, 0, 0, 0.03);
+  --demo-panel-border:  rgba(0, 0, 0, 0.06);
+  --demo-input-bg:      #ffffff;
+  --demo-input-border:  rgba(0, 0, 0, 0.15);
+  --demo-code-bg:       rgba(0, 0, 0, 0.06);
+  --demo-hover:         rgba(0, 0, 0, 0.06);
+  --demo-primary:       #2563eb;
+  --demo-primary-fg:    #ffffff;
+  --demo-danger:        #dc2626;
+  --demo-danger-fg:     #ffffff;
+  --demo-focus:         #2563eb;
+  --demo-code-fg:       inherit;
+}
+
+/* Auto-dark when user prefers dark AND no explicit override. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --demo-bg:            #000000;
+    --demo-fg:            #ffffff;
+    --demo-muted:         rgba(255, 255, 255, 0.70);
+    --demo-panel:         #0a0a0a;
+    --demo-panel-border:  rgba(255, 255, 255, 0.10);
+    --demo-input-bg:      #111111;
+    --demo-input-border:  rgba(255, 255, 255, 0.15);
+    --demo-code-bg:       #0a0a0a;
+    --demo-hover:         rgba(255, 255, 255, 0.08);
+    --demo-primary:       #3b82f6;
+    --demo-danger:        #ef4444;
+    --demo-focus:         #60a5fa;
+  }
+}
+
+/* Explicit dark (pitch black) — overrides the media query regardless. */
+:root[data-theme="dark"] {
+  --demo-bg:            #000000;
+  --demo-fg:            #ffffff;
+  --demo-muted:         rgba(255, 255, 255, 0.70);
+  --demo-panel:         #0a0a0a;
+  --demo-panel-border:  rgba(255, 255, 255, 0.10);
+  --demo-input-bg:      #111111;
+  --demo-input-border:  rgba(255, 255, 255, 0.15);
+  --demo-code-bg:       #0a0a0a;
+  --demo-hover:         rgba(255, 255, 255, 0.08);
+  --demo-primary:       #3b82f6;
+  --demo-danger:        #ef4444;
+  --demo-focus:         #60a5fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--demo-bg);
+  color: var(--demo-fg);
+  line-height: 1.45;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1rem 6rem;
+}
+
+header { margin-bottom: 1.5rem; }
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+h1 { margin: 0 0 0.25rem; font-size: clamp(1.75rem, 4vw, 2.25rem); }
+
+.lede {
+  margin: 0;
+  max-width: 75ch;
+  color: var(--demo-muted);
+  font-size: 0.9375rem;
+}
+
+.lede a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ---- Theme toggle button ----------------------------------------------- */
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--demo-panel);
+  color: var(--demo-fg);
+  border: 1px solid var(--demo-input-border);
+  padding: 0.5rem 0.875rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  min-height: 36px;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.theme-toggle:hover { background: var(--demo-hover); }
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--demo-focus);
+  outline-offset: 2px;
+}
+.theme-toggle__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Playground grid ---------------------------------------------------- */
+
+.playground {
+  background: var(--demo-panel);
+  border-radius: 10px;
+  padding: 1.25rem;
+  border: 1px solid var(--demo-panel-border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+fieldset.col {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+fieldset legend {
+  padding: 0;
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--demo-muted);
+}
+.legend--spaced { margin-top: 0.75rem; }
+
+/* Fields (label above input) */
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--demo-muted);
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--demo-input-border);
+  border-radius: 6px;
+  background: var(--demo-input-bg);
+  color: var(--demo-fg);
+  width: 100%;
+  min-height: 36px;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.field textarea { min-height: 72px; resize: vertical; font-family: inherit; }
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--demo-focus);
+  outline-offset: 1px;
+  border-color: var(--demo-focus);
+}
+
+/* Checkboxes and radios (one per line, compact) */
+.check, .radio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  min-height: 28px;
+  color: var(--demo-fg);
+}
+
+.check input, .radio input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--demo-primary);
+}
+
+/* ---- Action buttons ----------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.875rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 36px;
+  transition: filter 160ms ease;
+}
+.btn:hover { filter: brightness(0.92); }
+.btn:active { filter: brightness(0.85); }
+
+.btn--primary { background: var(--demo-primary); color: var(--demo-primary-fg); }
+.btn--danger  { background: var(--demo-danger);  color: var(--demo-danger-fg); }
+.btn--ghost   {
+  background: transparent;
+  color: var(--demo-fg);
+  border-color: var(--demo-input-border);
+}
+.btn--ghost:hover { background: var(--demo-hover); filter: none; }
+
+/* ---- Lower panels (log + code preview) ---------------------------------- */
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--demo-panel);
+  border: 1px solid var(--demo-panel-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.panel h2 { margin: 0 0 0.25rem; font-size: 1rem; }
+.panel .hint { margin: 0 0 0.75rem; font-size: 0.8125rem; color: var(--demo-muted); }
+
+pre#log, pre#code {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--demo-code-bg);
+  color: var(--demo-fg);
+  border-radius: 6px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 4.5rem;
+  max-height: 22rem;
+  overflow: auto;
+}
+
+code {
+  background: var(--demo-code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}

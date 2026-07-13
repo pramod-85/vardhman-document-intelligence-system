@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper2:#F4EDDF; --wash:#EFE7D7; --card:#FFFFFF;
+  --ink:#232019; --ink2:#5E574B; --ink3:#94897A; --line:#E7DDCB; --line2:#EFE7D8;
+  --green:#12805C; --green-d:#0B6244; --green-s:#DCEEE3; --green-s2:#EAF5EE;
+  --coral:#E9603C; --coral-d:#C24726; --coral-s:#FADFD5;
+  --amber:#DB960F; --amber-s:#F7EAC6;
+  --violet:#6C57DE; --violet-d:#4E3CB8; --violet-s:#E8E3FB;
+  --shadow-sm:0 1px 2px rgba(35,32,25,.05), 0 4px 12px -8px rgba(35,32,25,.16);
+  --shadow:0 1px 2px rgba(35,32,25,.05), 0 12px 30px -16px rgba(35,32,25,.22);
+  --shadow-lg:0 2px 4px rgba(35,32,25,.06), 0 30px 70px -30px rgba(35,32,25,.34);
+  --font-display:'Bricolage Grotesque',ui-sans-serif,sans-serif;
+  --font-body:'Hanken Grotesk',ui-sans-serif,sans-serif;
+  --font-mono:'Space Mono',ui-monospace,monospace;
+  --r-sm:10px; --r:15px; --r-lg:22px; --r-xl:30px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:15px;line-height:1.5}
+a{color:var(--green);text-decoration:none}
+a:hover{color:var(--green-d)}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;font-weight:700}
+p{margin:0;text-wrap:pretty}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+::selection{background:var(--green-s);color:var(--green-d)}
+.scrolly{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scrolly::-webkit-scrollbar{width:9px;height:9px}
+.scrolly::-webkit-scrollbar-thumb{background:var(--line);border-radius:20px;border:3px solid var(--paper)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(233,96,60,.5)}70%{box-shadow:0 0 0 12px rgba(233,96,60,0)}100%{box-shadow:0 0 0 0 rgba(233,96,60,0)}}
+@keyframes pulseAmber{0%{box-shadow:0 0 0 0 rgba(219,150,15,.45)}70%{box-shadow:0 0 0 7px rgba(219,150,15,0)}100%{box-shadow:0 0 0 0 rgba(219,150,15,0)}}
+@keyframes glowSoft{0%,100%{box-shadow:0 0 0 0 rgba(233,96,60,.0)}50%{box-shadow:0 0 22px -2px rgba(233,96,60,.45)}}
+@keyframes spinIn{from{transform:rotate(-8deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes burst{0%{transform:scale(0);opacity:1}100%{transform:scale(1);opacity:0}}
+</style>
+</helmet>
+
+<div style="height:100vh;overflow:hidden;display:flex;flex-direction:column;background:
+  radial-gradient(120% 90% at 88% -8%, rgba(108,87,222,.07), transparent 46%),
+  radial-gradient(110% 80% at 4% 108%, rgba(18,128,92,.08), transparent 44%),
+  var(--paper);" data-screen-label="Mira Tutor app">
+
+  <!-- ============ TOPBAR ============ -->
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:12px clamp(14px,3vw,30px);background:rgba(250,246,238,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);">
+    <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer;">
+      <div style="width:38px;height:38px;border-radius:12px;flex:none;background:conic-gradient(from -90deg, var(--green) 0 50%, var(--green-d) 50% 100%);position:relative;box-shadow:var(--shadow-sm);">
+        <div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:18px;">m</div>
+      </div>
+      <div style="min-width:0;">
+        <div style="font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1;">Mira</div>
+        <div style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:3px;">Adaptive tutor</div>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;justify-content:center;">
+      <div style="display:flex;gap:3px;padding:4px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;box-shadow:inset 0 1px 2px rgba(35,32,25,.04);">
+        <button onClick="{{ setStudent }}" style="{{ segStudent }}">Student</button>
+        <button onClick="{{ setTeacher }}" style="{{ segTeacher }}">Teacher</button>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <sc-if value="{{ isTeacher }}" hint-placeholder-val="">
+      <button onClick="{{ simulateDay }}" title="Advance the spaced-repetition clock" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--ink2);box-shadow:var(--shadow-sm);">
+        <span style="font-size:14px;">◷</span><span style="{{ simLabelStyle }}">Simulate day</span>
+      </button>
+      </sc-if>
+      <button onClick="{{ restart }}" title="Restart the demo" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:13px;box-shadow:var(--shadow-sm);">
+        <span style="font-size:13px;">↺</span><span style="{{ simLabelStyle }}">Restart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- toast -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="">
+    <div style="position:fixed;z-index:80;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:600;font-size:13px;box-shadow:var(--shadow-lg);animation:fadeUp .35s both;display:flex;align-items:center;gap:9px;">
+      <span style="color:var(--amber);">◷</span>{{ toast }}
+    </div>
+  </sc-if>
+
+  <!-- profile / performance modal -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(35,32,25,.45);animation:fadeIn .2s both;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .3s both;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:17px;">{{ modalTitle }}</div>
+          <button onClick="{{ closeModal }}" style="width:32px;height:32px;border-radius:9px;background:var(--paper2);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--ink2);transition:color .15s;" style-hover="color:var(--coral-d);">✕</button>
+        </div>
+        <sc-if value="{{ isProfileModal }}" hint-placeholder-val="">
+          <div style="padding:24px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
+            <div style="width:74px;height:74px;border-radius:20px;background:linear-gradient(150deg,var(--violet),var(--violet-d));display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:28px;box-shadow:var(--shadow);">{{ studentInitials }}</div>
+            <div><div style="font-family:var(--font-display);font-weight:800;font-size:20px;">{{ studentName }} Chen</div><div style="font-size:13px;color:var(--ink2);margin-top:2px;">Student · Grade 5</div></div>
+            <div style="width:100%;display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:var(--r-sm);background:var(--paper2);"><span style="color:var(--ink2);font-size:13px;">Email</span><span style="font-weight:600;font-size:13px;">maya.chen@school.edu</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:var(--r-sm);background:var(--paper2);"><span style="color:var(--ink2);font-size:13px;">Member since</span><span style="font-weight:600;font-size:13px;">Sep 2025</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:var(--r-sm);background:var(--paper2);"><span style="color:var(--ink2);font-size:13px;">Subjects available</span><span style="font-weight:600;font-size:13px;">6</span></div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isPerfModal }}" hint-placeholder-val="">
+          <div style="padding:20px 18px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <sc-for list="{{ perfStats }}" as="p" hint-placeholder-count="4">
+                <div style="padding:14px 15px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper2);">
+                  <div style="font-family:var(--font-display);font-weight:800;font-size:24px;color:{{ p.color }};line-height:1;">{{ p.value }}</div>
+                  <div style="font-size:11.5px;color:var(--ink2);margin-top:5px;">{{ p.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--green-s2);border:1px solid var(--green-s);font-size:12.5px;color:var(--green-d);line-height:1.5;">Whole-number bias is <b>resolving</b> — keep practicing and it will be fully cleared soon.</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ STUDENT ============ -->
+  <sc-if value="{{ isStudent }}" hint-placeholder-val="{{ true }}">
+
+    <!-- ---- HOME: chats sidebar + subject grid ---- -->
+    <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+    <main style="{{ homeGridStyle }}" data-screen-label="Student · home">
+
+      <!-- CHATS SIDEBAR -->
+      <aside class="scrolly" style="{{ chatsSideStyle }}">
+        <div style="padding:2px 4px 12px;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">Your chats</div>
+          <div style="font-size:11.5px;color:var(--ink2);margin-top:3px;">{{ chatMeta }}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <sc-for list="{{ chatList }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="{{ c.style }}" style-hover="border-color:var(--line2);transform:translateX(2px);">
+              <div style="{{ c.glyphStyle }}">{{ c.glyph }}</div>
+              <div style="flex:1;min-width:0;text-align:left;">
+                <div style="font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.title }}</div>
+                <div style="font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.sub }}</div>
+              </div>
+              <span style="{{ c.badgeStyle }}">{{ c.badge }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ chatsEmpty }}" hint-placeholder-val="">
+          <div style="padding:16px 8px;color:var(--ink3);font-size:12.5px;line-height:1.5;">No chats yet. Pick a subject to start one — it shows up here once you ask your first question.</div>
+        </sc-if>
+      </aside>
+
+      <!-- SUBJECTS MAIN -->
+      <div class="scrolly" style="{{ homeMainStyle }}">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.6vw,30px);animation:fadeUp .5s both;">
+          <div style="min-width:0;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px;">Subjects</div>
+            <h1 style="font-size:clamp(25px,4vw,38px);font-weight:800;">Hi, {{ studentName }}. Pick a subject to begin.</h1>
+            <p style="font-size:14px;color:var(--ink2);margin-top:8px;max-width:48ch;">Open any subject and just ask — Mira guides you with hints, never straight answers.</p>
+          </div>
+          <div style="position:relative;flex:none;">
+            <button onClick="{{ toggleMenu }}" style="display:flex;align-items:center;gap:11px;padding:7px 11px 7px 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);transition:border-color .18s;" style-hover="border-color:var(--line2);">
+              <div style="text-align:right;line-height:1.15;"><div style="font-weight:700;font-size:13px;">{{ studentName }} Chen</div><div style="font-size:10.5px;color:var(--ink2);">Grade 5</div></div>
+              <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,var(--violet),var(--violet-d));display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none;">{{ studentInitials }}</div>
+              <span style="font-size:10px;color:var(--ink3);">▾</span>
+            </button>
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="">
+              <div onClick="{{ closeMenu }}" style="position:fixed;inset:0;z-index:50;"></div>
+              <div style="position:absolute;right:0;top:calc(100% + 8px);z-index:51;width:236px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden;animation:fadeUp .18s both;">
+                <div style="display:flex;align-items:center;gap:11px;padding:14px 15px;background:var(--paper2);border-bottom:1px solid var(--line);">
+                  <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--violet),var(--violet-d));display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none;">{{ studentInitials }}</div>
+                  <div style="min-width:0;"><div style="font-weight:700;font-size:13.5px;">{{ studentName }} Chen</div><div style="font-size:11px;color:var(--ink2);">Grade 5 · Student</div></div>
+                </div>
+                <div style="padding:6px;">
+                  <button onClick="{{ openProfile }}" style="display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 11px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink);background:transparent;transition:background .15s;" style-hover="background:var(--paper2);"><span style="width:18px;text-align:center;font-size:14px;color:var(--ink3);">◔</span>Profile</button>
+                  <button onClick="{{ openPerformance }}" style="display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 11px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink);background:transparent;transition:background .15s;" style-hover="background:var(--paper2);"><span style="width:18px;text-align:center;font-size:14px;color:var(--ink3);">▦</span>Performance</button>
+                </div>
+                <div style="padding:6px;border-top:1px solid var(--line);">
+                  <button onClick="{{ logout }}" style="display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 11px;border-radius:9px;font-weight:600;font-size:13px;color:var(--coral-d);background:transparent;transition:background .15s;" style-hover="background:var(--coral-s);"><span style="width:18px;text-align:center;font-size:14px;">⏻</span>Log out</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(12px,1.6vw,18px);">
+          <sc-for list="{{ subjects }}" as="s" hint-placeholder-count="6">
+            <button onClick="{{ s.onClick }}" style="{{ s.cardStyle }}" style-hover="transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line2);">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px;">
+                <div style="{{ s.glyphStyle }}">{{ s.glyph }}</div>
+                <sc-if value="{{ s.isNew }}" hint-placeholder-val=""><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--violet-d);background:var(--violet-s);padding:4px 9px;border-radius:99px;">New</span></sc-if>
+              </div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:19px;">{{ s.name }}</div>
+              <div style="font-size:13px;color:var(--ink2);margin-top:5px;flex:1;">{{ s.desc }}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;">
+                <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink3);">{{ s.meta }}</span>
+                <span style="{{ s.ctaStyle }}">{{ s.cta }} →</span>
+              </div>
+              <sc-if value="{{ s.hasProgress }}" hint-placeholder-val="">
+                <div style="height:5px;border-radius:99px;background:var(--wash);overflow:hidden;margin-top:13px;"><div style="{{ s.progFill }}"></div></div>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+    </sc-if>
+
+    <!-- ---- CHAT: single conversation, no sidebar ---- -->
+    <sc-if value="{{ showChat }}" hint-placeholder-val="">
+    <main style="flex:1;min-height:0;display:flex;flex-direction:column;" data-screen-label="Student · chat">
+      <div style="display:flex;align-items:center;gap:11px;padding:11px clamp(12px,2vw,20px);border-bottom:1px solid var(--line);background:var(--paper);">
+        <button onClick="{{ goHome }}" title="Back to subjects" style="width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--ink2);flex:none;" style-hover="background:var(--paper2);">‹</button>
+        <div style="{{ chatHdrGlyphStyle }}">{{ subjectGlyph }}</div>
+        <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ chatTitle }}</div><div style="font-size:11.5px;color:var(--ink2);">{{ chatSubtitle }}</div></div>
+        <span style="{{ statusPillStyle }}">{{ statusPill }}</span>
+      </div>
+
+      <!-- messages -->
+      <div class="scrolly" id="mira-scroll" style="flex:1;overflow:auto;padding:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:16px;">
+        <div style="max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+          <div style="text-align:center;padding:2px 0 6px;">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);background:var(--paper2);border:1px solid var(--line);padding:5px 12px;border-radius:99px;">{{ dayLabel }}</span>
+          </div>
+
+          <sc-for list="{{ messages }}" as="m" hint-placeholder-count="0">
+            <div style="{{ m.rowStyle }}">
+              <sc-if value="{{ m.isTutor }}" hint-placeholder-val="">
+                <div style="width:30px;height:30px;border-radius:9px;flex:none;background:conic-gradient(from -90deg,var(--green),var(--green-d));display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:14px;margin-top:2px;">m</div>
+              </sc-if>
+              <div style="{{ m.bubbleStyle }}">
+                <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}"><div style="line-height:1.5;">{{ m.text }}</div></sc-if>
+
+                <!-- diagnosis + prerequisite trail -->
+                <sc-if value="{{ m.isDiagnosis }}" hint-placeholder-val="">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                      <span style="width:26px;height:26px;border-radius:8px;background:var(--coral-s);display:grid;place-items:center;color:var(--coral-d);font-size:14px;">⚑</span>
+                      <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-d);">Diagnosis · structured output</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;">
+                      <span style="color:var(--ink3);">error_class</span><span style="font-weight:700;color:var(--coral-d);">{{ m.dxErr }}</span>
+                      <span style="color:var(--ink3);">misconception</span><span style="font-family:var(--font-mono);font-weight:700;">{{ m.dxMisc }} · {{ m.dxName }}</span>
+                      <span style="color:var(--ink3);">prerequisite_gap</span><span style="font-weight:700;color:var(--ink);">{{ m.dxPrereq }}</span>
+                      <span style="color:var(--ink3);">evidence</span><span style="font-style:italic;color:var(--ink2);">{{ m.dxQuote }}</span>
+                    </div>
+                    <div style="border-top:1px solid var(--line);padding-top:12px;">
+                      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px;">Prerequisite trail · walking to the real gap</div>
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                        <sc-for list="{{ m.dxPath }}" as="p" hint-placeholder-count="4">
+                          <span style="{{ p.chipStyle }}">{{ p.name }}</span>
+                          <sc-if value="{{ p.hasArrow }}" hint-placeholder-val=""><span style="color:var(--ink3);font-size:13px;">→</span></sc-if>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- visual hint: two pizzas -->
+                <sc-if value="{{ m.isHintVisual }}" hint-placeholder-val="">
+                  <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:4px 0;">
+                    <div style="text-align:center;">
+                      <div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--green) 0 180deg,var(--green-s) 180deg 360deg);box-shadow:var(--shadow-sm);position:relative;animation:spinIn .5s both;">
+                        <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);"></div>
+                        <div style="position:absolute;left:50%;top:0;width:2px;height:100%;background:rgba(255,255,255,.8);transform:translateX(-50%);"></div>
+                      </div>
+                      <div style="margin-top:8px;font-weight:700;font-size:13px;">cut into 2</div>
+                      <div style="font-size:11.5px;color:var(--ink2);">each piece = <b style="color:var(--green-d);">1/2</b></div>
+                    </div>
+                    <div style="text-align:center;">
+                      <div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--coral) 0 120deg,var(--coral-s) 120deg 360deg);box-shadow:var(--shadow-sm);position:relative;animation:spinIn .5s .08s both;">
+                        <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);"></div>
+                        <div style="position:absolute;left:50%;top:50%;width:48px;height:2px;background:rgba(255,255,255,.8);transform-origin:left center;transform:rotate(-90deg);"></div>
+                        <div style="position:absolute;left:50%;top:50%;width:48px;height:2px;background:rgba(255,255,255,.8);transform-origin:left center;transform:rotate(30deg);"></div>
+                        <div style="position:absolute;left:50%;top:50%;width:48px;height:2px;background:rgba(255,255,255,.8);transform-origin:left center;transform:rotate(150deg);"></div>
+                      </div>
+                      <div style="margin-top:8px;font-weight:700;font-size:13px;">cut into 3</div>
+                      <div style="font-size:11.5px;color:var(--ink2);">each piece = <b style="color:var(--coral-d);">1/3</b></div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- worked example -->
+                <sc-if value="{{ m.isWorked }}" hint-placeholder-val="">
+                  <div style="display:flex;flex-direction:column;gap:11px;">
+                    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);">Worked example · different numbers</div>
+                    <div style="display:flex;flex-direction:column;gap:9px;">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:700;">1/2</span><span style="color:var(--ink2);">1 of 2 equal pieces</span></div>
+                        <div style="height:22px;border-radius:7px;overflow:hidden;display:flex;gap:2px;"><div style="flex:1;background:var(--green);"></div><div style="flex:1;background:var(--wash);"></div></div>
+                      </div>
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:700;">1/4</span><span style="color:var(--ink2);">1 of 4 equal pieces</span></div>
+                        <div style="height:22px;border-radius:7px;overflow:hidden;display:flex;gap:2px;"><div style="flex:1;background:var(--coral);"></div><div style="flex:1;background:var(--wash);"></div><div style="flex:1;background:var(--wash);"></div><div style="flex:1;background:var(--wash);"></div></div>
+                      </div>
+                    </div>
+                    <div style="font-size:12.5px;color:var(--ink2);">Fewer pieces → each piece is <b style="color:var(--ink);">bigger</b>. Same idea carries to yours.</div>
+                  </div>
+                </sc-if>
+
+                <!-- quiz (typed answer) -->
+                <sc-if value="{{ m.isQuiz }}" hint-placeholder-val="">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                      <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-d);background:var(--green-s);padding:4px 9px;border-radius:99px;">Practice · {{ m.qConcept }}</span>
+                      <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);">{{ m.qDiff }}</span>
+                    </div>
+                    <div style="font-weight:700;font-family:var(--font-display);font-size:16px;line-height:1.25;">{{ m.qText }}</div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <sc-for list="{{ m.qOptions }}" as="o" hint-placeholder-count="2">
+                        <div style="display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);">
+                          <span style="width:24px;height:24px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px;color:var(--ink);flex:none;">{{ o.k }}</span>
+                          <span style="font-weight:600;font-size:14px;color:var(--ink);">{{ o.label }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:7px;"><span style="color:var(--green-d);">↓</span>{{ m.qHint }}</div>
+                  </div>
+                </sc-if>
+
+                <!-- revision plan -->
+                <sc-if value="{{ m.isRevision }}" hint-placeholder-val="">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                      <span style="width:26px;height:26px;border-radius:8px;background:var(--amber-s);display:grid;place-items:center;color:var(--amber);font-size:14px;">◷</span>
+                      <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);">Revision plan · spaced repetition</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <sc-for list="{{ revisionItems }}" as="r" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r-sm);background:var(--paper2);border:1px solid var(--line);">
+                          <span style="{{ r.badgeStyle }}">{{ r.when }}</span>
+                          <span style="flex:1;font-size:13px;font-weight:600;color:var(--ink);">{{ r.text }}</span>
+                          <span style="{{ r.checkStyle }}">{{ r.check }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+
+          <!-- typing -->
+          <sc-if value="{{ typing }}" hint-placeholder-val="">
+            <div style="display:flex;gap:10px;align-items:flex-end;animation:fadeIn .2s both;">
+              <div style="width:30px;height:30px;border-radius:9px;flex:none;background:conic-gradient(from -90deg,var(--green),var(--green-d));display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:14px;">m</div>
+              <div style="background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 5px;padding:14px 16px;display:flex;gap:5px;box-shadow:var(--shadow-sm);">
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:typing 1.2s infinite"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:typing 1.2s .2s infinite"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:typing 1.2s .4s infinite"></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- composer / completion banner -->
+      <div style="border-top:1px solid var(--line);background:var(--paper);padding:12px clamp(14px,2.4vw,26px) 14px;">
+        <div style="max-width:760px;margin:0 auto;">
+
+          <sc-if value="{{ activeLocked }}" hint-placeholder-val="">
+            <div style="display:flex;flex-direction:column;gap:13px;padding:15px 16px;border-radius:var(--r-lg);background:var(--green-s2);border:1px solid var(--green-s);animation:pop .4s both;">
+              <div style="display:flex;align-items:center;gap:11px;">
+                <span style="width:32px;height:32px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:16px;flex:none;">✓</span>
+                <div style="flex:1;min-width:0;"><div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--green-d);">Chat complete — nicely done</div><div style="font-size:12px;color:var(--ink2);">This conversation is paused. Start a new chat to ask something else.</div></div>
+              </div>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;">
+                <button onClick="{{ newFromLocked }}" style="height:40px;padding:0 18px;border-radius:11px;background:var(--ink);color:var(--paper);font-weight:700;font-size:13.5px;box-shadow:var(--shadow-sm);" style-hover="transform:translateY(-1px);">Start a new chat</button>
+                <button onClick="{{ toTeacher }}" style="height:40px;padding:0 16px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13.5px;color:var(--ink2);" style-hover="background:var(--paper2);">See teacher view</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showComposer }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ showHintBadge }}" hint-placeholder-val="">
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;">
+                <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px;color:var(--coral-d);background:var(--coral-s);padding:4px 11px;border-radius:99px;">{{ hintBadge }}
+                  <span style="display:flex;gap:3px;">
+                    <sc-for list="{{ rungDots }}" as="d" hint-placeholder-count="3"><span style="{{ d.style }}"></span></sc-for>
+                  </span>
+                </span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--green-d);background:var(--green-s2);padding:4px 10px;border-radius:99px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);"></span>{{ leakLabel }}</span>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 7px 7px 16px;box-shadow:var(--shadow-sm);">
+              <input value="{{ draft }}" onInput="{{ onInput }}" onKeyDown="{{ onKeyDown }}" placeholder="Type your message to Mira…" style="flex:1;border:0;outline:0;background:none;font-size:14px;color:var(--ink);padding:7px 0;" />
+              <button onClick="{{ send }}" style="width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;font-size:16px;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm);" style-hover="filter:brightness(1.06);">↑</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+    </sc-if>
+
+  </sc-if>
+
+  <!-- ============ TEACHER ============ -->
+  <sc-if value="{{ isTeacher }}" hint-placeholder-val="">
+  <main class="scrolly" style="flex:1;overflow:auto;padding:clamp(16px,3vw,34px);" data-screen-label="Teacher dashboard">
+    <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px;">
+      <!-- teacher toolbar: breadcrumb + home + logout (persistent) -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);">{{ tCrumb }}</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button onClick="{{ teacherHome }}" title="Home" style="{{ tHomeBtnStyle }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg></button>
+          <button onClick="{{ teacherLogout }}" title="Log out" style="display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--coral-d);box-shadow:var(--shadow-sm);transition:background .15s;" style-hover="background:var(--coral-s);"><span style="font-size:14px;">⏻</span>Log out</button>
+        </div>
+      </div>
+
+      <!-- ===== TEACHER HOME: two panels ===== -->
+      <sc-if value="{{ tHome }}" hint-placeholder-val="{{ true }}">
+        <div style="animation:fadeUp .5s both;">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px;">Teacher · Period 3</div>
+          <h1 style="font-size:clamp(26px,4vw,36px);font-weight:800;">Ms. Alvarez · Fractions</h1>
+          <div style="font-size:13.5px;color:var(--ink2);margin-top:5px;">Open a topic to see how the class is doing, or a student to see their progress.</div>
+        </div>
+        <div style="display:grid;gap:20px;align-items:start;{{ homeColsStyle }}">
+
+          <!-- Panel 1 · Topics -->
+          <section style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">Topics &amp; chapters</div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink3);">{{ topicCount }}</span>
+            </div>
+            <div style="position:relative;">
+              <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;color:var(--ink3);pointer-events:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></span>
+              <input value="{{ qTopics }}" onInput="{{ onQTopics }}" placeholder="Search topics…" style="width:100%;height:40px;padding:0 14px 0 38px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13.5px;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;" style-focus="border-color:var(--green);box-shadow:0 0 0 3px var(--green-s);" />
+            </div>
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+              <button onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-lg);text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .15s, box-shadow .15s, border-color .15s;" style-hover="transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--ink3);">
+                <div style="{{ t.glyphStyle }}">{{ t.glyph }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:15px;">{{ t.name }}</div>
+                  <div style="font-size:12px;color:var(--ink2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ t.desc }}</div>
+                </div>
+                <div style="text-align:right;flex:none;">
+                  <div style="{{ t.statStyle }}">{{ t.stat }}</div>
+                  <div style="font-size:10.5px;color:var(--ink3);margin-top:4px;">{{ t.substat }}</div>
+                </div>
+                <span style="font-size:16px;color:var(--ink3);flex:none;">›</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ topicsEmpty }}" hint-placeholder-val="">
+              <div style="padding:20px;border-radius:var(--r);border:1px dashed var(--line);background:var(--card);text-align:center;font-size:12.5px;color:var(--ink2);">No topics match your search.</div>
+            </sc-if>
+          </section>
+
+          <!-- Panel 2 · Students -->
+          <section style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">Students</div>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink3);">{{ studentCount }}</span>
+            </div>
+            <div style="position:relative;">
+              <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;color:var(--ink3);pointer-events:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></span>
+              <input value="{{ qStudents }}" onInput="{{ onQStudents }}" placeholder="Search students…" style="width:100%;height:40px;padding:0 14px 0 38px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13.5px;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;" style-focus="border-color:var(--green);box-shadow:0 0 0 3px var(--green-s);" />
+            </div>
+            <sc-for list="{{ students }}" as="s" hint-placeholder-count="5">
+              <button onClick="{{ s.onClick }}" style="display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:var(--r-lg);text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .15s, box-shadow .15s, border-color .15s;" style-hover="transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--ink3);">
+                <div style="{{ s.avatarStyle }}">{{ s.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:15px;">{{ s.name }}</div>
+                  <div style="font-size:12px;color:var(--ink2);margin-top:2px;">{{ s.topicsAsked }}</div>
+                </div>
+                <div style="text-align:right;flex:none;">
+                  <div style="{{ s.chipStyle }}">{{ s.status }}</div>
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:{{ s.impColor }};margin-top:5px;">{{ s.improvement }}</div>
+                </div>
+                <span style="font-size:16px;color:var(--ink3);flex:none;">›</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ studentsEmpty }}" hint-placeholder-val="">
+              <div style="padding:20px;border-radius:var(--r);border:1px dashed var(--line);background:var(--card);text-align:center;font-size:12.5px;color:var(--ink2);">No students match your search.</div>
+            </sc-if>
+          </section>
+
+        </div>
+      </sc-if>
+
+      <!-- ===== TOPIC DETAIL ===== -->
+      <sc-if value="{{ tTopic }}" hint-placeholder-val="">
+        <div style="animation:fadeUp .4s both;display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;gap:16px;">
+            <div style="{{ topicDetail.glyphStyle }}">{{ topicDetail.glyph }}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;">Topic</div>
+              <h1 style="font-size:clamp(23px,3vw,31px);font-weight:800;">{{ topicDetail.name }}</h1>
+              <p style="font-size:14px;color:var(--ink2);margin-top:9px;max-width:66ch;line-height:1.55;">{{ topicDetail.longDesc }}</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;">{{ topicDetail.askedStudents }}</div>
+              <div style="font-size:12px;color:var(--ink2);margin-top:6px;">Students asked</div>
+            </div>
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;">{{ topicDetail.totalQuestions }}</div>
+              <div style="font-size:12px;color:var(--ink2);margin-top:6px;">Questions to Mira</div>
+            </div>
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--green-s2);border:1px solid var(--green-s);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;color:var(--green-d);">{{ topicDetail.understoodLabel }}</div>
+              <div style="font-size:12px;color:var(--green-d);margin-top:6px;">Understood it</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;">How each student did</div>
+              <sc-if value="{{ topicDetail.hasStudents }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:min(260px,100%);">
+                  <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;color:var(--ink3);pointer-events:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></span>
+                  <input value="{{ qTopicStu }}" onInput="{{ onQTopicStu }}" placeholder="Search students…" style="width:100%;height:38px;padding:0 14px 0 36px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;" style-focus="border-color:var(--green);box-shadow:0 0 0 3px var(--green-s);" />
+                </div>
+              </sc-if>
+            </div>
+            <sc-if value="{{ topicDetail.showGrid }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;">
+                <sc-for list="{{ topicDetail.rows }}" as="r" hint-placeholder-count="4">
+                  <button onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:14px;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:border-color .15s;" style-hover="border-color:var(--ink3);">
+                    <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
+                    <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;">{{ r.name }}</div><div style="font-size:11.5px;color:var(--ink2);">{{ r.asked }}</div></div>
+                    <div style="{{ r.understoodStyle }}">{{ r.understood }}</div>
+                    <span style="font-size:14px;color:var(--ink3);flex:none;">›</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ topicDetail.noMatch }}" hint-placeholder-val="">
+              <div style="padding:20px;border-radius:var(--r);border:1px dashed var(--line);background:var(--card);text-align:center;font-size:12.5px;color:var(--ink2);">No students match your search.</div>
+            </sc-if>
+            <sc-if value="{{ topicDetail.empty }}" hint-placeholder-val="">
+              <div style="padding:24px;border-radius:var(--r-lg);border:1px dashed var(--line);background:var(--card);text-align:center;font-size:13px;color:var(--ink2);">No one has asked Mira about this topic yet.</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== STUDENT DETAIL ===== -->
+      <sc-if value="{{ tStudent }}" hint-placeholder-val="">
+        <div style="animation:fadeUp .4s both;display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="{{ studentDetail.avatarStyle }}">{{ studentDetail.initials }}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;">Student</div>
+              <h1 style="font-size:clamp(23px,3vw,31px);font-weight:800;">{{ studentDetail.name }}</h1>
+              <div style="font-size:13px;color:var(--ink2);margin-top:6px;">{{ studentDetail.sub }}</div>
+            </div>
+            <div style="{{ studentDetail.chipStyle }}">{{ studentDetail.status }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--green-s2);border:1px solid var(--green-s);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;color:var(--green-d);">{{ studentDetail.improvement }}</div>
+              <div style="font-size:12px;color:var(--green-d);margin-top:6px;">Improvement</div>
+            </div>
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;">{{ studentDetail.topicsCount }}</div>
+              <div style="font-size:12px;color:var(--ink2);margin-top:6px;">Topics explored</div>
+            </div>
+            <div style="padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1;">{{ studentDetail.totalQuestions }}</div>
+              <div style="font-size:12px;color:var(--ink2);margin-top:6px;">Questions asked</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;">Topics {{ studentDetail.firstName }} has explored</div>
+              <div style="position:relative;width:min(260px,100%);">
+                <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;color:var(--ink3);pointer-events:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line></svg></span>
+                <input value="{{ qStuTopics }}" onInput="{{ onQStuTopics }}" placeholder="Search topics…" style="width:100%;height:38px;padding:0 14px 0 36px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;" style-focus="border-color:var(--green);box-shadow:0 0 0 3px var(--green-s);" />
+              </div>
+            </div>
+            <sc-if value="{{ studentDetail.showList }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ studentDetail.rows }}" as="r" hint-placeholder-count="4">
+                <button onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:border-color .15s;" style-hover="border-color:var(--ink3);">
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px;"><span style="font-weight:700;font-size:14px;">{{ r.name }}</span><span style="{{ r.understoodStyle }}">{{ r.understood }}</span></div>
+                    <div style="display:flex;align-items:center;gap:11px;">
+                      <div style="flex:1;height:8px;border-radius:99px;background:var(--wash);overflow:hidden;"><div style="{{ r.fillStyle }}"></div></div>
+                      <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink3);width:36px;text-align:right;">{{ r.pct }}</span>
+                    </div>
+                  </div>
+                  <div style="text-align:right;flex:none;font-size:11.5px;color:var(--ink2);white-space:nowrap;">{{ r.asked }}</div>
+                  <span style="font-size:14px;color:var(--ink3);flex:none;">›</span>
+                </button>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{ studentDetail.noMatch }}" hint-placeholder-val="">
+              <div style="padding:20px;border-radius:var(--r);border:1px dashed var(--line);background:var(--card);text-align:center;font-size:12.5px;color:var(--ink2);">No topics match your search.</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;studentName&quot;: {&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Maya&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Demo&quot;},
+  &quot;startView&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;student&quot;,&quot;options&quot;:[&quot;student&quot;,&quot;teacher&quot;],&quot;tsType&quot;:&quot;'student' | 'teacher'&quot;,&quot;section&quot;:&quot;Demo&quot;},
+  &quot;celebrateCorrect&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;}
+}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const w = (typeof window!=='undefined') ? window.innerWidth : 1400;
+    this._id = 0;
+    const seeds = this.buildSeeds();
+    this.state = {
+      role: (function(){ try{ const q=new URLSearchParams(window.location.search).get('role'); if(q==='teacher'||q==='student') return q; }catch(e){} return (props && props.startView) || 'student'; })(),
+      bp: w<760 ? 'mobile' : (w<1180 ? 'tablet' : 'desktop'),
+      studentScreen:'home',
+      activeChatId:null,
+      subjectId:'fractions',
+      activeStatus:'draft',   // draft | pending | completed
+      activeLocked:false,
+      activeTitle:'',
+      chats:seeds.chats,
+      chatOrder:seeds.order,
+      messages:[], controls:[], typing:false,
+      hintRung:0, leakChecks:0,
+      draft:'', stage:'greet', menuOpen:false, modal:null,
+      toast:null,
+      teacherStudent:'maya', teacherScreen:'home', teacherTopic:null, qTopics:'', qStudents:'', qTopicStu:'', qStuTopics:'',
+    };
+  }
+
+  get name(){ return (this.props && this.props.studentName) || 'Maya'; }
+  get initials(){ const n=this.name.trim().split(/\s+/); return ((n[0]||'M')[0] + (n[1]?n[1][0]:'')).toUpperCase(); }
+  get celebrate(){ return this.props ? (this.props.celebrateCorrect !== false) : true; }
+
+  componentDidMount(){
+    this._onResize = () => {
+      const w = window.innerWidth;
+      const bp = w<760 ? 'mobile' : (w<1180 ? 'tablet' : 'desktop');
+      if(bp !== this.state.bp) this.setState({bp});
+    };
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount(){
+    window.removeEventListener('resize', this._onResize);
+    clearTimeout(this._t); clearTimeout(this._toastT);
+  }
+
+  // fold the live conversation into the persistent chat store — called atomically
+  // whenever the user navigates away, so the sidebar + reopen always reflect reality
+  _commit(s){
+    const id=s.activeChatId;
+    if(!id || !s.chats[id]) return {};
+    const cur=s.chats[id];
+    return { chats:{...s.chats, [id]:{ ...cur, messages:s.messages, controls:s.controls,
+      hintRung:s.hintRung, leakChecks:s.leakChecks, status:s.activeStatus,
+      title:s.activeTitle||cur.title, subjectId:s.subjectId }} };
+  }
+
+  scrollDown(){
+    requestAnimationFrame(()=>{ const el=document.getElementById('mira-scroll'); if(el) el.scrollTop = el.scrollHeight; });
+  }
+
+  mkMsg(from, m){ return { id:++this._id, from, kind:m.kind||'text', text:m.text||'', data:m.data||{} }; }
+
+  // ---------- subjects ----------
+  subjectsData(){
+    return [
+      {id:'fractions', name:'Fractions', glyph:'\u00bd', tone:'green', desc:'Compare, simplify, add & subtract', meta:'7 concepts', progress:0.42},
+      {id:'decimals', name:'Decimals', glyph:'.5', tone:'violet', desc:'Place value, rounding & operations', meta:'6 concepts', progress:0, isNew:true},
+      {id:'percentages', name:'Percentages', glyph:'%', tone:'amber', desc:'Of a whole, discount & markup', meta:'5 concepts', progress:0},
+      {id:'integers', name:'Integers', glyph:'\u00b1', tone:'coral', desc:'Negatives & the number line', meta:'5 concepts', progress:0},
+      {id:'geometry', name:'Geometry', glyph:'\u25b3', tone:'green', desc:'Angles, area & perimeter', meta:'8 concepts', progress:0},
+      {id:'ratios', name:'Ratios & Rates', glyph:'a:b', tone:'violet', desc:'Compare, scale & unit rate', meta:'6 concepts', progress:0},
+    ];
+  }
+  subjectById(id){ return this.subjectsData().find(s=>s.id===id) || this.subjectsData()[0]; }
+  toneSet(t){
+    const map={
+      green:['var(--green-s)','var(--green-d)','var(--green)'],
+      violet:['var(--violet-s)','var(--violet-d)','var(--violet)'],
+      amber:['var(--amber-s)','var(--amber)','var(--amber)'],
+      coral:['var(--coral-s)','var(--coral-d)','var(--coral)'],
+    };
+    return map[t]||map.green;
+  }
+
+  // ---------- seeded chat history ----------
+  buildSeeds(){
+    const M=(from,text)=>this.mkMsg(from,{text});
+    const chats={}; const order=[];
+    const add=(c)=>{ chats[c.id]=c; order.push(c.id); };
+    add({ id:'seed_f1', subjectId:'fractions', title:'Comparing 1/2 and 1/3', status:'completed',
+      hintRung:0, leakChecks:2, controls:[],
+      messages:[
+        M('maya','Why is 1/2 bigger than 1/3?'),
+        M('tutor','Good question! A bigger bottom number means more pieces, so each piece is smaller. Cut a pizza into 3 and each slice is smaller than cutting it into 2.'),
+        M('maya','Ohh, so 1/2 is the bigger slice.'),
+        M('tutor','Exactly — you rebuilt that yourself. Lovely work today!'),
+      ]});
+    add({ id:'seed_p1', subjectId:'percentages', title:'What is 25% of 80?', status:'pending',
+      hintRung:1, leakChecks:1, controls:[],
+      messages:[
+        M('maya','What is 25% of 80?'),
+        M('tutor','Let\u2019s reason it out rather than jump to the answer. 25% is the same as one quarter — so what would you do to 80 to split it into four equal parts?'),
+      ]});
+    add({ id:'seed_d1', subjectId:'decimals', title:'Rounding 3.47 to tenths', status:'completed',
+      hintRung:0, leakChecks:1, controls:[],
+      messages:[
+        M('maya','How do I round 3.47 to the nearest tenth?'),
+        M('tutor','Look at the digit just after the tenths place — the 7. Since 7 is 5 or more, the tenths digit rounds up, so 3.47 becomes 3.5. Nicely done!'),
+      ]});
+    return {chats, order};
+  }
+
+  // ---------- navigation ----------
+  openSubject(id){
+    clearTimeout(this._t);
+    const cid='c'+Date.now();
+    const p=this._commit(this.state);
+    this.setState(Object.assign({}, p, {
+      role:'student', studentScreen:'chat', activeChatId:cid, subjectId:id,
+      activeStatus:'draft', activeLocked:false, activeTitle:'',
+      messages:[], controls:[], typing:false, hintRung:0, leakChecks:0,
+    }));
+    this.greeting(id);
+  }
+  greeting(id){
+    const subj=this.subjectById(id);
+    const msg=this.mkMsg('tutor',{text:'Hi '+this.name+'! What would you like to work on in '+subj.name+' today? Ask me anything, or tap a starter below.'});
+    this.setState({ messages:[msg], controls:this.starterControls(id) });
+    this.scrollDown();
+  }
+  starterControls(id){
+    if(id==='fractions') return [
+      {label:'Why is 1/2 bigger than 1/3?', key:'ask_canonical', variant:'primary'},
+      {label:'Help me compare fraction sizes', key:'keep_going', variant:'ghost'},
+    ];
+    return [
+      {label:'Give me a warm-up', key:'g_warmup', variant:'primary'},
+      {label:'Where should I start?', key:'g_start', variant:'ghost'},
+    ];
+  }
+  goHome(){ clearTimeout(this._t); const p=this._commit(this.state); this.setState(Object.assign({}, p, {studentScreen:'home', activeChatId:null, typing:false})); }
+  openChat(id){
+    clearTimeout(this._t);
+    if(!this.state.chats[id]) return;
+    const p=this._commit(this.state);
+    const store=p.chats || this.state.chats;
+    const t=store[id];
+    const locked = t.status==='completed';
+    this.setState(Object.assign({}, p, {
+      role:'student', studentScreen:'chat', activeChatId:id, subjectId:t.subjectId,
+      activeStatus:t.status, activeLocked:locked, activeTitle:t.title||'',
+      messages:t.messages||[], controls: locked ? [] : (t.controls||[]),
+      typing:false, hintRung:t.hintRung||0, leakChecks:t.leakChecks||0 }));
+    this.scrollDown();
+  }
+  restart(){
+    clearTimeout(this._t);
+    this._id=0;
+    const seeds=this.buildSeeds();
+    this.setState({ role:'student', studentScreen:'home', activeChatId:null,
+      subjectId:'fractions', activeStatus:'draft', activeLocked:false, activeTitle:'',
+      chats:seeds.chats, chatOrder:seeds.order,
+      messages:[], controls:[], typing:false, hintRung:0, leakChecks:0 });
+  }
+  logout(){ this.showToast('Signed out — this is a demo, your progress is kept'); const p=this._commit(this.state); this.setState(Object.assign({}, p, {studentScreen:'home', activeChatId:null})); }
+  showToast(msg){ this.setState({toast:msg}); clearTimeout(this._toastT); this._toastT=setTimeout(()=>this.setState({toast:null}),2600); }
+
+  // ---------- conversation helpers ----------
+  maya(text){
+    this.setState(s=>{
+      let extra={};
+      if(s.activeStatus==='draft' && s.activeChatId){
+        // register the chat on the first student question
+        const subj=this.subjectById(s.subjectId);
+        extra.activeStatus='pending';
+        extra.activeTitle=text;
+        extra.chats={...s.chats, [s.activeChatId]:{ id:s.activeChatId, subjectId:s.subjectId, title:text, status:'pending', messages:[], controls:[], hintRung:s.hintRung, leakChecks:s.leakChecks }};
+        extra.chatOrder=[s.activeChatId, ...s.chatOrder.filter(x=>x!==s.activeChatId)];
+      }
+      return { messages:[...s.messages, this.mkMsg('maya',{text})], controls:[], ...extra };
+    });
+    this.scrollDown();
+  }
+  tutor(list, opts){
+    opts = opts||{};
+    const delay = opts.delay==null ? 750 : opts.delay;
+    this.setState({typing:true, controls:[]});
+    this.scrollDown();
+    clearTimeout(this._t);
+    this._t = setTimeout(()=>{
+      this.setState(s=>({ typing:false, messages:[...s.messages, ...list.map(x=>this.mkMsg('tutor',x))] }));
+      this.scrollDown();
+      if(opts.after) opts.after();
+    }, delay);
+  }
+  setControls(list){ this.setState({controls:list}); this.scrollDown(); }
+  checkLeak(){ this.setState(s=>({leakChecks:s.leakChecks+1})); }
+
+  probeControls(){ return [
+    {label:'1/5 \u2014 5 is bigger than 4', key:'probe_wrong', variant:'primary'},
+    {label:'1/4, I think', key:'probe_right', variant:'ghost'},
+  ]; }
+
+  handle(key){
+    const S=this.state;
+    const subj=this.subjectById(S.subjectId);
+    const subjName=subj.name;
+    switch(key){
+      case 'ask_canonical':
+        this.maya('Why is 1/2 bigger than 1/3?');
+        this.tutor([
+          {text:'Great question — and I promise we\u2019ll get there together. First, a quick check so I teach the right thing:'},
+          {text:'Which is bigger, 1/4 or 1/5 — and what\u2019s your gut say about why?'},
+        ], { after:()=> this.setControls(this.probeControls()) });
+        break;
+
+      case 'keep_going':
+        this.maya('Help me compare fraction sizes');
+        this.tutor([
+          {text:'Happy to. Let\u2019s start with the one that trips a lot of people up — which is bigger, 1/4 or 1/5, and why?'},
+        ], { after:()=> this.setControls(this.probeControls()) });
+        break;
+
+      case 'probe_right':
+        this.maya('1/4, I think');
+        this.tutor([
+          {text:'Nice instinct! Let\u2019s make sure it\u2019s solid and not a lucky guess — one more: 1/3 vs 1/5, which wins, and why?'},
+        ], { after:()=> this.setControls([{label:'1/5 \u2014 it has more', key:'probe_wrong', variant:'primary'}]) });
+        break;
+
+      case 'probe_wrong':
+        this.maya('1/5 \u2014 5 is bigger than 4');
+        this.tutor([
+          {text:'Thank you — that\u2019s a really common way to see it, and it tells me exactly where to help.'},
+          {kind:'diagnosis', data:{ err:'conceptual', misc:'MISC-FR-01', name:'whole-number bias', prereq:'equal partitioning', quote:'\u201c1/5 \u2014 5 is bigger than 4\u201d'}},
+          {text:'Here\u2019s the thing: when the top number is 1, more pieces means each piece is smaller. Let\u2019s rebuild that from how the pieces are made — I\u2019ll show you.'},
+        ], { delay:950, after:()=> this.setControls([
+          {label:'Okay, show me', key:'show_me', variant:'primary'},
+          {label:'Just tell me the answer', key:'just_tell', variant:'ghost'},
+        ])});
+        break;
+
+      case 'just_tell':
+        this.maya('Just tell me the answer');
+        this.checkLeak();
+        this.setState({hintRung:1});
+        this.tutor([
+          {text:'I could — but you\u2019re closer than you think, and it means more when it\u2019s yours. Here\u2019s a nudge instead:'},
+          {text:'The bottom number tells you how many equal pieces the whole is cut into. If a pizza is cut into more pieces, what happens to each slice?'},
+        ], { after:()=> this.setControls([
+          {label:'Hmm, still stuck', key:'still_stuck', variant:'ghost'},
+          {label:'Each slice gets smaller!', key:'got_it_1', variant:'primary'},
+        ])});
+        break;
+
+      case 'show_me':
+        this.checkLeak();
+        this.setState({hintRung:1});
+        this.tutor([
+          {text:'Here\u2019s a nudge to get us rolling: the bottom number is how many equal pieces the whole is cut into. Cut a pizza into more pieces — what happens to each slice?'},
+        ], { after:()=> this.setControls([
+          {label:'Hmm, still stuck', key:'still_stuck', variant:'ghost'},
+          {label:'Each slice gets smaller!', key:'got_it_1', variant:'primary'},
+        ])});
+        break;
+
+      case 'still_stuck':
+        this.maya('Hmm, still stuck');
+        this.checkLeak();
+        this.setState({hintRung:2});
+        this.tutor([
+          {text:'No worries — let\u2019s make it visual:'},
+          {kind:'hintVisual'},
+          {text:'Point to one single slice in each pizza. Which single slice is the bigger meal?'},
+        ], { delay:950, after:()=> this.setControls([
+          {label:'The half-slice is bigger!', key:'got_it_2', variant:'primary'},
+          {label:'Show a worked example', key:'want_worked', variant:'ghost'},
+        ])});
+        break;
+
+      case 'want_worked':
+        this.checkLeak();
+        this.setState({hintRung:3});
+        this.tutor([
+          {text:'Sure — here\u2019s a similar one worked through, with different numbers so the thinking is what carries over:'},
+          {kind:'worked'},
+          {text:'See how fewer pieces made each piece bigger? Now try ours the same way.'},
+        ], { delay:900, after:()=> this.setControls([{label:'Oh! The half-slice is bigger', key:'got_it_2', variant:'primary'}]) });
+        break;
+
+      case 'got_it_1':
+      case 'got_it_2':
+        this.maya(key==='got_it_1' ? 'Each slice gets smaller!' : 'The half-slice is bigger!');
+        this.tutor([
+          {text:'Yes! Exactly — fewer pieces, bigger slice. So 1/2 is a bigger slice than 1/3, and you rebuilt that yourself.'},
+          {text:'Let\u2019s lock it in with a couple of gentle ones. Tell me how sure you feel each time — that helps me help you.'},
+          {kind:'quiz', data:this.quiz1()},
+        ], { delay:900 });
+        break;
+
+      // ----- generic (non-fractions) -----
+      case 'g_warmup':
+        this.maya('Give me a warm-up');
+        this.tutor([
+          {text:'Love the energy. Quick gut-check first: with '+subjName+', do you feel new-to-this or like you\u2019ve seen some of it?'},
+        ], { after:()=> this.setControls([
+          {label:'Pretty new to me', key:'g_new', variant:'primary'},
+          {label:'I\u2019ve seen some', key:'g_some', variant:'ghost'},
+        ])});
+        break;
+      case 'g_start':
+        this.maya('Where should I start?');
+        this.tutor([
+          {text:'Great question. I\u2019ll ask two or three quick check-questions first, then we skip what you\u2019ve already got and spend time where it counts.'},
+          {text:'Sound good?'},
+        ], { after:()=> this.setControls([{label:'Sounds good, let\u2019s go', key:'g_ready', variant:'primary'}]) });
+        break;
+      case 'g_new':
+      case 'g_some':
+        this.maya(key==='g_new'?'Pretty new to me':'I\u2019ve seen some');
+        this.tutor([
+          {text:'Perfect — that tells me where to begin. We\u2019ll take it a step at a time, and I\u2019ll remember how it goes so next time we pick up right here.'},
+          {text:'Heads up: for this preview the fully adaptive flow — diagnosis, the hint ladder and memory — is wired on Fractions. Tap \u2039 back and open Fractions to see it in action.'},
+        ], { delay:650 });
+        break;
+      case 'g_ready':
+        this.maya('Sounds good, let\u2019s go');
+        this.tutor([
+          {text:'Awesome. In this preview, the complete adaptive demo lives on Fractions — head back and pick Fractions to watch the diagnosis, hints and memory come together.'},
+        ], { delay:650 });
+        break;
+
+      default: break;
+    }
+  }
+
+  quiz1(){ return { id:'q1', concept:'Equal partitioning', diff:'Easy',
+    text:'Which bar shows 1/3 shaded \u2014 in equal pieces?',
+    confidence:null, selected:null, answered:false, correct:false,
+    options:[
+      { type:'bar', correct:true, segs:[{on:true,flex:1},{on:false,flex:1},{on:false,flex:1}] },
+      { type:'bar', correct:false, segs:[{on:true,flex:1.8},{on:false,flex:.6},{on:false,flex:.6}] },
+      { type:'bar', correct:false, segs:[{on:true,flex:1},{on:false,flex:1},{on:false,flex:1},{on:false,flex:1}] },
+    ]}; }
+  quiz2(){ return { id:'q2', concept:'Comparing unit fractions', diff:'Easy',
+    text:'Which is the bigger slice \u2014 1/3 or 1/5?',
+    confidence:null, selected:null, answered:false, correct:false,
+    options:[ {type:'label', label:'1/3', correct:true}, {type:'label', label:'1/5', correct:false}, {type:'label', label:'They\u2019re equal', correct:false} ]}; }
+
+  rateConfidence(id, v){
+    this.setState(s=>({ messages: s.messages.map(m => m.id===id ? {...m, data:{...m.data, confidence:v, needConf:false}} : m) }));
+  }
+
+  answerQuiz(id, idx){
+    const msgs = this.state.messages;
+    const m = msgs.find(x=>x.id===id); if(!m) return;
+    const d = m.data;
+    if(d.answered) return;
+    if(!d.confidence){ this.setState({ messages: msgs.map(x=> x.id===id ? {...x, data:{...x.data, needConf:true}} : x) }); return; }
+    const correct = !!d.options[idx].correct;
+    this.setState({ messages: msgs.map(x=> x.id===id ? {...x, data:{...x.data, selected:idx, answered:true, correct}} : x) });
+    this.scrollDown();
+    if(correct){
+      if(id==='q1'){
+        this.tutor([ {text:'Nice — equal pieces, and you spotted it. That\u2019s the whole game.'}, {kind:'quiz', data:this.quiz2()} ], {delay:850});
+      } else {
+        this.tutor([ {text:'And with real confidence, too — that\u2019s the misconception melting away.'} ], {delay:750, after:()=> this.finish()});
+      }
+    } else {
+      this.tutor([ {text:'Close — let\u2019s look again, no stress. Count the pieces and check they\u2019re all the same size.'} ], {delay:750, after:()=>{
+        this.setState({ messages: this.state.messages.map(x=> x.id===id ? {...x, data:{...x.data, answered:false, selected:null}} : x) });
+      }});
+    }
+  }
+
+  finish(){
+    this.tutor([
+      {text:'That\u2019s two in a row with real confidence — beautiful. You went from \u201cbigger number wins\u201d to actually seeing the pieces.'},
+      {kind:'revision'},
+      {text:'Nice work today, '+this.name+'. This chat is all wrapped up — I\u2019ll check in on it again in a couple of days.'},
+    ], { delay:900, after:()=> this.setState(s=>{
+        const id=s.activeChatId; const cur=id?s.chats[id]:null;
+        const chats = cur ? {...s.chats,[id]:{...cur, status:'completed', messages:s.messages, controls:[]}} : s.chats;
+        return { activeStatus:'completed', activeLocked:true, controls:[], chats };
+      }) });
+  }
+
+  simulateDay(){ this.showToast('+1 day simulated — revision dates advanced'); }
+
+  // ---------- styling helpers ----------
+  ctrlStyle(variant){
+    if(variant==='primary') return 'height:40px;padding:0 18px;border-radius:11px;background:var(--ink);color:var(--paper);font-weight:700;font-size:13.5px;box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s;';
+    return 'height:40px;padding:0 16px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--ink2);font-weight:600;font-size:13.5px;transition:transform .15s;';
+  }
+  segStyle(active){
+    return 'height:34px;padding:0 20px;border-radius:999px;font-weight:700;font-size:13.5px;transition:all .2s;'+
+      (active ? 'background:var(--ink);color:var(--paper);box-shadow:var(--shadow-sm);' : 'background:transparent;color:var(--ink2);');
+  }
+  toneColor(m){ if(m>=0.66) return 'var(--green)'; if(m>=0.4) return 'var(--amber)'; return 'var(--coral)'; }
+
+  renderVals(){
+    const S=this.state;
+    const isStudent = S.role==='student';
+    const isTeacher = S.role==='teacher';
+    const isMobile = S.bp==='mobile';
+    const isTablet = S.bp==='tablet';
+    const isDesktop = S.bp==='desktop';
+
+    const showHome = isStudent && S.studentScreen==='home';
+    const showChat = isStudent && S.studentScreen==='chat';
+
+    // ---- subject cards ----
+    const subjects = this.subjectsData().map(s=>{
+      const set=this.toneSet(s.tone);
+      const big = s.glyph.length<=2;
+      return { name:s.name, desc:s.desc, meta:s.meta, glyph:s.glyph, isNew:!!s.isNew,
+        onClick:()=>this.openSubject(s.id),
+        cardStyle:'display:flex;flex-direction:column;text-align:left;padding:18px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s;min-height:172px;',
+        glyphStyle:'width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:'+(big?'21px':'15px')+';background:'+set[0]+';color:'+set[1]+';flex:none;',
+        cta: s.progress>0 ? 'Continue' : 'Start',
+        ctaStyle:'font-weight:700;font-size:12.5px;color:'+set[1]+';',
+        hasProgress: s.progress>0,
+        progFill:'height:100%;width:'+Math.round(s.progress*100)+'%;background:'+set[2]+';border-radius:99px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.7,.3,1) both;' };
+    });
+
+    // ---- home layout ----
+    let homeGridStyle, chatsSideStyle, homeMainStyle;
+    if(isMobile){
+      homeGridStyle='flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;';
+      homeMainStyle='order:1;padding:20px 16px;';
+      chatsSideStyle='order:2;padding:16px;border-top:1px solid var(--line);background:var(--paper2);display:flex;flex-direction:column;';
+    } else {
+      const wsb = isTablet?'268px':'300px';
+      homeGridStyle='flex:1;min-height:0;display:grid;grid-template-columns:'+wsb+' minmax(0,1fr);grid-template-areas:"chats main";';
+      chatsSideStyle='grid-area:chats;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;';
+      homeMainStyle='grid-area:main;overflow:auto;padding:clamp(20px,3vw,40px);';
+    }
+
+    // ---- chat list (all subjects) ----
+    const chatIds=S.chatOrder.filter(id=>S.chats[id]);
+    const pendingCount=chatIds.filter(id=>S.chats[id].status==='pending').length;
+    const completedCount=chatIds.filter(id=>S.chats[id].status==='completed').length;
+    const chatMeta = chatIds.length ? (pendingCount+' in progress · '+completedCount+' resolved') : 'Nothing yet — start one on the right';
+    const chatsEmpty = chatIds.length===0;
+    const chatList = chatIds.map(id=>{
+      const c=S.chats[id]; const sj=this.subjectById(c.subjectId); const cs=this.toneSet(sj.tone);
+      const pending=c.status==='pending';
+      return { title:c.title||sj.name, sub: sj.name+' · '+(pending?'in progress':'resolved'),
+        glyph:sj.glyph,
+        glyphStyle:'width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:'+(sj.glyph.length<=2?'14px':'10px')+';background:'+cs[0]+';color:'+cs[1]+';flex:none;',
+        onClick:()=>this.openChat(id),
+        style:'display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:12px;transition:all .16s;box-shadow:var(--shadow-sm);background:var(--card);border:1px solid var(--line);'+(pending?'border-left:3px solid var(--amber);':''),
+        badge: pending?'Pending':'Done',
+        badgeStyle:'font-weight:700;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;flex:none;'+(pending?'color:#fff;background:var(--amber);animation:pulseAmber 2.2s infinite;':'color:var(--green-d);background:var(--green-s);') };
+    });
+
+    // ---- chat header ----
+    const subj=this.subjectById(S.subjectId);
+    const set=this.toneSet(subj.tone);
+    const bigGlyph=subj.glyph.length<=2;
+    const chatHdrGlyphStyle='width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:'+(bigGlyph?'15px':'11px')+';background:'+set[0]+';color:'+set[1]+';flex:none;';
+    const subjectGlyph=subj.glyph;
+    let chatTitle, chatSubtitle, statusPill, statusPillStyle;
+    const pillBase='font-weight:700;font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;white-space:nowrap;flex:none;';
+    if(S.activeStatus==='draft'){
+      chatTitle=subj.name; chatSubtitle='New chat'; statusPill='New';
+      statusPillStyle=pillBase+'color:var(--ink3);background:var(--paper2);border:1px solid var(--line);';
+    } else if(S.activeStatus==='completed'){
+      chatTitle=S.activeTitle||subj.name; chatSubtitle=subj.name+' · completed'; statusPill='Completed';
+      statusPillStyle=pillBase+'color:var(--green-d);background:var(--green-s);';
+    } else {
+      chatTitle=S.activeTitle||subj.name; chatSubtitle=subj.name+' · in progress'; statusPill='In progress';
+      statusPillStyle=pillBase+'color:var(--amber);background:var(--amber-s);';
+    }
+    const dayLabel = S.activeStatus==='completed' ? 'Saved conversation' : 'Live session · Today';
+
+    // ---- messages ----
+    const messages = S.messages.map(m=>{
+      const isTutor=m.from==='tutor', isMaya=m.from==='maya';
+      const v={ id:m.id, isTutor, isMaya,
+        isText:m.kind==='text', isDiagnosis:m.kind==='diagnosis', isHintVisual:m.kind==='hintVisual',
+        isWorked:m.kind==='worked', isQuiz:m.kind==='quiz', isRevision:m.kind==='revision', text:m.text };
+      v.rowStyle='display:flex;gap:10px;align-items:flex-end;max-width:100%;animation:msgIn .4s cubic-bezier(.2,.7,.3,1) both;'+(isMaya?'flex-direction:row-reverse;':'');
+      const wide = (m.kind!=='text');
+      if(isMaya){
+        v.bubbleStyle='background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:16px 16px 5px 16px;font-size:14px;line-height:1.5;max-width:82%;box-shadow:var(--shadow-sm);';
+      } else {
+        v.bubbleStyle='background:var(--card);border:1px solid var(--line);color:var(--ink);padding:14px 16px;border-radius:16px 16px 16px 5px;box-shadow:var(--shadow-sm);'+(wide?'width:100%;max-width:520px;':'max-width:82%;font-size:14px;');
+      }
+      if(m.kind==='diagnosis'){
+        v.dxErr=m.data.err; v.dxMisc=m.data.misc; v.dxName=m.data.name; v.dxPrereq=m.data.prereq; v.dxQuote=m.data.quote;
+        const path=[{name:'Comparing fractions'},{name:'Comparing unit fractions'},{name:'Unit fractions'},{name:'Equal partitioning',gap:true}];
+        v.dxPath=path.map((p,i)=>({ name:p.name, hasArrow:i<path.length-1,
+          chipStyle:'font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;'+(p.gap?'background:var(--coral);color:#fff;box-shadow:0 0 0 3px var(--coral-s);':'background:var(--paper2);border:1px solid var(--line);color:var(--ink2);') }));
+      }
+      if(m.kind==='quiz'){
+        const d=m.data;
+        v.qConcept=d.concept; v.qDiff=d.diff; v.qText=d.text;
+        v.confHintStyle='font-size:11.5px;font-weight:600;margin-bottom:7px;color:'+(d.needConf?'var(--coral-d)':'var(--ink2)')+';transition:color .2s;';
+        v.pills=[['sure','Sure'],['think','Think so'],['guess','Guessing']].map(([val,l])=>{
+          const active=d.confidence===val;
+          return { l, onClick:()=>this.rateConfidence(m.id,val),
+            style:'height:32px;padding:0 13px;border-radius:99px;font-weight:600;font-size:12px;transition:all .18s;'+(active?'background:var(--amber);color:#fff;box-shadow:var(--shadow-sm);':'background:var(--paper2);border:1px solid var(--line);color:var(--ink2);') };
+        });
+        v.options=d.options.map((o,i)=>{
+          const answered=d.answered; const isSel=d.selected===i; const isRight=o.correct;
+          let border='var(--line)', bg='var(--card)', mark='', markColor='var(--ink3)';
+          if(answered){
+            if(isRight){ border='var(--green)'; bg='var(--green-s2)'; mark='\u2713'; markColor='var(--green-d)'; }
+            else if(isSel){ border='var(--coral)'; bg='var(--coral-s)'; mark='\u2715'; markColor='var(--coral-d)'; }
+          }
+          const dim = answered && !isRight && !isSel;
+          return { isBar:o.type==='bar', isLabel:o.type==='label', label:o.label,
+            onClick:()=>this.answerQuiz(m.id,i),
+            style:'display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;border:1.5px solid '+border+';background:'+bg+';text-align:left;transition:all .18s;'+(dim?'opacity:.5;':'')+(answered?'cursor:default;':'cursor:pointer;'),
+            segs:(o.segs||[]).map(s=>({ style:'flex:'+s.flex+';background:'+(s.on?'var(--green)':'var(--wash)')+';' })),
+            mark, markStyle:'width:20px;text-align:center;font-weight:800;font-size:15px;color:'+markColor+';flex:none;' };
+        });
+        v.resultShown=d.answered;
+        v.resultText=d.correct?'Correct · confidence logged \u2192 mastery +':'Let\u2019s retry — memory not penalized for one miss.';
+        v.resultStyle='font-size:12px;font-weight:600;padding:8px 11px;border-radius:9px;'+(d.correct?'background:var(--green-s);color:var(--green-d);':'background:var(--amber-s);color:var(--amber);');
+        v.showBurst=d.answered&&d.correct&&this.celebrate;
+      }
+      return v;
+    });
+
+    const controls = S.controls.map(c=>({ label:c.label, onClick:()=>this.handle(c.key), style:this.ctrlStyle(c.variant) }));
+
+    const showHintBadge = S.hintRung>0;
+    const hintBadge = 'Hint '+S.hintRung+' of 3';
+    const rungDots=[1,2,3].map(n=>({ style:'width:6px;height:6px;border-radius:50%;background:'+(n<=S.hintRung?'var(--coral-d)':'rgba(194,71,38,.28)')+';' }));
+    const leakLabel = '0 leaks · '+S.leakChecks+' checks';
+
+    const revisionItems=[
+      {when:'Today', text:'Equal partitioning — rebuilt \u2713', done:true},
+      {when:'in 2 days', text:'Comparing unit fractions — quick check'},
+      {when:'in 5 days', text:'Comparing any fractions'},
+    ].map(r=>({ when:r.when, text:r.text,
+      badgeStyle:'font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:8px;flex:none;'+(r.done?'background:var(--green);color:#fff;':'background:var(--amber-s);color:var(--amber);'),
+      check:r.done?'\u2713':'', checkStyle:'color:var(--green-d);font-weight:800;' }));
+
+    // ================= TEACHER (simplified) =================
+    const toneChip=(tone)=>{
+      if(tone==='good') return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--green-s);color:var(--green-d);white-space:nowrap;';
+      if(tone==='bad') return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--coral-s);color:var(--coral-d);white-space:nowrap;';
+      return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--amber-s);color:var(--amber);white-space:nowrap;';
+    };
+    const avatarGrad=(tone)=> tone==='bad'?'linear-gradient(150deg,var(--coral),var(--coral-d))':(tone==='warn'?'linear-gradient(150deg,var(--amber),#B87908)':'linear-gradient(150deg,var(--green),var(--green-d))');
+    const uChip=(u)=>{
+      if(u==='yes') return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--green-s);color:var(--green-d);white-space:nowrap;';
+      if(u==='partial') return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--amber-s);color:var(--amber);white-space:nowrap;';
+      return 'font-weight:700;font-size:10.5px;padding:4px 11px;border-radius:99px;background:var(--coral-s);color:var(--coral-d);white-space:nowrap;';
+    };
+    const uLabel=(u)=> u==='yes'?'Got it':(u==='partial'?'Getting there':'Stuck');
+    const glyphBox=(t,sz)=>'width:'+sz+'px;height:'+sz+'px;border-radius:'+Math.round(sz*0.28)+'px;flex:none;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:'+Math.round(sz*0.46)+'px;background:'+t.tint+';color:'+t.color+';';
+    const avBox=(tone,sz)=>'width:'+sz+'px;height:'+sz+'px;border-radius:'+Math.round(sz*0.28)+'px;flex:none;background:'+avatarGrad(tone)+';display:grid;place-items:center;color:#fff;font-weight:700;font-size:'+Math.round(sz*0.37)+'px;';
+    const impColorOf=(imp)=>{ const n=parseInt(String(imp).replace(/[^0-9]/g,''),10)||0; return n>=25?'var(--green-d)':(n>=12?'var(--amber)':'var(--coral-d)'); };
+
+    // ---- topic catalog ----
+    const TOPICS=[
+      {id:'partition', name:'Equal partitioning', glyph:'\u25D0', color:'var(--green)', tint:'var(--green-s)',
+        short:'Splitting a whole into equal-sized parts.',
+        long:'Every fraction starts here: a whole cut into parts that are exactly the same size. Students who are shaky on equal partitioning tend to miscount pieces and misread what the bottom number means.'},
+      {id:'unit', name:'Unit fractions & part\u2013whole', glyph:'\u00BD', color:'var(--violet)', tint:'var(--violet-s)',
+        short:'Reading 1/n as one of n equal parts.',
+        long:'Understanding that 1/n names a single part when a whole is split into n equal parts \u2014 the bridge between partitioning and naming fractions.'},
+      {id:'cmpUnit', name:'Comparing unit fractions', glyph:'\u2155', color:'var(--amber)', tint:'var(--amber-s)',
+        short:'Why 1/5 is smaller than 1/4.',
+        long:'More pieces means smaller pieces. This is where whole-number bias shows up most \u2014 students assume 1/5 > 1/4 because 5 > 4.'},
+      {id:'cmpAny', name:'Comparing any fractions', glyph:'\u2157', color:'var(--coral)', tint:'var(--coral-s)',
+        short:'Ordering fractions with different tops and bottoms.',
+        long:'Comparing fractions that differ in both numerator and denominator using benchmarks, common denominators, or equivalent forms.'},
+      {id:'equiv', name:'Equivalent fractions', glyph:'=', color:'var(--green-d)', tint:'var(--green-s2)',
+        short:'Different fractions naming the same amount.',
+        long:'Recognizing that 1/2, 2/4 and 3/6 all name the same quantity \u2014 the foundation for adding unlike denominators later.'},
+      {id:'addLike', name:'Adding like denominators', glyph:'+', color:'var(--ink)', tint:'var(--paper2)',
+        short:'Combining fractions that share a denominator.',
+        long:'Adding and subtracting fractions when the bottom numbers already match \u2014 count the pieces, keep the denominator.'},
+    ];
+    const topicById=(id)=>TOPICS.filter(t=>t.id===id)[0];
+
+    // ---- students + per-topic engagement (u: yes | partial | no) ----
+    const STUDENTS=[
+      {id:'maya', name:this.name+' Chen', initials:this.initials, tone:'good', status:'Improving', improvement:'+38%',
+        eng:{ partition:{asked:3,u:'yes',m:0.70}, cmpUnit:{asked:2,u:'yes',m:0.60}, cmpAny:{asked:2,u:'yes',m:0.60}, equiv:{asked:1,u:'partial',m:0.30} }},
+      {id:'priya', name:'Priya Nair', initials:'PN', tone:'good', status:'Steady', improvement:'+24%',
+        eng:{ partition:{asked:1,u:'yes',m:0.82}, cmpAny:{asked:2,u:'yes',m:0.71}, equiv:{asked:2,u:'yes',m:0.58} }},
+      {id:'leo', name:'Leo Meyer', initials:'LM', tone:'good', status:'Steady', improvement:'+18%',
+        eng:{ partition:{asked:1,u:'yes',m:0.74}, unit:{asked:1,u:'partial',m:0.55}, cmpAny:{asked:1,u:'yes',m:0.66} }},
+      {id:'sam', name:'Sam Ortiz', initials:'SO', tone:'warn', status:'Watch', improvement:'+12%',
+        eng:{ partition:{asked:2,u:'partial',m:0.52}, cmpAny:{asked:1,u:'no',m:0.40}, equiv:{asked:1,u:'no',m:0.28} }},
+      {id:'rohan', name:'Rohan Das', initials:'RD', tone:'bad', status:'At risk', improvement:'+6%',
+        eng:{ partition:{asked:1,u:'partial',m:0.30}, cmpAny:{asked:4,u:'no',m:0.15} }},
+    ];
+    const studentById=(id)=>STUDENTS.filter(s=>s.id===id)[0];
+    const topicAgg=(id)=>{ let students=0,questions=0,understood=0; STUDENTS.forEach(s=>{ const e=s.eng[id]; if(e){ students++; questions+=e.asked; if(e.u==='yes') understood++; } }); return {students,questions,understood}; };
+
+    // ---- search terms ----
+    const qTopics=(S.qTopics||'').trim().toLowerCase();
+    const qStudents=(S.qStudents||'').trim().toLowerCase();
+    const qTopicStu=(S.qTopicStu||'').trim().toLowerCase();
+    const qStuTopics=(S.qStuTopics||'').trim().toLowerCase();
+
+    // ---- home lists ----
+    const topicsAll=TOPICS.map(t=>{
+      const a=topicAgg(t.id);
+      return { name:t.name, desc:t.short, glyph:t.glyph, glyphStyle:glyphBox(t,46),
+        onClick:()=>this.setState({teacherScreen:'topic', teacherTopic:t.id, qTopicStu:''}),
+        stat: a.students>0 ? (a.understood+'/'+a.students+' got it') : 'No questions yet',
+        statStyle: a.students>0
+          ? 'font-family:var(--font-mono);font-size:12px;font-weight:700;color:'+(a.understood===a.students?'var(--green-d)':(a.understood===0?'var(--coral-d)':'var(--amber)'))+';'
+          : 'font-family:var(--font-mono);font-size:11px;color:var(--ink3);',
+        substat: a.students>0 ? (a.questions+' questions') : '\u2014' };
+    });
+    const topics = qTopics ? topicsAll.filter(t=>(t.name+' '+t.desc).toLowerCase().indexOf(qTopics)>=0) : topicsAll;
+    const topicsEmpty = topics.length===0;
+    const studentsAll=STUDENTS.map(s=>{
+      const n=Object.keys(s.eng).length;
+      return { initials:s.initials, name:s.name, status:s.status, improvement:s.improvement, impColor:impColorOf(s.improvement),
+        avatarStyle:avBox(s.tone,42), chipStyle:toneChip(s.tone),
+        topicsAsked:n+' topic'+(n===1?'':'s')+' explored',
+        onClick:()=>this.setState({teacherScreen:'student', teacherStudent:s.id, qStuTopics:''}) };
+    });
+    const students = qStudents ? studentsAll.filter(s=>s.name.toLowerCase().indexOf(qStudents)>=0) : studentsAll;
+    const studentsEmpty = students.length===0;
+    const homeColsStyle = isMobile ? 'grid-template-columns:1fr;' : 'grid-template-columns:1fr 1fr;';
+    const topicCount = TOPICS.length+' topics';
+    const studentCount = STUDENTS.length+' students';
+
+    // ---- topic detail ----
+    const tActiveTopic = topicById(S.teacherTopic) || TOPICS[0];
+    const tAgg = topicAgg(tActiveTopic.id);
+    const topicEngaged = STUDENTS.filter(s=>s.eng[tActiveTopic.id]).map(s=>{
+      const e=s.eng[tActiveTopic.id];
+      return { initials:s.initials, name:s.name, avatarStyle:avBox(s.tone,40),
+        asked:e.asked+' question'+(e.asked===1?'':'s')+' asked',
+        understood:uLabel(e.u), understoodStyle:uChip(e.u),
+        onClick:()=>this.setState({teacherScreen:'student', teacherStudent:s.id, qStuTopics:''}) };
+    });
+    const topicRows = qTopicStu ? topicEngaged.filter(r=>r.name.toLowerCase().indexOf(qTopicStu)>=0) : topicEngaged;
+    const topicDetail={ name:tActiveTopic.name, glyph:tActiveTopic.glyph, glyphStyle:glyphBox(tActiveTopic,58),
+      longDesc:tActiveTopic.long, askedStudents:tAgg.students, totalQuestions:tAgg.questions,
+      understoodLabel: tAgg.students>0 ? (tAgg.understood+'/'+tAgg.students) : '0',
+      hasStudents:topicEngaged.length>0, showGrid:topicRows.length>0,
+      noMatch: topicEngaged.length>0 && topicRows.length===0, empty:topicEngaged.length===0, rows:topicRows };
+
+    // ---- student detail ----
+    const tActiveStudent = studentById(S.teacherStudent) || STUDENTS[0];
+    const sEng = tActiveStudent.eng;
+    const sTopicIds = Object.keys(sEng);
+    let sQuestions=0; sTopicIds.forEach(id=>{ sQuestions+=sEng[id].asked; });
+    const studentRowsAll = sTopicIds.map((id,i)=>{
+      const e=sEng[id]; const t=topicById(id);
+      return { name:t.name, understood:uLabel(e.u), understoodStyle:uChip(e.u), pct:Math.round(e.m*100)+'%',
+        fillStyle:'height:100%;width:'+Math.round(e.m*100)+'%;background:'+this.toneColor(e.m)+';border-radius:99px;transform-origin:left;animation:growX .7s '+(i*0.06)+'s cubic-bezier(.2,.7,.3,1) both;',
+        asked:e.asked+' asked', onClick:()=>this.setState({teacherScreen:'topic', teacherTopic:id, qTopicStu:''}) };
+    });
+    const studentRows = qStuTopics ? studentRowsAll.filter(r=>r.name.toLowerCase().indexOf(qStuTopics)>=0) : studentRowsAll;
+    const studentDetail={ name:tActiveStudent.name, firstName:tActiveStudent.name.split(' ')[0],
+      initials:tActiveStudent.initials, avatarStyle:avBox(tActiveStudent.tone,58),
+      chipStyle:toneChip(tActiveStudent.tone), status:tActiveStudent.status,
+      sub:sTopicIds.length+' topics \u00B7 '+tActiveStudent.status.toLowerCase(),
+      improvement:tActiveStudent.improvement, topicsCount:sTopicIds.length, totalQuestions:sQuestions,
+      showList:studentRows.length>0, noMatch:studentRows.length===0, rows:studentRows };
+
+    const tHome = S.teacherScreen!=='topic' && S.teacherScreen!=='student';
+    const tTopic = S.teacherScreen==='topic';
+    const tStudent = S.teacherScreen==='student';
+    const tCrumb = tTopic ? 'Teacher \u00B7 Topic' : (tStudent ? 'Teacher \u00B7 Student' : 'Teacher \u00B7 Home');
+    const tHomeBtnStyle = 'width:38px;height:38px;border-radius:11px;display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:all .15s;'+(tHome?'background:var(--ink);color:var(--paper);border:1px solid var(--ink);':'background:var(--card);color:var(--ink2);border:1px solid var(--line);');
+    const simLabelStyle = isMobile ? 'display:none;' : '';
+
+    return {
+      isStudent, isTeacher, isMobile, isTablet, isDesktop,
+      goHome:()=>{ if(isStudent) this.goHome(); },
+      setStudent:()=>this.setState({role:'student'}),
+      setTeacher:()=>{ const p=this._commit(this.state); this.setState(Object.assign({}, p, {role:'teacher'})); },
+      restart:()=>this.restart(),
+      simulateDay:()=>this.simulateDay(),
+      toast:S.toast, simLabelStyle,
+      segStudent:this.segStyle(isStudent), segTeacher:this.segStyle(isTeacher),
+      studentName:this.name, studentInitials:this.initials,
+
+      // profile menu + modal
+      menuOpen:S.menuOpen,
+      toggleMenu:()=>this.setState({menuOpen:!this.state.menuOpen}),
+      closeMenu:()=>this.setState({menuOpen:false}),
+      openProfile:()=>this.setState({menuOpen:false, modal:'profile'}),
+      openPerformance:()=>this.setState({menuOpen:false, modal:'performance'}),
+      modalOpen:!!S.modal,
+      isProfileModal:S.modal==='profile',
+      isPerfModal:S.modal==='performance',
+      modalTitle:S.modal==='performance'?'Your performance':'Your profile',
+      closeModal:()=>this.setState({modal:null}),
+      stop:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); },
+      perfStats:[
+        {value:'84%', label:'Recent accuracy', color:'var(--green)'},
+        {value:'12', label:'Concepts mastered', color:'var(--ink)'},
+        {value:'6', label:'Day streak', color:'var(--violet)'},
+        {value:'1', label:'Misconception resolving', color:'var(--amber)'},
+      ],
+
+      // home
+      showHome, homeGridStyle, chatsSideStyle, homeMainStyle,
+      chatMeta, chatsEmpty, chatList, subjects, logout:()=>this.logout(),
+
+      // chat
+      showChat, chatHdrGlyphStyle, subjectGlyph, chatTitle, chatSubtitle, statusPill, statusPillStyle, dayLabel,
+      messages, typing:S.typing,
+      showComposer: !S.activeLocked, activeLocked:S.activeLocked,
+      controls, hasControls:controls.length>0,
+      showHintBadge, hintBadge, rungDots, leakLabel,
+      revisionItems,
+      newFromLocked:()=>this.openSubject(S.subjectId), toTeacher:()=>{ const p=this._commit(this.state); this.setState(Object.assign({}, p, {role:'teacher'})); },
+      sendNoop:()=>{}, resolveNoop:()=>{},
+
+      // teacher
+      tHome, tTopic, tStudent, homeColsStyle, tCrumb, tHomeBtnStyle,
+      topics, topicCount, topicsEmpty, students, studentCount, studentsEmpty,
+      topicDetail, studentDetail,
+      qTopics:S.qTopics||'', onQTopics:(e)=>this.setState({qTopics:e.target.value}),
+      qStudents:S.qStudents||'', onQStudents:(e)=>this.setState({qStudents:e.target.value}),
+      qTopicStu:S.qTopicStu||'', onQTopicStu:(e)=>this.setState({qTopicStu:e.target.value}),
+      qStuTopics:S.qStuTopics||'', onQStuTopics:(e)=>this.setState({qStuTopics:e.target.value}),
+      teacherHome:()=>this.setState({teacherScreen:'home'}),
+      teacherLogout:()=>{ window.location.href = encodeURI('Mira Login.dc.html'); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{%
+  set classes = [
+    'page-title d-flex',
+    'flex-column',
+    'gap-1',
+    'me-3',
+    'mb-2',
+  ]
+%}
+{% do attributes.addClass(classes) %}
+
+<div{{ attributes }}>
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

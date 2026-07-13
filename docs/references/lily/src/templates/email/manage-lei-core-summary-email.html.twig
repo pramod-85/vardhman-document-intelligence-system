@@ -1,0 +1,132 @@
+{#
+/**
+ * @file
+ * Branded summary notification email (lily theme override).
+ *
+ * Variables:
+ * - user_name: The recipient's display name.
+ * - intro_message: Introductory paragraph after the greeting.
+ * - summary_items: Array of items, each with 'label' (string) and 'count'.
+ * - link_url: Optional URL for the call-to-action button.
+ * - link_label: Optional button text.
+ * - timestamp: Human-readable date string (e.g. "27 Feb 2026").
+ */
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'ManageLEI Notification'|t }}</title>
+  <!--[if !mso]><!-->
+  <style>
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    @media only screen and (max-width: 480px) {
+      .ml-wrap { padding: 16px 8px !important; }
+      .ml-pad  { padding-left: 20px !important; padding-right: 20px !important; }
+    }
+  </style>
+  <!--<![endif]-->
+</head>
+<body class="ml-body" style="margin:0; padding:0; font-family:Inter, 'Segoe UI', Arial, Helvetica, sans-serif; background-color:#F8F2EC; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-body" style="background-color:#F8F2EC;">
+    <tr>
+      <td align="center" class="ml-wrap" style="padding:32px 16px;">
+        <!--[if mso]><table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-card" style="max-width:640px; background-color:#ffffff; border-radius:12px; border:1px solid #F4F4F4; overflow:hidden;">
+
+          {# Logo #}
+          <tr>
+            <td align="center" class="ml-pad" style="padding:32px 32px 12px 32px;">
+              {% if logo_data_uri is defined and logo_data_uri %}
+                <img src="{{ logo_data_uri }}" alt="ManageLEI" width="160" style="max-height:40px; display:block;" />
+              {% else %}
+                <p class="ml-fallback-logo" style="margin:0; font-size:22px; font-weight:700; color:#181C32;">{{ 'ManageLEI'|t }}</p>
+              {% endif %}
+            </td>
+          </tr>
+
+          {# Blue accent line #}
+          <tr>
+            <td class="ml-pad" style="padding:0 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr><td style="border-top:2px solid #3E97FF; font-size:0; line-height:0;">&nbsp;</td></tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Content #}
+          <tr>
+            <td class="ml-pad" style="padding:24px 32px;">
+              <p class="ml-text-heading" style="margin:0 0 16px 0; color:#181C32; font-size:15px; line-height:1.5; font-weight:500;">
+                {{ 'Hello @name,'|t({'@name': user_name|default('there')}) }}
+              </p>
+
+              <p class="ml-text-body" style="margin:0 0 20px 0; color:#5E6278; font-size:14px; line-height:1.7;">
+                {{ intro_message }}
+              </p>
+
+              {# Summary card #}
+              {% if summary_items is not empty %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-summary" style="margin:0 0 24px 0; border:1px solid #F4F4F4; border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td class="ml-summary" style="padding:14px 20px 8px 20px; background-color:#F9F9F9;">
+                    <p class="ml-text-heading" style="margin:0; color:#181C32; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+                      {{ 'Summary'|t }}
+                    </p>
+                  </td>
+                </tr>
+                {% for item in summary_items %}
+                <tr>
+                  <td class="ml-summary" style="padding:8px 20px{% if loop.last %} 14px{% endif %}; background-color:#F9F9F9;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td class="ml-summary-label" style="color:#5E6278; font-size:14px; line-height:1.5;">
+                          &#8226;&nbsp; {{ item.label }}
+                        </td>
+                        <td align="right" class="ml-summary-count" style="color:#181C32; font-size:16px; font-weight:700; line-height:1.5; white-space:nowrap;">
+                          {{ item.count }}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+              {% endif %}
+
+              {# Call-to-action button #}
+              {% if link_url %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px 0;">
+                <tr>
+                  <td align="center">
+                    <a href="{{ link_url }}" target="_blank" style="display:inline-block; padding:12px 28px; background-color:#3E97FF; color:#ffffff; font-size:14px; font-weight:600; text-decoration:none; border-radius:8px; box-shadow:0 4px 12px rgba(62,151,255,0.25);">
+                      {{ link_label|default('View details'|t) }}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+
+              <p class="ml-text-muted" style="margin:0; color:#A1A5B7; font-size:13px; line-height:1.5;">
+                {{ 'Please log in to review the details.'|t }}
+              </p>
+            </td>
+          </tr>
+
+          {# Footer #}
+          <tr>
+            <td class="ml-pad ml-footer" style="padding:16px 32px; border-top:1px solid #F4F4F4; text-align:center;">
+              <p class="ml-text-muted" style="margin:0; color:#A1A5B7; font-size:12px; line-height:1.5;">
+                Copyright &copy; {{ site_name }} {{ site_slogan }} {{ 'now'|date('Y') }} | All rights reserved
+              </p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

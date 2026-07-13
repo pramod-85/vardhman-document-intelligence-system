@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Checkbox option within a composite field using the row layout.
+ *
+ * Renders a compact label + toggle pair, designed to sit inside the
+ * col-lg-8 column of fieldset--row-layout.html.twig.
+ */
+#}
+<div class="form-item d-flex align-items-center justify-content-between mb-2">
+  <label for="{{ element['#id'] }}" class="form-label fw-semibold fs-6">{{ element['#title'] }}</label>
+  {{ children }}
+</div>

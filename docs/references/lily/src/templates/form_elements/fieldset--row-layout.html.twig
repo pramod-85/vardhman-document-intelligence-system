@@ -1,0 +1,29 @@
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-wrapper',
+    'form-wrapper',
+    'mt-5',
+    'row',
+  ]
+%}
+
+{% set is_inline = attributes.hasClass('form-type-radios') %}
+
+<div{{ attributes.addClass(classes) }}>
+  <div class="col-lg-4">
+    <label class="form-label fw-semibold fs-6">{{ legend.title }}</label>
+    {% if description.content %}
+      <div class="text-muted fs-7 mt-1">{{ description.content }}</div>
+    {% endif %}
+  </div>
+  <div class="col-lg-8{{ is_inline ? ' d-flex align-items-center gap-8 flex-wrap' : '' }}">
+    {% if errors %}
+      <div class="text-danger pt-1 pb-1{{ is_inline ? ' w-100' : '' }}">
+        <b>{{ errors }}</b>
+      </div>
+    {% endif %}
+    {{ children }}
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{%
+  set classes = [
+    title_display == 'after' ? 'option',
+    title_display == 'invisible' ? 'visually-hidden',
+    required ? 'js-form-required',
+    required ? 'form-required',
+    required ? 'required',
+    'text-muted',
+    'fs-7',
+    'fw-semibold'
+  ]
+%}
+{% if (title is not empty or required) and (title is not null)-%}
+  <label{{ attributes.addClass(classes) }}>{{ title }}</label>
+{%- endif %}

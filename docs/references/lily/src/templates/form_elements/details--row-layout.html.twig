@@ -1,0 +1,30 @@
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-wrapper',
+    'form-wrapper',
+    'mt-5',
+    'row',
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  <div class="col-lg-4">
+    {%- if title -%}
+      <label class="form-label fw-semibold fs-6">{{ title }}</label>
+    {%- endif -%}
+    {% if description %}
+      <div class="text-muted fs-7 mt-1">{{ description }}</div>
+    {% endif %}
+  </div>
+  <div class="col-lg-8">
+    {% if errors %}
+      <div class="text-danger pt-1 pb-1">
+        <b>{{ errors }}</b>
+      </div>
+    {% endif %}
+    {{ children }}
+    {{ value }}
+  </div>
+</div>

@@ -1,0 +1,110 @@
+{% import _self as menus %}
+{{ menus.menu_links(items, attributes, 0) }}
+{% macro menu_links(items, attributes, menu_level) %}
+  {% if items %}
+    {% if menu_level == 0 %}
+    <div {{ attributes.addClass('menu-item') }}>
+    {% else %}
+    <div {{ attributes.addClass('menu-item', 'menu-accordion' ).setAttribute('data-kt-menu-trigger', 'click' ) }}>
+    {% endif %}
+    {% for item in items %}
+      {% set icon_class = 'fa-circle-dot' %}
+
+      {% if item.title == 'Dashboard' %}
+        {% set icon_class = 'fa-house' %}
+      {% endif %}
+
+      {% if item.title == 'Account Managers' %}
+        {% set icon_class = 'fa-user-tie' %}
+      {% endif %}
+
+      {% if item.title == 'Accounts' %}
+        {% set icon_class = 'fa-tag' %}
+      {% endif %}
+
+      {% if item.title == 'Designations' %}
+        {% set icon_class = 'fa-tags' %}
+      {% endif %}
+
+      {% if item.title == 'Employee' %}
+        {% set icon_class = 'fa-user-tag' %}
+      {% endif %}
+
+      {% if item.title == 'LEI Watchlist' %}
+        {% set icon_class = 'fa-file-lines' %}
+      {% endif %}
+
+      {% if item.title == 'LEI Search' %}
+        {% set icon_class = 'fa-magnifying-glass' %}
+      {% endif %}
+
+      {% if item.title == 'API Access' %}
+        {% set icon_class = 'fa-shield-halved' %}
+      {% endif %}
+
+      {% if item.title == 'User Activity Log' %}
+        {% set icon_class = 'fa-clipboard-list' %}
+      {% endif %}
+
+      {% if item.title == 'Website Settings' %}
+        {% set icon_class = 'fa-gears' %}
+      {% endif %}
+
+      {% if item.title == 'Cookie Consent Log' %}
+        {% set icon_class = 'fa-cookie-bite' %}
+      {% endif %}
+      {% if item.below|length > 0 %}
+        <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+          <span class="menu-link">
+            <span class="menu-icon">
+              <i class="fs-1 fa-solid {{icon_class}}"></i>
+            </span>
+            <span class="menu-title">{{item.title}}</span>
+            <span class="menu-arrow"></span>
+          </span>
+          <div class="menu-sub menu-sub-accordion">
+            <div class="menu-item menu-accordion">
+              {% for sub_item in item.below %}
+                {% set sub_icon_class = 'fa-circle-dot' %}
+
+                {% if sub_item.title == 'Additional Fields' %}
+                  {% set sub_icon_class = 'fa-list-check' %}
+                {% endif %}
+                {% if sub_item.title == 'View' or sub_item.title == 'List' %}
+                  {% set sub_icon_class = 'fa-table-list' %}
+                {% endif %}
+                {% if sub_item.title == 'Import Log' or sub_item.title == 'Log' %}
+                  {% set sub_icon_class = 'fa-file-lines' %}
+                {% endif %}
+                {% if sub_item.title in ['LEI Check History', 'LEI Record Check Log', 'LEI Record History Log'] %}
+                  {% set sub_icon_class = 'fa-clock-rotate-left' %}
+                {% endif %}
+                {% if sub_item.title == 'Deleted LEI Records' %}
+                  {% set sub_icon_class = 'fa-trash-can' %}
+                {% endif %}
+                {% if sub_item.title == 'Private key download list' %}
+                  {% set sub_icon_class = 'fa-key' %}
+                {% endif %}
+
+                <a {{ sub_item.attributes.addClass('menu-link') }} href="{{sub_item.url}}">
+                  <span class="menu-icon">
+                    <i class="fs-1 fa-solid {{sub_icon_class}}"></i>
+                  </span>
+                  <span class="menu-title">{{sub_item.title}}</span>
+                </a>
+                {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <a {{ item.attributes.addClass('menu-link') }} href="{{item.url}}">
+          <span class="menu-icon">
+            <i class="fs-1 fa-solid {{icon_class}}"></i>
+          </span>
+          <span class="menu-title">{{item.title}}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}

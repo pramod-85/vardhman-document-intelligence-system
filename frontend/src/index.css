@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ── CSS variables for the Metronic bundle layout classes ── */
+:root {
+  --bs-app-header-base-bg-color: #F8F2EC;
+  --bs-app-sidebar-base-bg-color: #F8F2EC;
+  --bs-app-sidebar-base-box-shadow: none;
+  --bs-app-sidebar-minimize-bg-color: #F8F2EC;
+  --bs-app-sidebar-width: 200px;
+  --bs-app-content-bg-color: #FFFFFF;
+  --bs-body-bg: #F8F2EC;
+  --bs-body-color: #181C32;
+  --bs-border-color: #F1F1F4;
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --bs-app-sidebar-width: 200px !important;
+  }
+}
+
+@theme {
+  /* ── Saul Design System Color Tokens ── */
+  --color-page-bg: #F8F2EC;
+  --color-card-bg: #FFFFFF;
+  --color-header-bg: #F8F2EC;
+  --color-sidebar-bg: #F8F2EC;
+  --color-sidebar-link-active: #F1EAE2;
+  --color-sidebar-link-active-text: #1E1F27;
+
+  /* Brand */
+  --color-primary: #3E97FF;
+  --color-primary-hover: #2884EF;
+  --color-primary-active: #187DE4;
+  --color-primary-light: #EEF6FF;
+
+  /* Semantic */
+  --color-success: #50CD89;
+  --color-success-active: #47BE7D;
+  --color-success-light: #E8FFF3;
+  --color-danger: #F1416C;
+  --color-danger-active: #D9214E;
+  --color-danger-light: #FFF5F8;
+  --color-warning: #F6C000;
+  --color-warning-active: #F1BC00;
+  --color-warning-light: #FFF8DD;
+  --color-info: #7239EA;
+  --color-info-active: #5014D0;
+  --color-info-light: #F8F5FF;
+
+  /* Text */
+  --color-text-dark: #181C32;
+  --color-text-gray: #5E6278;
+  --color-text-muted: #A1A5B7;
+
+  /* Borders & Inputs */
+  --color-border: #F1F1F4;
+  --color-border-dashed: #E1E3EA;
+  --color-input-solid: #F9F9F9;
+
+  /* Gray Scale (Saul values) */
+  --color-gray-100: #F9F9F9;
+  --color-gray-200: #F4F4F4;
+  --color-gray-300: #E1E3EA;
+  --color-gray-400: #B5B5C3;
+  --color-gray-500: #A1A5B7;
+  --color-gray-600: #7E8299;
+  --color-gray-700: #5E6278;
+  --color-gray-800: #3F4254;
+  --color-gray-900: #181C32;
+
+  /* Border Radius (Saul values) */
+  --radius-sm: 0.35rem;
+  --radius-md: 0.475rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.85rem;
+  --radius-2xl: 1.25rem;
+
+  /* Font */
+  --font-family-body: 'Inter', ui-sans-serif, sans-serif;
+  --font-family-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-page-bg);
+  color: var(--color-text-dark);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-family-mono);
+}
+
+/* ── Form Controls (replaces form-control-solid) ── */
+input, select, textarea {
+  background-color: var(--color-input-solid);
+  color: var(--color-text-dark);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #B5B5C3;
+  outline: none;
+  box-shadow: none;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Tables (replaces .table + .table-row-dashed) ── */
+/* .app-root prefix for specificity to beat bundle styles */
+.app-root th {
+  background-color: var(--color-input-solid);
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px dashed var(--color-border-dashed);
+}
+.app-root td {
+  border-bottom: 1px dashed var(--color-border-dashed);
+  color: var(--color-text-gray);
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+.app-root tr:hover td {
+  background-color: var(--color-input-solid);
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D8D8D8; border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: #BFBFBF; }
+
+/* ── Keenthemes ki-duotone icon compatibility ── */
+i.ki-duotone {
+  line-height: 1;
+  display: inline-flex;
+}

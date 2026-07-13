@@ -1,0 +1,45 @@
+/**
+ * @file
+ * KripsyToast — lily-theme-only overrides.
+ *
+ * Lives in lily, NOT in the kripsytoast vendor folder
+ * (assets/plugins/custom/kripsytoast/), so the vendor folder remains
+ * drop-in portable to other projects. Each consuming project picks its
+ * own link styling and any other visual tweaks via a file like this one,
+ * attached to the bridge library in *.libraries.yml.
+ */
+
+/*
+ * Anchor links inside a KripsyToast — white, bold, underlined.
+ *
+ * The toast background is one of four saturated colours (success green,
+ * error red, warning orange, info teal). White at full opacity has ≥ 4.5:1
+ * contrast on all four — passes WCAG AA. Underline + bold satisfy WCAG
+ * 1.4.1 (Use of Color): links are distinguishable from non-link message
+ * text by more than colour alone, which matters here because the text
+ * itself is already white.
+ */
+.kt-toast a,
+.kt-toast a:link,
+.kt-toast a:visited {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+
+.kt-toast a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
+.kt-toast a:focus-visible {
+  color: #ffffff;
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

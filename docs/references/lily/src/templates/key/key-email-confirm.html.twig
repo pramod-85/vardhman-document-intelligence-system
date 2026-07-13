@@ -1,0 +1,143 @@
+{#
+/**
+ * @file
+ * Lily-branded email key links confirmation dialog.
+ *
+ * Variables:
+ * - account_name: The account name.
+ * - manager_name: The Account Manager's display name.
+ * - manager_email: The Account Manager's email.
+ * - has_inbound: Whether inbound public key link will be included.
+ * - has_outbound: Whether outbound private key link will be included.
+ * - confirm_url: URL to trigger actual email sending.
+ */
+#}
+<div class="ml-email-confirm">
+  <p class="ml-email-confirm__intro">
+    {{ 'Send key download links for account <strong>@account</strong> to:'|t({'@account': account_name}) }}
+  </p>
+
+  <div class="ml-email-confirm__recipient">
+    <strong class="ml-email-confirm__name">{{ manager_name }}</strong><br>
+    <span class="ml-email-confirm__addr">{{ manager_email }}</span>
+  </div>
+
+  <div class="ml-email-confirm__keys">
+    <p><strong>{{ 'The email will include:'|t }}</strong></p>
+    <ul>
+      {% if has_inbound %}
+        <li>
+          <span class="ml-dot ml-dot--inbound"></span>
+          {{ 'Inbound public key download link'|t }}
+        </li>
+      {% endif %}
+      {% if has_outbound %}
+        <li>
+          <span class="ml-dot ml-dot--outbound"></span>
+          {{ 'Outbound private key download link'|t }}
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="ml-email-confirm__actions">
+    <a href="{{ confirm_url }}" class="ml-btn ml-btn--primary use-ajax">
+      {{ 'Send Email'|t }}
+    </a>
+    <button type="button" class="ml-btn ml-btn--secondary" onclick="Drupal.dialog(document.querySelector('.ui-dialog-content')).close()">
+      {{ 'Cancel'|t }}
+    </button>
+  </div>
+</div>
+
+<style>
+.ml-email-confirm {
+  padding: 0.5rem;
+  font-family: Inter, 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+.ml-email-confirm__intro {
+  color: #5E6278;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.ml-email-confirm__recipient {
+  background: #F1FAFF;
+  padding: 0.85rem 1.1rem;
+  border-radius: 8px;
+  margin: 0 0 1.25rem 0;
+  border-left: 4px solid #3E97FF;
+}
+.ml-email-confirm__name {
+  color: #181C32;
+  font-size: 0.9rem;
+}
+.ml-email-confirm__addr {
+  color: #3E97FF;
+  font-size: 0.85rem;
+}
+.ml-email-confirm__keys {
+  margin: 0 0 1.25rem 0;
+  color: #5E6278;
+  font-size: 0.875rem;
+}
+.ml-email-confirm__keys ul {
+  margin: 0.5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ml-email-confirm__keys li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  color: #181C32;
+}
+.ml-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ml-dot--inbound {
+  background: #3E97FF;
+}
+.ml-dot--outbound {
+  background: #50CD89;
+}
+.ml-email-confirm__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid #F4F4F4;
+}
+.ml-email-confirm__actions .ml-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: box-shadow .15s ease;
+}
+.ml-email-confirm__actions .ml-btn--primary {
+  background: #3E97FF;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(62, 151, 255, 0.25);
+}
+.ml-email-confirm__actions .ml-btn--primary:hover {
+  background: #2684f0;
+}
+.ml-email-confirm__actions .ml-btn--secondary {
+  background: #F9F9F9;
+  color: #5E6278;
+  border: 1px solid #F4F4F4;
+}
+.ml-email-confirm__actions .ml-btn--secondary:hover {
+  background: #F4F4F4;
+}
+</style>

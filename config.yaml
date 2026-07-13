@@ -1,0 +1,16 @@
+environment: "development"
+db_table_prefix: "vdis_"
+doc_storage_base_path: "./data/documents"
+jwt_secret_key: "development_only_secret_key_change_in_production"
+
+database:
+  db_user: "dev_db_user"
+  db_pass: "dev_db_password"
+  db_url: "sqlite:///./data/database/vdis.db"
+
+jwt:
+  access_token_expire_minutes: 15
+  refresh_token_expire_days: 7
+
+recovery:
+  rescue_password_hash: 'pbkdf2:sha256:600000$some_hash'

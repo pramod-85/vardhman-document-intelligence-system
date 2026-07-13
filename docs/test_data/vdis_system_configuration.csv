@@ -1,0 +1,6 @@
+id,key,value,description
+1,max_file_size_mb,100,Maximum allowed document upload size in megabytes
+2,min_approvers,2,Minimum number of approvers required for a document
+3,max_approvers,5,Maximum number of approvers allowed for a document
+4,approval_reminder_days,14,Days before an approval reminder notification is sent
+5,approval_escalation_days,21,Days before a pending approval escalates to a manager

@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a 'form' element.
+ *
+ * Available variables
+ * - attributes: A list of HTML attributes for the wrapper element.
+ * - children: The child elements of the form.
+ *
+ * @see template_preprocess_form()
+ *
+ * @ingroup themeable
+ */
+#}
+<div class='card mt-8 mb-8'>
+  <div class='card-body'>
+    <div class='table-filter-card-ico'>
+      <i class="fa-solid fa-filter"></i>
+    </div>
+    <form{{attributes}}>
+      {{ element.form_build_id }}
+      {{ element.form_id }}
+      <div class='row'>
+        {% for key, child in element %}
+          {% if key|first != '#' %}
+            {% if key != 'actions' and child['#type'] != null and child['#type'] != 'hidden' %}
+              <div class='col-lg-2 col-md-4 col-sm-6 col-12'>{{ child }}</div>
+            {% endif %}
+            {% if key == 'actions' %}
+              <div class='col-12 mt-3'>{{ child }}</div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </form>
+  </div>
+</div>

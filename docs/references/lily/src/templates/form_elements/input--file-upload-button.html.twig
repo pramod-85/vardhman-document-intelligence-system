@@ -1,0 +1,9 @@
+{%
+  set classes = [
+    'btn',
+    'btn-primary',
+  ]
+%}
+<div class='col-3'>
+  <input{{attributes.addClass(classes)}}/>{{ children }}
+</div>

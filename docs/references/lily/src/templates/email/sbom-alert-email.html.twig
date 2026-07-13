@@ -1,0 +1,194 @@
+{#
+/**
+ * @file
+ * Branded SBOM vulnerability alert email (lily theme override).
+ *
+ * Distinct alert identity: uses Lily's danger colour for the header while
+ * keeping fonts, layout, and palette consistent with the rest of the app.
+ *
+ * Variables:
+ * - project_name: Project name.
+ * - project_version: Project version.
+ * - vulnerabilities: Array of vulnerability data with keys:
+ *   vuln_id, severity, cvss_score, component_name, component_version, title.
+ * - summary: Summary with keys CRITICAL, HIGH, MEDIUM, LOW, total.
+ * - dashboard_url: URL to the SBOM dashboard.
+ * - dependency_track_url: Optional Dependency-Track URL.
+ */
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'SBOM Vulnerability Alert'|t }}</title>
+  <!--[if !mso]><!-->
+  <style>
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    @media only screen and (max-width: 480px) {
+      .ml-wrap { padding: 16px 8px !important; }
+      .ml-pad  { padding-left: 20px !important; padding-right: 20px !important; }
+    }
+  </style>
+  <!--<![endif]-->
+</head>
+<body class="ml-body" style="margin:0; padding:0; font-family:Inter, 'Segoe UI', Arial, Helvetica, sans-serif; background-color:#F8F2EC; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-body" style="background-color:#F8F2EC;">
+    <tr>
+      <td align="center" class="ml-wrap" style="padding:32px 16px;">
+        <!--[if mso]><table role="presentation" width="700" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-card" style="max-width:700px; background-color:#ffffff; border-radius:12px; border:1px solid #F4F4F4; overflow:hidden;">
+
+          {# Logo #}
+          <tr>
+            <td align="center" class="ml-pad" style="padding:32px 32px 12px 32px;">
+              {% if logo_data_uri is defined and logo_data_uri %}
+                <img src="{{ logo_data_uri }}" alt="ManageLEI" width="160" style="max-height:40px; display:block;" />
+              {% else %}
+                <p class="ml-fallback-logo" style="margin:0; font-size:22px; font-weight:700; color:#181C32;">{{ 'ManageLEI'|t }}</p>
+              {% endif %}
+            </td>
+          </tr>
+
+          {# Alert banner — Lily danger colour #}
+          <tr>
+            <td class="ml-pad" style="padding:0 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td style="padding:16px 20px; background-color:#F1416C;">
+                    <p style="margin:0 0 4px 0; font-size:18px; font-weight:700; color:#ffffff;">
+                      {{ 'Security Vulnerability Alert'|t }}
+                    </p>
+                    <p style="margin:0; font-size:13px; color:rgba(255,255,255,0.85); line-height:1.5;">
+                      {{ 'New vulnerabilities detected in @project (@version)'|t({'@project': project_name, '@version': project_version}) }}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Content #}
+          <tr>
+            <td class="ml-pad" style="padding:24px 32px;">
+
+              {# Summary counts #}
+              <p class="ml-text-heading" style="margin:0 0 12px 0; color:#181C32; font-size:15px; font-weight:700;">
+                {{ 'Summary'|t }}
+              </p>
+              <p class="ml-text-body" style="margin:0 0 16px 0; color:#5E6278; font-size:14px; line-height:1.5;">
+                {{ '@total new vulnerabilities have been discovered that require your attention.'|t({'@total': summary.total}) }}
+              </p>
+
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px 0;">
+                <tr>
+                  {% if summary.CRITICAL > 0 %}
+                  <td align="center" class="ml-severity-card" style="padding:12px 16px; background-color:#F9F9F9; border:1px solid #F4F4F4; border-left:4px solid #F1416C; border-radius:8px; min-width:70px;">
+                    <p style="margin:0; font-size:24px; font-weight:700; color:#F1416C;">{{ summary.CRITICAL }}</p>
+                    <p class="ml-text-muted" style="margin:4px 0 0 0; font-size:11px; text-transform:uppercase; color:#A1A5B7; letter-spacing:0.3px;">{{ 'Critical'|t }}</p>
+                  </td>
+                  <td style="width:8px;"></td>
+                  {% endif %}
+                  {% if summary.HIGH > 0 %}
+                  <td align="center" class="ml-severity-card" style="padding:12px 16px; background-color:#F9F9F9; border:1px solid #F4F4F4; border-left:4px solid #F6C000; border-radius:8px; min-width:70px;">
+                    <p style="margin:0; font-size:24px; font-weight:700; color:#F6C000;">{{ summary.HIGH }}</p>
+                    <p class="ml-text-muted" style="margin:4px 0 0 0; font-size:11px; text-transform:uppercase; color:#A1A5B7; letter-spacing:0.3px;">{{ 'High'|t }}</p>
+                  </td>
+                  <td style="width:8px;"></td>
+                  {% endif %}
+                  {% if summary.MEDIUM > 0 %}
+                  <td align="center" class="ml-severity-card" style="padding:12px 16px; background-color:#F9F9F9; border:1px solid #F4F4F4; border-left:4px solid #7239EA; border-radius:8px; min-width:70px;">
+                    <p style="margin:0; font-size:24px; font-weight:700; color:#7239EA;">{{ summary.MEDIUM }}</p>
+                    <p class="ml-text-muted" style="margin:4px 0 0 0; font-size:11px; text-transform:uppercase; color:#A1A5B7; letter-spacing:0.3px;">{{ 'Medium'|t }}</p>
+                  </td>
+                  <td style="width:8px;"></td>
+                  {% endif %}
+                  {% if summary.LOW > 0 %}
+                  <td align="center" class="ml-severity-card" style="padding:12px 16px; background-color:#F9F9F9; border:1px solid #F4F4F4; border-left:4px solid #3E97FF; border-radius:8px; min-width:70px;">
+                    <p style="margin:0; font-size:24px; font-weight:700; color:#3E97FF;">{{ summary.LOW }}</p>
+                    <p class="ml-text-muted" style="margin:4px 0 0 0; font-size:11px; text-transform:uppercase; color:#A1A5B7; letter-spacing:0.3px;">{{ 'Low'|t }}</p>
+                  </td>
+                  {% endif %}
+                </tr>
+              </table>
+
+              {# Vulnerability details table #}
+              <p class="ml-text-heading" style="margin:0 0 12px 0; color:#181C32; font-size:15px; font-weight:700;">
+                {{ 'Vulnerability Details'|t }}
+              </p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="ml-card" style="margin:0 0 24px 0; border:1px solid #F4F4F4; border-radius:8px; overflow:hidden;">
+                <tr>
+                  <td class="ml-table-header" style="padding:10px 12px; background-color:#F9F9F9; font-size:12px; font-weight:700; color:#181C32;">{{ 'ID'|t }}</td>
+                  <td class="ml-table-header" style="padding:10px 12px; background-color:#F9F9F9; font-size:12px; font-weight:700; color:#181C32;">{{ 'Severity'|t }}</td>
+                  <td class="ml-table-header" style="padding:10px 12px; background-color:#F9F9F9; font-size:12px; font-weight:700; color:#181C32;">{{ 'CVSS'|t }}</td>
+                  <td class="ml-table-header" style="padding:10px 12px; background-color:#F9F9F9; font-size:12px; font-weight:700; color:#181C32;">{{ 'Component'|t }}</td>
+                  <td class="ml-table-header" style="padding:10px 12px; background-color:#F9F9F9; font-size:12px; font-weight:700; color:#181C32;">{{ 'Description'|t }}</td>
+                </tr>
+                {% for vuln in vulnerabilities %}
+                <tr>
+                  <td class="ml-table-cell" style="padding:10px 12px; border-top:1px solid #F4F4F4; font-size:13px; color:#5E6278;">
+                    {% if vuln.vuln_id matches '/^CVE-\\d{4}-\\d+$/' %}
+                      <a href="https://nvd.nist.gov/vuln/detail/{{ vuln.vuln_id }}" style="color:#3E97FF; text-decoration:underline;">{{ vuln.vuln_id }}</a>
+                    {% else %}
+                      {{ vuln.vuln_id }}
+                    {% endif %}
+                  </td>
+                  <td class="ml-table-cell" style="padding:10px 12px; border-top:1px solid #F4F4F4; font-size:12px; font-weight:700; text-transform:uppercase; color:#5E6278;">{{ vuln.severity }}</td>
+                  <td class="ml-table-cell" style="padding:10px 12px; border-top:1px solid #F4F4F4; font-size:13px; color:#5E6278;">{{ vuln.cvss_score }}</td>
+                  <td class="ml-table-cell" style="padding:10px 12px; border-top:1px solid #F4F4F4; font-size:13px; color:#5E6278;">{{ vuln.component_name }} {{ vuln.component_version }}</td>
+                  <td class="ml-table-cell" style="padding:10px 12px; border-top:1px solid #F4F4F4; font-size:13px; color:#5E6278;">{{ vuln.title|length > 80 ? vuln.title|slice(0, 80) ~ '…' : vuln.title }}</td>
+                </tr>
+                {% endfor %}
+              </table>
+
+              {# Recommended actions #}
+              <p class="ml-text-heading" style="margin:0 0 8px 0; color:#181C32; font-size:15px; font-weight:700;">
+                {{ 'Recommended Actions'|t }}
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px 0;">
+                <tr><td class="ml-text-body" style="padding:3px 0; color:#5E6278; font-size:13px; line-height:1.5;">1.&nbsp; {{ 'Review the vulnerabilities listed above.'|t }}</td></tr>
+                <tr><td class="ml-text-body" style="padding:3px 0; color:#5E6278; font-size:13px; line-height:1.5;">2.&nbsp; {{ 'Check for available patches or updates for affected components.'|t }}</td></tr>
+                <tr><td class="ml-text-body" style="padding:3px 0; color:#5E6278; font-size:13px; line-height:1.5;">3.&nbsp; {{ 'Assess the risk to your application.'|t }}</td></tr>
+                <tr><td class="ml-text-body" style="padding:3px 0; color:#5E6278; font-size:13px; line-height:1.5;">4.&nbsp; {{ 'Apply fixes and run another scan to verify resolution.'|t }}</td></tr>
+              </table>
+
+              {# Action buttons #}
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px 0;">
+                <tr>
+                  <td>
+                    <a href="{{ dashboard_url }}" style="display:inline-block; padding:12px 28px; background-color:#3E97FF; color:#ffffff; font-size:14px; font-weight:600; text-decoration:none; border-radius:8px; box-shadow:0 4px 12px rgba(62,151,255,0.25);">
+                      {{ 'View Dashboard'|t }}
+                    </a>
+                  </td>
+                  {% if dependency_track_url %}
+                  <td style="width:12px;"></td>
+                  <td>
+                    <a href="{{ dependency_track_url }}" class="ml-btn-secondary" style="display:inline-block; padding:12px 28px; background-color:#E1E3EA; color:#181C32; font-size:14px; font-weight:600; text-decoration:none; border-radius:8px;">
+                      {{ 'Open Dependency-Track'|t }}
+                    </a>
+                  </td>
+                  {% endif %}
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Footer #}
+          <tr>
+            <td class="ml-pad ml-footer" style="padding:16px 32px; border-top:1px solid #F4F4F4; text-align:center;">
+              <p class="ml-text-muted" style="margin:0 0 4px 0; color:#A1A5B7; font-size:12px; line-height:1.5;">
+                {{ 'This is an automated message from the SBOM Viewer module.'|t }}
+              </p>
+              <p class="ml-text-muted" style="margin:0; color:#A1A5B7; font-size:12px; line-height:1.5;">
+                Copyright &copy; {{ site_name }} {{ site_slogan }} {{ 'now'|date('Y') }} | All rights reserved
+              </p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

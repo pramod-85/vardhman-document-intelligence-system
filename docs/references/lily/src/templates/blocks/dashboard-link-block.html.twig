@@ -1,0 +1,20 @@
+{#
+  /**
+   * @file
+   * Template for an individual aggregate block.
+   *
+   * Variables:
+   * - text: text of the link.
+   * - link: A URL.
+   */
+#}
+
+{% if link is not empty and text is not empty %}
+  <div class="card h-100 dashboard-card">
+    <div class="card-body text-center black">
+      <h2>
+        <a href="{{ link }}" target="_blank" class="stretched-link">{{ text }}</a>
+      </h2>
+    </div>
+  </div>
+{% endif %}

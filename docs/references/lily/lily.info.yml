@@ -1,0 +1,55 @@
+name: Lily
+type: theme
+description: 'The custom theme for Lily application'
+core_version_requirement: '>=11.0'
+package: Custom
+base theme: false
+version: '1.0'
+logo: 'assets/images/theme/logo.svg'
+screenshot: 'assets/images/theme/screenshot.png'
+
+libraries:
+  - lily/base
+
+libraries-override:
+  system/base              : false
+  gin/dialog               : false
+  gin/gin_dialog           : false
+  claro/claro.drupal.dialog: false
+
+# AJAX-delivered messages (Drupal's `insert` command, Drupal.Message API,
+# BigPipe placeholders) need the bridge's MutationObserver to be running
+# BEFORE the AJAX response arrives. The on-demand sync attach in
+# lily_page_attachments_alter() can't cover that case — the bridge has
+# to be on the page already.
+#
+# Trade-off: bridge JS + kripsytoast vendor + overrides CSS load on every
+# page that uses core/drupal.ajax, even pages where messenger->all() is
+# empty at render time. This is intentional. Do NOT remove this
+# `libraries-extend` block to "save bytes" — AJAX messages would silently
+# fall back to plain `.messages` HTML banners and never become toasts.
+#
+# Sync (page-render) messages keep their strict on-demand attach path
+# via lily_page_attachments_alter() in lily.theme, so cold pages with
+# no messages AND no AJAX never load the toast machinery.
+libraries-extend:
+  core/drupal.ajax:
+    - lily/kripsytoast-drupal-messages
+  # The cookie-consent module ships its default popup template + CSS in
+  # `website_cookie_consent/consent_banner`. Lily overrides that popup
+  # template (adds `--lily` modifier on the dialog) and ships parallel CSS
+  # scoped to that modifier in `lily/cookie-consent-popup-overrides`. Riding
+  # along on the module's library means lily's CSS loads on every page where
+  # the cookie banner can appear, with no extra hook plumbing in lily.theme.
+  website_cookie_consent/consent_banner:
+    - lily/cookie-consent-popup-overrides
+
+regions:
+  header        : 'Header'
+  sidebar_first : 'First sidebar'
+  content_header: 'Content Header'
+  content_above : 'Content Above'
+  content       : 'Content'
+  footer        : 'Footer'
+  page_top      : 'Page top'
+  page_bottom   : 'Page bottom'

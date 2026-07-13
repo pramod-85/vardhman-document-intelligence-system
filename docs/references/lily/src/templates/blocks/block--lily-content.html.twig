@@ -1,0 +1,13 @@
+{%
+  set classes = [
+    'app-container',
+    'container-fluid',
+  ]
+%}
+{% do attributes.addClass(classes) %}
+{% do attributes.setAttribute('id', 'kt_app_content_container') %}
+<div{{ attributes }}>
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

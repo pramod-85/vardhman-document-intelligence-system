@@ -1,0 +1,45 @@
+/*!
+ * Lily critical CSS (mobile-first)
+ */
+:root {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Helvetica, "sans-serif";
+  color: #181C32;
+  background-color: #F9F9F9;
+  -webkit-font-smoothing: antialiased;
+}
+
+#kt_app_root,
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-root > * {
+  width: 100%;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
+footer {
+  margin-top: auto;
+}
+

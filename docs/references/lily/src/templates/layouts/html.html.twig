@@ -1,0 +1,57 @@
+{{ attach_library('lily/app') }}
+{{ attach_library('lily/page') }}
+{{ attach_library('lily/bootstrap5-toggle') }}
+{{ attach_library('lily/fontawesome') }}
+{{ attach_library('lily/keenicons') }}
+
+{% do attributes.addClass('app-default') %}
+{% do attributes.setAttribute('id', 'kt_app_body') %}
+{% do attributes.setAttribute('data-kt-app-header-fixed', 'true') %}
+{% do attributes.setAttribute('data-kt-app-header-fixed-mobile', 'true') %}
+{% do attributes.setAttribute('data-kt-app-sidebar-enabled', 'true') %}
+{% do attributes.setAttribute('data-kt-app-sidebar-fixed', 'true') %}
+{% do attributes.setAttribute('data-kt-app-sidebar-hoverable', 'true') %}
+{% do attributes.setAttribute('data-kt-app-sidebar-push-toolbar', 'true') %}
+{% do attributes.setAttribute('data-kt-app-sidebar-push-footer', 'true') %}
+{% do attributes.setAttribute('data-kt-app-toolbar-enabled', 'true') %}
+{% do attributes.setAttribute('data-kt-app-aside-enabled', 'false') %}
+{% do attributes.setAttribute('data-kt-app-aside-fixed', 'false') %}
+{% do attributes.setAttribute('data-kt-app-aside-push-toolbar', 'false') %}
+{% do attributes.setAttribute('data-kt-app-aside-push-footer', 'false') %}
+
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    <script>
+      var defaultThemeMode = "light";
+      var themeMode;
+      if (document.documentElement) {
+        if (document.documentElement.hasAttribute("data-bs-theme-mode")) {
+          themeMode = document.documentElement.getAttribute("data-bs-theme-mode");
+        } else {
+          if (localStorage.getItem("data-bs-theme") !== null) {
+            themeMode = localStorage.getItem("data-bs-theme");
+          } else {
+            themeMode = defaultThemeMode;
+          }
+        }
+        if (themeMode === "system") {
+          themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-bs-theme", themeMode);
+      }
+    </script>
+    <div class="d-flex flex-column flex-root app-root" id="kt_app_root">
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    </div>
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

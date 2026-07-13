@@ -1,0 +1,114 @@
+{{ attach_library('lily/login') }}
+{{ attach_library('lily/fontawesome') }}
+{{ attach_library('lily/keenicons') }}
+
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <base href="{{ url('<front>') }}"/>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ title|default('Temporarily unavailable'|t) }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+    <style>
+      /* Minimal fallback in case theme CSS is unavailable. */
+      :root {
+        --lily-bg: #f5f8fa;
+        --lily-text: #1e1e2d;
+        --lily-muted: #7e8299;
+        --lily-primary: #009ef7;
+      }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #f6efe8;
+        color: var(--lily-text);
+      }
+      .dialog-off-canvas-main-canvas {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lily-shell {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 16px;
+      }
+      .lily-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        max-width: 520px;
+        text-align: center;
+      }
+      .lily-maint-card {
+        width: 100%;
+        max-width: 440px;
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        background: #fff;
+      }
+      .lily-maint-card .card-body { padding: 32px; }
+      .lily-logo img { max-height: 56px; }
+      .lily-muted { color: var(--lily-muted); }
+      .lily-link { color: var(--lily-primary); text-decoration: none; }
+      .lily-link:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body{{ attributes.addClass('app-default', 'd-flex', 'flex-column', 'flex-root', 'h-100') }}>
+    <div class="lily-shell">
+      <div class="lily-stack">
+        <div class="text-center lily-logo">
+          {% if logo %}
+            <a href="{{ front_page }}" rel="home">
+              <img src="{{ logo }}" alt="{{ site_name ?: 'Home'|t }}"/>
+            </a>
+          {% elseif site_name %}
+            <a href="{{ front_page }}" class="fs-3 fw-bold text-primary text-decoration-none">{{ site_name }}</a>
+          {% endif %}
+          {% if site_slogan %}
+            <div class="text-muted mt-2">{{ site_slogan }}</div>
+          {% endif %}
+        </div>
+
+        {% if lily_status_messages %}
+          <div class="w-100" style="max-width:520px;">
+            {{ lily_status_messages }}
+          </div>
+        {% endif %}
+
+        <div class="card shadow-sm lily-maint-card w-100">
+          <div class="card-body p-8">
+            <h1 class="fs-2qx fw-bold mb-4">
+              {{ title|default('We’re protecting your account'|t) }}
+            </h1>
+            <p class="text-muted fs-6 mb-6">
+              {{ 'Too many attempts were detected. Please try again in a few minutes.'|t }}
+            </p>
+
+            {% if page.highlighted %}
+              <div class="mb-4">
+                {{ page.highlighted }}
+              </div>
+            {% endif %}
+
+            {% if page.content %}
+              <div class="mb-2">
+                {{ page.content }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

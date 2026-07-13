@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Bare block wrapper for public website pages.
+ *
+ * No app-container or container-fluid — the website pages have their own
+ * container styling and don't need the dashboard padding.
+ */
+#}
+{% block content %}
+  {{ content }}
+{% endblock %}

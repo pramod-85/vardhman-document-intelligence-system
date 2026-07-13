@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * HTML wrapper for the ManageLEI website resources page.
+ *
+ * Minimal wrapper without app sidebar/toolbar chrome.
+ * The manage_lei_website module attaches its own library via the controller.
+ */
+#}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes }}>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>
